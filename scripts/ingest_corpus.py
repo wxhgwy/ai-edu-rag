@@ -21,7 +21,12 @@ CORPUS: dict[str, dict] = {
         "license": "CC BY-NC-SA 4.0",
         "doc_version": "main",
     },
-    # Python 程序设计 / 计算机网络 / 产业项目 后续追加
+    "Python程序设计": {
+        "source": "docs.python.org/zh-cn/3/tutorial/",
+        "license": "PSF License 2.0 (翻译 CC0)",
+        "doc_version": "3.15",
+    },
+    # 计算机网络 / 产业项目 后续追加
 }
 
 
