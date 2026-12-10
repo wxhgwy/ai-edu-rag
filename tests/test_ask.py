@@ -1,4 +1,5 @@
-"""问答核心纯函数测试：Prompt 拼接与引用解析。"""
+"""问答核心测试：Prompt 拼接、引用解析、拒答分支。"""
+import packages.rag.ask as ask_mod
 from packages.rag.ask import build_prompt, parse_citations
 
 
@@ -30,3 +31,16 @@ def test_parse_citations_ignores_out_of_range():
     _, citations = parse_citations(raw, _chunks())
     assert len(citations) == 1
     assert citations[0]["chunk_id"] == 101
+
+
+def test_answer_rejects_on_low_score(monkeypatch):
+    """检索最高分低于阈值时拒答并转工单，不调 LLM。"""
+    monkeypatch.setattr(
+        ask_mod, "hybrid_search",
+        lambda q, top_k=5, rerank=True: [{"id": 1, "content": "x", "meta": {}, "score": 0.1}],
+    )
+    monkeypatch.setattr(ask_mod, "_create_ticket", lambda q, s: 123)
+    r = ask_mod.answer("知识库外的问题", scene="concept")
+    assert r["rejected"] is True
+    assert r["ticket_id"] == 123
+    assert "没有找到" in r["answer"]

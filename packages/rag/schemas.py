@@ -35,6 +35,7 @@ class AskRequest(BaseModel):
 
     question: str = Field(..., min_length=1, description="学生问题")
     scene: str = Field(default="concept", description="concept 概念答疑 / homework 作业求解")
+    hint_level: int = Field(default=1, ge=1, le=3, description="作业场景提示等级 1-3")
 
 
 class Citation(BaseModel):

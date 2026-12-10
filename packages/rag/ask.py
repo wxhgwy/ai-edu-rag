@@ -7,6 +7,7 @@ import re
 
 from packages.common.database import SessionLocal
 from packages.llm.client import get_llm_client
+from packages.rag.guard import build_homework_prompt, check_guard
 from packages.rag.hybrid import hybrid_search
 from packages.rag.models import Chunk, Ticket
 
@@ -61,8 +62,17 @@ def _create_ticket(question: str, scene: str | None) -> int:
         return ticket.id
 
 
-def answer(question: str, scene: str = "concept", top_k: int = 5) -> dict:
-    """端到端问答。返回 {answer, citations, rejected, ticket_id}。"""
+def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: int = 1) -> dict:
+    """端到端问答。返回 {answer, citations, rejected, ticket_id}。
+
+    - 考试期间：直接关闭问答。
+    - 作业场景：逐级提示，不给最终答案。
+    - 无依据：拒答并转工单。
+    """
+    guard_resp = check_guard(question, scene, [])
+    if guard_resp:
+        return guard_resp
+
     results = hybrid_search(question, top_k=top_k, rerank=True)
 
     # 拒答：最高相关度低于阈值，或没有任何 chunk
@@ -74,6 +84,12 @@ def answer(question: str, scene: str = "concept", top_k: int = 5) -> dict:
             "rejected": True,
             "ticket_id": ticket_id,
         }
+
+    # 作业场景：逐级提示，不给最终答案
+    if scene == "homework":
+        prompt = build_homework_prompt(question, results, level=hint_level)
+        raw = get_llm_client().chat(prompt)
+        return {"answer": raw, "citations": [], "rejected": False, "ticket_id": None}
 
     prompt = build_prompt(question, results, scene)
     raw = get_llm_client().chat(prompt)
