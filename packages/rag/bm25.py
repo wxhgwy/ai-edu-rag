@@ -1,0 +1,55 @@
+"""BM25 稀疏检索：jieba 分词 + rank_bm25，返回 Top-K。
+
+- 索引全量 chunk 文本，缓存在内存；入库后调用 rebuild() 重建。
+- 与向量检索并列，作为混合检索的稀疏路。
+"""
+from functools import lru_cache
+
+import jieba
+from rank_bm25 import BM25Okapi
+from sqlalchemy import select
+
+from packages.common.database import SessionLocal
+from packages.rag.models import Chunk
+
+
+class Bm25Retriever:
+    def __init__(self) -> None:
+        self._ids: list[int] = []
+        self._texts: list[str] = []
+        self._metas: list[dict] = []
+        self._bm25: BM25Okapi | None = None
+        self.rebuild()
+
+    def rebuild(self) -> None:
+        """从数据库全量重载 chunk 并重建 BM25 索引。"""
+        with SessionLocal() as db:
+            rows = db.execute(select(Chunk.id, Chunk.content, Chunk.meta).order_by(Chunk.id)).all()
+        self._ids = [r[0] for r in rows]
+        self._texts = [r[1] for r in rows]
+        self._metas = [r[2] for r in rows]
+        corpus = [list(jieba.cut(t)) for t in self._texts]
+        self._bm25 = BM25Okapi(corpus) if corpus else None
+
+    def search(self, query: str, top_k: int = 20) -> list[dict]:
+        """返回 [{id, content, meta, score}]，score 为 BM25 得分（越大越相关）。"""
+        if self._bm25 is None:
+            return []
+        tokens = list(jieba.cut(query))
+        scores = self._bm25.get_scores(tokens)
+        order = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:top_k]
+        return [
+            {
+                "id": self._ids[i],
+                "content": self._texts[i],
+                "meta": self._metas[i],
+                "score": float(scores[i]),
+            }
+            for i in order
+        ]
+
+
+@lru_cache
+def get_bm25() -> Bm25Retriever:
+    """BM25 检索器单例。入库后需调用其 rebuild()。"""
+    return Bm25Retriever()

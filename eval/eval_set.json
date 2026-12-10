@@ -1,0 +1,14 @@
+[
+  {"id": 1, "question": "Python 列表和元组有什么区别？", "source": "Python程序设计.md", "is_reject": false},
+  {"id": 2, "question": "Python 中的装饰器是什么？", "source": "Python程序设计.md", "is_reject": false},
+  {"id": 3, "question": "try、except、finally 分别起什么作用？", "source": "Python程序设计.md", "is_reject": false},
+  {"id": 4, "question": "什么是快速排序？", "source": "数据结构与算法.md", "is_reject": false},
+  {"id": 5, "question": "栈和队列有什么区别？", "source": "数据结构与算法.md", "is_reject": false},
+  {"id": 6, "question": "二分查找的时间复杂度是多少？", "source": "数据结构与算法.md", "is_reject": false},
+  {"id": 7, "question": "TCP 三次握手的过程是怎样的？", "source": "计算机网络.md", "is_reject": false},
+  {"id": 8, "question": "OSI 参考模型分为哪七层？", "source": "计算机网络.md", "is_reject": false},
+  {"id": 9, "question": "HTTP 和 HTTPS 有什么区别？", "source": "计算机网络.md", "is_reject": false},
+  {"id": 10, "question": "汇编语言怎么写 hello world？", "source": "", "is_reject": true},
+  {"id": 11, "question": "如何使用 Docker 部署 Kubernetes 集群？", "source": "", "is_reject": true},
+  {"id": 12, "question": "量子计算的基本原理是什么？", "source": "", "is_reject": true}
+]
