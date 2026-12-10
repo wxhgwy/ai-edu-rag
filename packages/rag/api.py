@@ -1,27 +1,50 @@
-"""工单路由骨架。
+"""工单路由：学生提交问题生成工单，导师端查看队列并作答。
 
-业务增删改查由 03 模块第 2 周按每日任务自己实现；这里只留端点占位与 TODO，
-保证服务能启动、自动文档能看到接口形状。
+- POST   /tickets             学生提交问题，生成待作答工单
+- GET    /tickets             导师端查看工单队列（可 status 过滤）
+- POST   /tickets/{id}/answer 导师作答，status 置 answered
 """
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from packages.common.database import get_db
-from packages.rag.schemas import TicketAnswer, TicketOut
+from packages.rag.models import Ticket
+from packages.rag.schemas import TicketAnswer, TicketCreate, TicketOut
 
 router = APIRouter(prefix="/tickets", tags=["tickets"])
 
 
+@router.post("", response_model=TicketOut, status_code=201)
+def create_ticket(payload: TicketCreate, db: Session = Depends(get_db)):
+    """学生提交问题，生成一条待作答工单。"""
+    ticket = Ticket(question=payload.question, scene=payload.scene, status="pending")
+    db.add(ticket)
+    db.commit()
+    db.refresh(ticket)
+    return ticket
+
+
 @router.get("", response_model=list[TicketOut])
-def list_tickets(db: Session = Depends(get_db)):
-    """工单队列（导师端查看未答/已答问题）。"""
-    # TODO(03 第2周): 查询 Ticket，按 created_at 倒序返回；可加 status 过滤
-    return []
+def list_tickets(
+    status: str | None = Query(default=None, description="按状态过滤：pending/answered/closed"),
+    db: Session = Depends(get_db),
+):
+    """工单队列：按创建时间倒序，可选 status 过滤。"""
+    stmt = select(Ticket).order_by(Ticket.created_at.desc(), Ticket.id.desc())
+    if status:
+        stmt = stmt.where(Ticket.status == status)
+    return list(db.scalars(stmt).all())
 
 
 @router.post("/{ticket_id}/answer", response_model=TicketOut)
 def answer_ticket(ticket_id: int, payload: TicketAnswer, db: Session = Depends(get_db)):
-    """导师作答：取工单 -> 写 answer -> status 置 answered。"""
-    # TODO(03 第2周): 按 ticket_id 查 Ticket，查不到抛 404；
-    #   写入 payload.answer，status="answered"，db.commit() 后返回该工单
-    raise HTTPException(status_code=501, detail="作答接口待 03 阶段实现")
+    """导师作答：写入 answer，status 置 answered。"""
+    ticket = db.get(Ticket, ticket_id)
+    if ticket is None:
+        raise HTTPException(status_code=404, detail="工单不存在")
+    ticket.answer = payload.answer
+    ticket.status = "answered"
+    db.commit()
+    db.refresh(ticket)
+    return ticket
