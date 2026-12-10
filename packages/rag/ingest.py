@@ -1,0 +1,96 @@
+"""入库流水线：解析 → 切分 → 向量化 → 写入 pgvector，支持增量更新。
+
+- 增量：按文件路径 + SHA256 哈希比对，未变化跳过；变化则删除旧 chunk 重算。
+- 可重复执行：脚本从空库到有数据、以及数据已存在时都能安全运行。
+"""
+import hashlib
+from pathlib import Path
+
+from sqlalchemy import delete, select
+
+from packages.common.database import SessionLocal
+from packages.rag.chunker import split_text
+from packages.rag.embed import get_embedder
+from packages.rag.models import Chunk
+from packages.rag.parser import parse_file
+
+RAW_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "raw"
+
+
+def file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(65536), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def _existing_hash(db, path_str: str) -> str | None:
+    meta = db.scalar(
+        select(Chunk.meta)
+        .where(Chunk.meta["path"].astext == path_str)
+        .order_by(Chunk.id.desc())
+        .limit(1)
+    )
+    return meta.get("hash") if meta else None
+
+
+def ingest_file(path: str | Path, course: str, force: bool = False) -> tuple[int, bool]:
+    """入库单个文件，返回 (chunk 数, 是否更新)。未变化时返回 (0, False)。"""
+    path = Path(path)
+    path_str = str(path)
+    digest = file_sha256(path)
+
+    with SessionLocal() as db:
+        if not force and _existing_hash(db, path_str) == digest:
+            return 0, False
+        db.execute(delete(Chunk).where(Chunk.meta["path"].astext == path_str))
+        db.commit()
+
+    text = parse_file(path)
+    chunk_texts = split_text(text)
+    if not chunk_texts:
+        return 0, False
+
+    vecs = get_embedder().encode(chunk_texts)
+
+    with SessionLocal() as db:
+        for content, vec in zip(chunk_texts, vecs):
+            meta = {
+                "path": path_str,
+                "source_file": path.name,
+                "course": course,
+                "hash": digest,
+            }
+            db.add(Chunk(content=content, meta=meta, embedding=vec))
+        db.commit()
+
+    return len(chunk_texts), True
+
+
+def ingest_directory(directory: str | Path, course: str) -> dict:
+    """入库目录下全部支持的文件，返回 {文件名: (chunk 数, 是否更新)}。"""
+    directory = Path(directory)
+    result: dict[str, tuple[int, bool]] = {}
+    for p in sorted(directory.iterdir()):
+        if not p.is_file():
+            continue
+        if p.suffix.lower() not in {".pdf", ".docx", ".md", ".txt", ".py", ".rst"}:
+            continue
+        try:
+            result[p.name] = ingest_file(p, course)
+        except Exception as exc:  # noqa: BLE001  单文件失败不中断整批
+            result[p.name] = (f"ERROR: {exc}", False)
+    return result
+
+
+if __name__ == "__main__":
+    import sys
+
+    course = sys.argv[1] if len(sys.argv) > 1 else "未分类"
+    target = Path(sys.argv[2]) if len(sys.argv) > 2 else RAW_DIR
+    if not target.exists():
+        print(f"目录不存在：{target}")
+        sys.exit(1)
+    for name, (n, updated) in ingest_directory(target, course).items():
+        print(f"{'UPDATED' if updated else 'SKIP'}  {name}: {n}")

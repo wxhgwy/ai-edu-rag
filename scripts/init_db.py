@@ -15,7 +15,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from sqlalchemy import text  # noqa: E402
 
 from packages.common.database import Base, engine  # noqa: E402
-from packages.rag.models import Ticket  # noqa: E402,F401  导入以注册模型到 metadata
+from packages.rag.models import Chunk, Ticket  # noqa: E402,F401  导入以注册模型到 metadata
 
 
 def main() -> None:
