@@ -9,12 +9,13 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from packages.common.database import get_db
-from packages.rag import api
+from packages.rag import api, ask_api
 from app.routers import practice
 
 app = FastAPI(title="AI_EDU RAG 知识库问答模块")
 
 app.include_router(api.router)
+app.include_router(ask_api.router)
 app.include_router(practice.router)
 
 

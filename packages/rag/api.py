@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from packages.common.database import get_db
+from packages.rag.backfill import backfill_ticket
 from packages.rag.models import Ticket
 from packages.rag.schemas import TicketAnswer, TicketCreate, TicketOut
 
@@ -48,3 +49,12 @@ def answer_ticket(ticket_id: int, payload: TicketAnswer, db: Session = Depends(g
     db.commit()
     db.refresh(ticket)
     return ticket
+
+
+@router.post("/{ticket_id}/backfill")
+def backfill(ticket_id: int):
+    """导师作答后一键回灌知识库：Q&A 写入 chunks，工单置 closed。"""
+    try:
+        return backfill_ticket(ticket_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

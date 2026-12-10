@@ -28,3 +28,28 @@ class TicketOut(BaseModel):
     status: str
     scene: str | None
     created_at: datetime
+
+
+class AskRequest(BaseModel):
+    """问答请求体。"""
+
+    question: str = Field(..., min_length=1, description="学生问题")
+    scene: str = Field(default="concept", description="concept 概念答疑 / homework 作业求解")
+
+
+class Citation(BaseModel):
+    """单条引用：指向一个知识库 chunk。"""
+
+    chunk_id: int
+    source_file: str
+    course: str
+    content: str
+
+
+class AskResponse(BaseModel):
+    """问答响应体。"""
+
+    answer: str
+    citations: list[Citation]
+    rejected: bool
+    ticket_id: int | None = None
