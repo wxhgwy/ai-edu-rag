@@ -1,4 +1,4 @@
-"""FastAPI 应用入口（AI_EDU RAG 知识库问答模块）。
+r"""FastAPI 应用入口（AI_EDU RAG 知识库问答模块）。
 
 启动（项目根目录下）：
     venv\Scripts\python -m uvicorn app.main:app --reload
