@@ -10,7 +10,11 @@ from sqlalchemy import delete, select
 
 from packages.common.database import SessionLocal
 from packages.rag.chunker import split_text
-from packages.rag.embed import get_embedder
+from packages.rag.embed import (
+    EMBED_MODEL_NAME,
+    EMBED_MODEL_VERSION,
+    get_embedder,
+)
 from packages.rag.models import Chunk
 from packages.rag.parser import parse_file
 
@@ -35,7 +39,9 @@ def _existing_hash(db, path_str: str) -> str | None:
     return meta.get("hash") if meta else None
 
 
-def ingest_file(path: str | Path, course: str, force: bool = False) -> tuple[int, bool]:
+def ingest_file(
+    path: str | Path, course: str, force: bool = False, extra_meta: dict | None = None
+) -> tuple[int, bool]:
     """入库单个文件，返回 (chunk 数, 是否更新)。未变化时返回 (0, False)。"""
     path = Path(path)
     path_str = str(path)
@@ -61,14 +67,20 @@ def ingest_file(path: str | Path, course: str, force: bool = False) -> tuple[int
                 "source_file": path.name,
                 "course": course,
                 "hash": digest,
+                "embed_model": EMBED_MODEL_NAME,
+                "embed_version": EMBED_MODEL_VERSION,
             }
+            if extra_meta:
+                meta.update(extra_meta)
             db.add(Chunk(content=content, meta=meta, embedding=vec))
         db.commit()
 
     return len(chunk_texts), True
 
 
-def ingest_directory(directory: str | Path, course: str) -> dict:
+def ingest_directory(
+    directory: str | Path, course: str, extra_meta: dict | None = None
+) -> dict:
     """入库目录下全部支持的文件，返回 {文件名: (chunk 数, 是否更新)}。"""
     directory = Path(directory)
     result: dict[str, tuple[int, bool]] = {}
@@ -78,7 +90,7 @@ def ingest_directory(directory: str | Path, course: str) -> dict:
         if p.suffix.lower() not in {".pdf", ".docx", ".md", ".txt", ".py", ".rst"}:
             continue
         try:
-            result[p.name] = ingest_file(p, course)
+            result[p.name] = ingest_file(p, course, extra_meta=extra_meta)
         except Exception as exc:  # noqa: BLE001  单文件失败不中断整批
             result[p.name] = (f"ERROR: {exc}", False)
     return result

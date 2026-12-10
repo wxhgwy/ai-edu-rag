@@ -13,6 +13,9 @@ DEFAULT_MODEL_PATH = os.environ.get(
 )
 
 EMBED_DIM = 1024
+EMBED_MODEL_NAME = "bge-m3"
+EMBED_MODEL_REPO = "BAAI/bge-m3"
+EMBED_MODEL_VERSION = "master"
 
 
 class Embedder:
