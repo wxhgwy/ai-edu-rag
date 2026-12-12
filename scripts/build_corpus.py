@@ -22,6 +22,8 @@ CN_LEARNING_SRC = DATA / "_sources" / "cn-learning"
 CN_LEARNING_COURSE = "计算机网络"
 CN_LEARNING_LICENSE = "GPL 3.0 + CC BY-NC-SA 4.0"
 CN_LEARNING_SKIP = {"index.md", "intro.md", "last.md", "README.md"}
+# 产业项目里排除的文档：变更日志不是知识内容
+PROJECT_DOC_SKIP = {"release-notes", "changelog", "changes", "history"}
 
 PROJECT_SRC = DATA / "_sources" / "fastapi-template"
 PROJECT_COURSE = "产业项目"
@@ -171,8 +173,11 @@ def build_project() -> int:
         old.unlink()
     count = 0
 
-    # 1) 项目文档（README / 开发 / 部署 / 贡献规范 / 发布记录）
+    # 1) 项目文档（README / 开发 / 部署 / 贡献规范）
+    # 跳过发布记录类变更日志：版本号与历史条目没有知识价值，且单文件极长，会淹没其他文档
     for md in sorted(PROJECT_SRC.glob("*.md")):
+        if md.stem.lower() in PROJECT_DOC_SKIP:
+            continue
         text = md.read_text(encoding="utf-8", errors="ignore")
         text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)   # 去图片
         text = re.sub(r"\n{3,}", "\n\n", text).strip()

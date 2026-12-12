@@ -6,8 +6,11 @@ from packages.rag.embed import get_embedder
 from packages.rag.models import Chunk
 
 
-def search(query: str, top_k: int = 5) -> list[dict]:
-    """纯向量余弦检索，返回 [{id, content, meta, score}]，score 为相似度。"""
+def search(query: str, top_k: int = 5, files: list[str] | None = None) -> list[dict]:
+    """纯向量余弦检索，返回 [{id, content, meta, score}]，score 为相似度。
+
+    files 非空时只在指定来源文件内检索（供知识图谱按概念约束召回）。
+    """
     qvec = get_embedder().encode([query])[0]
     dist = Chunk.embedding.cosine_distance(qvec)
     score = 1 - dist
@@ -18,6 +21,8 @@ def search(query: str, top_k: int = 5) -> list[dict]:
         .order_by(dist)
         .limit(top_k)
     )
+    if files:
+        stmt = stmt.where(Chunk.meta["source_file"].astext.in_(files))
 
     with SessionLocal() as db:
         rows = db.execute(stmt).all()

@@ -1,0 +1,826 @@
+{
+  "version": "2026-12-12",
+  "note": "轻量课程知识图谱：概念节点 + 前置知识点边。files 支持 exact: 文件名 或 prefix: 文件名前缀。",
+  "concepts": [
+    {
+      "id": "dsa.complexity",
+      "name": "算法复杂度",
+      "course": "数据结构与算法",
+      "aliases": [
+        "时间复杂度",
+        "空间复杂度",
+        "大O",
+        "复杂度"
+      ],
+      "files": [
+        "prefix:computational_complexity__"
+      ],
+      "prereq": []
+    },
+    {
+      "id": "dsa.recursion",
+      "name": "递归与迭代",
+      "course": "数据结构与算法",
+      "aliases": [
+        "递归",
+        "迭代",
+        "尾递归"
+      ],
+      "files": [
+        "exact:computational_complexity__iteration_and_recursion.md"
+      ],
+      "prereq": [
+        "dsa.complexity"
+      ]
+    },
+    {
+      "id": "dsa.array",
+      "name": "数组",
+      "course": "数据结构与算法",
+      "aliases": [
+        "数组",
+        "内存与缓存",
+        "随机访问"
+      ],
+      "files": [
+        "exact:array_and_linkedlist__array.md",
+        "exact:array_and_linkedlist__ram_and_cache.md"
+      ],
+      "prereq": [
+        "dsa.complexity"
+      ]
+    },
+    {
+      "id": "dsa.linkedlist",
+      "name": "链表",
+      "course": "数据结构与算法",
+      "aliases": [
+        "链表",
+        "单链表",
+        "双向链表",
+        "哨兵节点"
+      ],
+      "files": [
+        "exact:array_and_linkedlist__linked_list.md"
+      ],
+      "prereq": [
+        "dsa.array"
+      ]
+    },
+    {
+      "id": "dsa.list",
+      "name": "列表",
+      "course": "数据结构与算法",
+      "aliases": [
+        "动态数组",
+        "列表"
+      ],
+      "files": [
+        "exact:array_and_linkedlist__list.md"
+      ],
+      "prereq": [
+        "dsa.array"
+      ]
+    },
+    {
+      "id": "dsa.stackqueue",
+      "name": "栈与队列",
+      "course": "数据结构与算法",
+      "aliases": [
+        "栈",
+        "队列",
+        "双端队列",
+        "先进后出",
+        "先进先出"
+      ],
+      "files": [
+        "prefix:stack_and_queue__"
+      ],
+      "prereq": [
+        "dsa.array",
+        "dsa.linkedlist"
+      ]
+    },
+    {
+      "id": "dsa.hashing",
+      "name": "哈希表",
+      "course": "数据结构与算法",
+      "aliases": [
+        "哈希",
+        "散列",
+        "冲突",
+        "负载因子"
+      ],
+      "files": [
+        "prefix:hashing__"
+      ],
+      "prereq": [
+        "dsa.array"
+      ]
+    },
+    {
+      "id": "dsa.tree",
+      "name": "树与二叉树",
+      "course": "数据结构与算法",
+      "aliases": [
+        "二叉树",
+        "树的遍历",
+        "层序遍历",
+        "前序",
+        "中序",
+        "后序"
+      ],
+      "files": [
+        "exact:tree__binary_tree.md",
+        "exact:tree__binary_tree_traversal.md",
+        "exact:tree__array_representation_of_tree.md"
+      ],
+      "prereq": [
+        "dsa.linkedlist",
+        "dsa.stackqueue"
+      ]
+    },
+    {
+      "id": "dsa.bst",
+      "name": "二叉搜索树与AVL",
+      "course": "数据结构与算法",
+      "aliases": [
+        "二叉搜索树",
+        "AVL",
+        "平衡二叉树",
+        "旋转"
+      ],
+      "files": [
+        "exact:tree__binary_search_tree.md",
+        "exact:tree__avl_tree.md"
+      ],
+      "prereq": [
+        "dsa.tree"
+      ]
+    },
+    {
+      "id": "dsa.heap",
+      "name": "堆与优先队列",
+      "course": "数据结构与算法",
+      "aliases": [
+        "堆",
+        "优先队列",
+        "Top-K",
+        "堆化"
+      ],
+      "files": [
+        "prefix:heap__"
+      ],
+      "prereq": [
+        "dsa.tree",
+        "dsa.array"
+      ]
+    },
+    {
+      "id": "dsa.graph",
+      "name": "图",
+      "course": "数据结构与算法",
+      "aliases": [
+        "图",
+        "邻接矩阵",
+        "邻接表",
+        "广度优先",
+        "深度优先"
+      ],
+      "files": [
+        "prefix:graph__"
+      ],
+      "prereq": [
+        "dsa.tree",
+        "dsa.hashing"
+      ]
+    },
+    {
+      "id": "dsa.sorting",
+      "name": "排序算法",
+      "course": "数据结构与算法",
+      "aliases": [
+        "排序",
+        "冒泡",
+        "选择排序",
+        "插入排序",
+        "稳定性"
+      ],
+      "files": [
+        "exact:sorting__sorting_algorithm.md",
+        "exact:sorting__bubble_sort.md",
+        "exact:sorting__selection_sort.md",
+        "exact:sorting__insertion_sort.md",
+        "exact:sorting__bucket_sort.md",
+        "exact:sorting__counting_sort.md",
+        "exact:sorting__radix_sort.md",
+        "exact:sorting__heap_sort.md"
+      ],
+      "prereq": [
+        "dsa.array"
+      ]
+    },
+    {
+      "id": "dsa.quicksort",
+      "name": "快速排序",
+      "course": "数据结构与算法",
+      "aliases": [
+        "快速排序",
+        "快排",
+        "基准数",
+        "哨兵划分"
+      ],
+      "files": [
+        "exact:sorting__quick_sort.md"
+      ],
+      "prereq": [
+        "dsa.sorting",
+        "dsa.recursion"
+      ]
+    },
+    {
+      "id": "dsa.mergesort",
+      "name": "归并排序",
+      "course": "数据结构与算法",
+      "aliases": [
+        "归并排序",
+        "合并"
+      ],
+      "files": [
+        "exact:sorting__merge_sort.md"
+      ],
+      "prereq": [
+        "dsa.sorting",
+        "dsa.recursion"
+      ]
+    },
+    {
+      "id": "dsa.binsearch",
+      "name": "二分查找",
+      "course": "数据结构与算法",
+      "aliases": [
+        "二分查找",
+        "折半查找",
+        "二分"
+      ],
+      "files": [
+        "prefix:searching__binary_search"
+      ],
+      "prereq": [
+        "dsa.array",
+        "dsa.sorting"
+      ]
+    },
+    {
+      "id": "dsa.divide",
+      "name": "分治",
+      "course": "数据结构与算法",
+      "aliases": [
+        "分治",
+        "汉诺塔",
+        "分而治之"
+      ],
+      "files": [
+        "prefix:divide_and_conquer__"
+      ],
+      "prereq": [
+        "dsa.recursion"
+      ]
+    },
+    {
+      "id": "dsa.backtracking",
+      "name": "回溯",
+      "course": "数据结构与算法",
+      "aliases": [
+        "回溯",
+        "剪枝",
+        "全排列",
+        "N皇后"
+      ],
+      "files": [
+        "prefix:backtracking__"
+      ],
+      "prereq": [
+        "dsa.recursion",
+        "dsa.tree"
+      ]
+    },
+    {
+      "id": "dsa.dp",
+      "name": "动态规划",
+      "course": "数据结构与算法",
+      "aliases": [
+        "动态规划",
+        "状态转移",
+        "背包问题",
+        "编辑距离",
+        "记忆化"
+      ],
+      "files": [
+        "prefix:dynamic_programming__"
+      ],
+      "prereq": [
+        "dsa.recursion",
+        "dsa.divide"
+      ]
+    },
+    {
+      "id": "dsa.greedy",
+      "name": "贪心算法",
+      "course": "数据结构与算法",
+      "aliases": [
+        "贪心",
+        "局部最优"
+      ],
+      "files": [
+        "prefix:greedy__"
+      ],
+      "prereq": [
+        "dsa.sorting"
+      ]
+    },
+    {
+      "id": "py.basics",
+      "name": "Python 基础与解释器",
+      "course": "Python程序设计",
+      "aliases": [
+        "变量",
+        "表达式",
+        "解释器",
+        "交互模式",
+        "赋值"
+      ],
+      "files": [
+        "prefix:02_interpreter_",
+        "prefix:03_introduction_"
+      ],
+      "prereq": []
+    },
+    {
+      "id": "py.controlflow",
+      "name": "控制流",
+      "course": "Python程序设计",
+      "aliases": [
+        "if",
+        "for",
+        "while",
+        "条件判断",
+        "循环",
+        "range"
+      ],
+      "files": [
+        "prefix:04_controlflow_"
+      ],
+      "prereq": [
+        "py.basics"
+      ]
+    },
+    {
+      "id": "py.sequence",
+      "name": "列表与元组",
+      "course": "Python程序设计",
+      "aliases": [
+        "列表",
+        "元组",
+        "切片",
+        "列表推导式"
+      ],
+      "files": [
+        "exact:05_datastructures_01.md",
+        "exact:05_datastructures_02.md",
+        "exact:05_datastructures_03.md",
+        "exact:05_datastructures_04.md"
+      ],
+      "prereq": [
+        "py.controlflow"
+      ]
+    },
+    {
+      "id": "py.dict",
+      "name": "字典与集合",
+      "course": "Python程序设计",
+      "aliases": [
+        "字典",
+        "集合",
+        "键值对",
+        "哈希"
+      ],
+      "files": [
+        "exact:05_datastructures_05.md",
+        "exact:05_datastructures_06.md",
+        "exact:05_datastructures_07.md",
+        "exact:05_datastructures_08.md",
+        "exact:05_datastructures_09.md"
+      ],
+      "prereq": [
+        "py.sequence"
+      ]
+    },
+    {
+      "id": "py.module",
+      "name": "模块与包",
+      "course": "Python程序设计",
+      "aliases": [
+        "模块",
+        "包",
+        "import",
+        "导入"
+      ],
+      "files": [
+        "prefix:06_modules_"
+      ],
+      "prereq": [
+        "py.basics"
+      ]
+    },
+    {
+      "id": "py.io",
+      "name": "输入输出与文件",
+      "course": "Python程序设计",
+      "aliases": [
+        "文件读写",
+        "open",
+        "格式化输出",
+        "f-string"
+      ],
+      "files": [
+        "prefix:07_inputoutput_"
+      ],
+      "prereq": [
+        "py.module"
+      ]
+    },
+    {
+      "id": "py.error",
+      "name": "异常处理",
+      "course": "Python程序设计",
+      "aliases": [
+        "异常",
+        "try",
+        "except",
+        "raise",
+        "错误"
+      ],
+      "files": [
+        "prefix:08_errors_"
+      ],
+      "prereq": [
+        "py.controlflow"
+      ]
+    },
+    {
+      "id": "py.class",
+      "name": "类与对象",
+      "course": "Python程序设计",
+      "aliases": [
+        "类",
+        "对象",
+        "实例",
+        "self",
+        "构造方法"
+      ],
+      "files": [
+        "exact:09_classes_02.md",
+        "exact:09_classes_04.md",
+        "exact:09_classes_05.md",
+        "exact:09_classes_07.md"
+      ],
+      "prereq": [
+        "py.basics",
+        "py.error"
+      ]
+    },
+    {
+      "id": "py.inherit",
+      "name": "继承与多继承",
+      "course": "Python程序设计",
+      "aliases": [
+        "继承",
+        "多继承",
+        "super",
+        "子类",
+        "父类"
+      ],
+      "files": [
+        "exact:09_classes_06.md"
+      ],
+      "prereq": [
+        "py.class"
+      ]
+    },
+    {
+      "id": "py.iter",
+      "name": "迭代器与生成器",
+      "course": "Python程序设计",
+      "aliases": [
+        "迭代器",
+        "生成器",
+        "yield",
+        "惰性求值"
+      ],
+      "files": [
+        "exact:09_classes_09.md",
+        "exact:09_classes_10.md",
+        "exact:09_classes_11.md"
+      ],
+      "prereq": [
+        "py.class"
+      ]
+    },
+    {
+      "id": "py.stdlib",
+      "name": "标准库",
+      "course": "Python程序设计",
+      "aliases": [
+        "标准库",
+        "os",
+        "datetime",
+        "json",
+        "re"
+      ],
+      "files": [
+        "prefix:10_stdlib_",
+        "prefix:11_stdlib2_"
+      ],
+      "prereq": [
+        "py.module"
+      ]
+    },
+    {
+      "id": "py.venv",
+      "name": "虚拟环境与包管理",
+      "course": "Python程序设计",
+      "aliases": [
+        "虚拟环境",
+        "venv",
+        "pip",
+        "依赖"
+      ],
+      "files": [
+        "prefix:12_venv_"
+      ],
+      "prereq": [
+        "py.module"
+      ]
+    },
+    {
+      "id": "net.layered",
+      "name": "网络分层模型",
+      "course": "计算机网络",
+      "aliases": [
+        "OSI",
+        "TCP/IP",
+        "分层",
+        "协议栈"
+      ],
+      "files": [
+        "prefix:01-introduction__"
+      ],
+      "prereq": []
+    },
+    {
+      "id": "net.application",
+      "name": "应用层",
+      "course": "计算机网络",
+      "aliases": [
+        "应用层",
+        "HTTP",
+        "DNS",
+        "SMTP",
+        "FTP",
+        "Web"
+      ],
+      "files": [
+        "prefix:02-application-layer__"
+      ],
+      "prereq": [
+        "net.layered"
+      ]
+    },
+    {
+      "id": "net.transport",
+      "name": "传输层",
+      "course": "计算机网络",
+      "aliases": [
+        "传输层",
+        "端口",
+        "TCP",
+        "UDP",
+        "可靠传输",
+        "三次握手",
+        "四次挥手",
+        "流量控制",
+        "拥塞控制"
+      ],
+      "files": [
+        "prefix:03-transport-layer__"
+      ],
+      "prereq": [
+        "net.application",
+        "net.layered"
+      ]
+    },
+    {
+      "id": "net.network",
+      "name": "网络层",
+      "course": "计算机网络",
+      "aliases": [
+        "网络层",
+        "IP",
+        "路由",
+        "子网",
+        "ARP",
+        "ICMP"
+      ],
+      "files": [
+        "prefix:04-network-layer__",
+        "prefix:05-network-layer-2__"
+      ],
+      "prereq": [
+        "net.transport"
+      ]
+    },
+    {
+      "id": "net.link",
+      "name": "链路层与局域网",
+      "course": "计算机网络",
+      "aliases": [
+        "链路层",
+        "以太网",
+        "MAC",
+        "交换机",
+        "无线局域网"
+      ],
+      "files": [
+        "prefix:06-link-layer-and-lans__"
+      ],
+      "prereq": [
+        "net.network"
+      ]
+    },
+    {
+      "id": "net.security",
+      "name": "网络安全",
+      "course": "计算机网络",
+      "aliases": [
+        "网络安全",
+        "加密",
+        "证书",
+        "TLS",
+        "防火墙"
+      ],
+      "files": [
+        "prefix:07-security__"
+      ],
+      "prereq": [
+        "net.application",
+        "net.transport"
+      ]
+    },
+    {
+      "id": "proj.overview",
+      "name": "项目结构与本地运行",
+      "course": "产业项目",
+      "aliases": [
+        "项目结构",
+        "本地运行",
+        "目录结构"
+      ],
+      "files": [
+        "exact:docs__README.md",
+        "exact:docs__development.md"
+      ],
+      "prereq": []
+    },
+    {
+      "id": "proj.fastapi",
+      "name": "FastAPI 入口与路由",
+      "course": "产业项目",
+      "aliases": [
+        "FastAPI",
+        "路由",
+        "应用入口",
+        "中间件"
+      ],
+      "files": [
+        "exact:code__main.md",
+        "exact:code__api_main.md",
+        "exact:code__api_routes_items.md",
+        "exact:code__api_routes_users.md"
+      ],
+      "prereq": [
+        "proj.overview"
+      ]
+    },
+    {
+      "id": "proj.deps",
+      "name": "依赖注入",
+      "course": "产业项目",
+      "aliases": [
+        "依赖注入",
+        "Depends",
+        "会话依赖",
+        "当前用户"
+      ],
+      "files": [
+        "exact:code__api_deps.md"
+      ],
+      "prereq": [
+        "proj.fastapi"
+      ]
+    },
+    {
+      "id": "proj.jwt",
+      "name": "JWT 认证",
+      "course": "产业项目",
+      "aliases": [
+        "JWT",
+        "令牌",
+        "登录",
+        "密码哈希",
+        "认证"
+      ],
+      "files": [
+        "exact:code__core_security.md",
+        "exact:code__api_routes_login.md",
+        "exact:code__api_routes_private.md"
+      ],
+      "prereq": [
+        "proj.deps"
+      ]
+    },
+    {
+      "id": "proj.models",
+      "name": "数据模型与 CRUD",
+      "course": "产业项目",
+      "aliases": [
+        "SQLModel",
+        "数据模型",
+        "CRUD",
+        "增删改查"
+      ],
+      "files": [
+        "exact:code__models.md",
+        "exact:code__crud.md"
+      ],
+      "prereq": [
+        "proj.deps"
+      ]
+    },
+    {
+      "id": "proj.alembic",
+      "name": "数据库迁移",
+      "course": "产业项目",
+      "aliases": [
+        "Alembic",
+        "迁移",
+        "版本脚本",
+        "建表"
+      ],
+      "files": [
+        "exact:code__alembic_env.md",
+        "prefix:code__alembic_versions_"
+      ],
+      "prereq": [
+        "proj.models"
+      ]
+    },
+    {
+      "id": "proj.config",
+      "name": "配置与数据库连接",
+      "course": "产业项目",
+      "aliases": [
+        "配置",
+        "环境变量",
+        "数据库连接",
+        "会话"
+      ],
+      "files": [
+        "exact:code__core_config.md",
+        "exact:code__core_db.md"
+      ],
+      "prereq": [
+        "proj.overview"
+      ]
+    },
+    {
+      "id": "proj.deploy",
+      "name": "部署",
+      "course": "产业项目",
+      "aliases": [
+        "部署",
+        "docker",
+        "compose",
+        "上线"
+      ],
+      "files": [
+        "exact:docs__deployment.md",
+        "exact:docs__deployment-docker-compose.md",
+        "exact:docs__CONTRIBUTING.md"
+      ],
+      "prereq": [
+        "proj.config"
+      ]
+    }
+  ]
+}

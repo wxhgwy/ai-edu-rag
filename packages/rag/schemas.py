@@ -54,3 +54,4 @@ class AskResponse(BaseModel):
     citations: list[Citation]
     rejected: bool
     ticket_id: int | None = None
+    low_support: list[str] = Field(default_factory=list, description="低支撑句子，界面可标黄提示")

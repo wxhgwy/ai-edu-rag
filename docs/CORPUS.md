@@ -44,7 +44,13 @@ python scripts/ingest_corpus.py
 | cn-learning | 去图片引用与 VuePress `:::` 边界行，按 `###` 小节拆分 |
 | fastapi-template | 文档去图片；代码按模块拆分，并为每个模块补一句**中文职责说明**（如「接口依赖注入：当前登录用户、数据库会话、权限校验」），解决纯代码 chunk 无中文语义锚点、中文提问召回不到的问题 |
 
+**踩过的坑（已修）**：`docs__release-notes.md` 是项目变更日志，单文件 686 个 chunk，占产业项目语料的 75%，全是版本号与历史条目，
+把正常文档挤出了 Top-5（问「项目本地怎么启动」会召回它）。构建脚本已把变更日志类文档列入排除名单（`PROJECT_DOC_SKIP`），
+入库后另跑 `scripts/prune_stale.py` 清掉库里残留的孤儿 chunk。
+
 ## 四、入库结果
+
+**当前规模：338 份文档 / 1779 个 chunk**（数据结构与算法 99 份 614 chunk；Python 程序设计 87 份 424 chunk；计算机网络 126 份 518 chunk；产业项目 26 份 223 chunk）。
 
 每条 chunk 的元数据（`meta` JSONB）包含：
 

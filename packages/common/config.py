@@ -31,6 +31,16 @@ class Settings(BaseSettings):
     db_user: str
     db_password: str
 
+    # 检索参数（可用 .env 覆盖，不用改代码）
+    rag_rerank: bool = False              # 是否启用重排：实测精排不涨精度、单题 +6.5s（CPU），默认关闭，需要时打开
+    rag_rerank_candidates: int = 20      # 送进重排的候选数，越大越慢
+    # 拒答阈值：开启重排时看重排分数（0~1），关闭重排时看向量余弦相似度，两者量级不同不能混用
+    rag_reject_threshold: float = 0.35
+    rag_reject_vector_threshold: float = 0.57
+    # 落地性检查：逐句与资料做余弦比对，低于阈值的句子标为「低支撑」
+    rag_check_support: bool = True
+    rag_support_threshold: float = 0.65
+
     @property
     def database_url(self) -> str:
         """SQLAlchemy 连接串（psycopg2 驱动）。"""

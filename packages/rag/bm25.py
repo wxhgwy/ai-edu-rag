@@ -31,22 +31,31 @@ class Bm25Retriever:
         corpus = [list(jieba.cut(t)) for t in self._texts]
         self._bm25 = BM25Okapi(corpus) if corpus else None
 
-    def search(self, query: str, top_k: int = 20) -> list[dict]:
-        """返回 [{id, content, meta, score}]，score 为 BM25 得分（越大越相关）。"""
+    def search(self, query: str, top_k: int = 20, files: set[str] | None = None) -> list[dict]:
+        """返回 [{id, content, meta, score}]，score 为 BM25 得分（越大越相关）。
+
+        files 非空时只在指定来源文件内排序（供知识图谱按概念约束召回）。
+        """
         if self._bm25 is None:
             return []
         tokens = list(jieba.cut(query))
         scores = self._bm25.get_scores(tokens)
-        order = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:top_k]
-        return [
-            {
-                "id": self._ids[i],
-                "content": self._texts[i],
-                "meta": self._metas[i],
-                "score": float(scores[i]),
-            }
-            for i in order
-        ]
+        order = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
+        results: list[dict] = []
+        for i in order:
+            if files is not None and self._metas[i].get("source_file") not in files:
+                continue
+            results.append(
+                {
+                    "id": self._ids[i],
+                    "content": self._texts[i],
+                    "meta": self._metas[i],
+                    "score": float(scores[i]),
+                }
+            )
+            if len(results) >= top_k:
+                break
+        return results
 
 
 @lru_cache

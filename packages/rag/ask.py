@@ -5,11 +5,13 @@
 """
 import re
 
+from packages.common.config import get_settings
 from packages.common.database import SessionLocal
 from packages.llm.client import get_llm_client
 from packages.rag.guard import build_homework_prompt, check_guard
 from packages.rag.hybrid import hybrid_search
 from packages.rag.models import Chunk, Ticket
+from packages.tools.grounding import check_support
 
 REJECT_THRESHOLD = 0.35
 REJECT_REPLY = "知识库中没有找到可靠依据，该问题已转给导师处理。"
@@ -73,10 +75,15 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
     if guard_resp:
         return guard_resp
 
-    results = hybrid_search(question, top_k=top_k, rerank=True)
+    settings = get_settings()
+    results = hybrid_search(question, top_k=top_k, rerank=settings.rag_rerank)
+
+    # 拒答只看向量余弦，与是否重排解耦：重排分数随模型/候选数漂移，实测 100% 定准的是余弦
+    top_score = max((r.get("vec_score", 0.0) for r in results), default=0.0)
+    threshold = settings.rag_reject_vector_threshold
 
     # 拒答：最高相关度低于阈值，或没有任何 chunk
-    if not results or results[0]["score"] < REJECT_THRESHOLD:
+    if not results or top_score < threshold:
         ticket_id = _create_ticket(question, scene)
         return {
             "answer": REJECT_REPLY,
@@ -94,9 +101,21 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
     prompt = build_prompt(question, results, scene)
     raw = get_llm_client().chat(prompt)
     text, citations = parse_citations(raw, results)
+
+    # 落地性检查：标出没有资料依据的句子，交给前端标黄提示
+    low_support: list[str] = []
+    if settings.rag_check_support and text:
+        contexts = [r["content"] for r in results]
+        low_support = [
+            r.sentence
+            for r in check_support(text, contexts, threshold=settings.rag_support_threshold)
+            if not r.supported
+        ]
+
     return {
         "answer": text,
         "citations": citations,
         "rejected": False,
         "ticket_id": None,
+        "low_support": low_support,
     }
