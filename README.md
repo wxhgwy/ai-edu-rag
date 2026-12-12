@@ -26,12 +26,25 @@ ai-edu-rag/
 
 - [x] FastAPI 工程底座、配置分层、健康检查
 - [x] 转导师工单表与接口骨架
-- [ ] 文档入库（PDF / Word / Markdown）
-- [ ] 混合检索（BM25 + 向量 + RRF + 重排）
-- [ ] 无依据拒答与工单闭环
-- [ ] 导师作答回灌知识库
+- [x] 文档入库（PDF / Word / Markdown / TXT / PY，含增量更新与去重）
+- [x] 混合检索（BM25 + 向量 + RRF + 重排，四组消融可切换）
+- [x] 无依据拒答与工单闭环
+- [x] 导师作答回灌知识库
 - [ ] 轻量课程知识图谱
 - [ ] 评测集与 RAGAS 评测
+
+## 知识库语料
+
+四门课 / 来源的语料均取自公开开源资料，构建脚本与许可证说明见 [docs/CORPUS.md](docs/CORPUS.md)：
+
+| 课程 | 来源 | 份数 |
+| --- | --- | --- |
+| 数据结构与算法 | krahets/hello-algo（CC BY-NC-SA 4.0） | 99 |
+| Python 程序设计 | Python 官方中文教程（PSF License 2.0） | 87 |
+| 计算机网络 | cworld1/cn-learning（GPL 3.0 + CC BY-NC-SA 4.0） | 126 |
+| 产业项目 | fastapi/full-stack-fastapi-template（MIT） | 27 |
+
+语料原文不入仓库，按 `scripts/build_corpus.py`、`scripts/fetch_python_tutorial.py` 本地构建后可复现。
 
 ## 本地运行
 

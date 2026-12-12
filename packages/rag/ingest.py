@@ -43,7 +43,7 @@ def ingest_file(
     path: str | Path, course: str, force: bool = False, extra_meta: dict | None = None
 ) -> tuple[int, bool]:
     """入库单个文件，返回 (chunk 数, 是否更新)。未变化时返回 (0, False)。"""
-    path = Path(path)
+    path = Path(path).resolve()      # 统一绝对路径，避免相对/绝对混用导致重复入库
     path_str = str(path)
     digest = file_sha256(path)
 

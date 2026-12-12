@@ -26,7 +26,16 @@ CORPUS: dict[str, dict] = {
         "license": "PSF License 2.0 (翻译 CC0)",
         "doc_version": "3.15",
     },
-    # 计算机网络 / 产业项目 后续追加
+    "计算机网络": {
+        "source": "github.com/cworld1/cn-learning",
+        "license": "GPL 3.0 + CC BY-NC-SA 4.0",
+        "doc_version": "main",
+    },
+    "产业项目": {
+        "source": "github.com/fastapi/full-stack-fastapi-template",
+        "license": "MIT",
+        "doc_version": "master",
+    },
 }
 
 
