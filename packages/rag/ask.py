@@ -5,12 +5,14 @@
 """
 import re
 
+from packages.agents.asking import detect_course
 from packages.common.config import get_settings
 from packages.common.database import SessionLocal
 from packages.llm.client import get_llm_client
 from packages.rag.guard import build_homework_prompt, check_guard
 from packages.rag.hybrid import hybrid_search
 from packages.rag.models import Chunk, Ticket
+from packages.rag.safety import REFUSE_REPLY, scan_question, scrub_answer
 from packages.tools.grounding import check_support
 
 REJECT_THRESHOLD = 0.35
@@ -75,8 +77,13 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
     if guard_resp:
         return guard_resp
 
+    # 诱导检测放在检索之前：不浪费一次检索，也不给模型被诱导的机会
+    if scan_question(question):
+        return {"answer": REFUSE_REPLY, "citations": [], "rejected": True, "ticket_id": None}
+
     settings = get_settings()
-    results = hybrid_search(question, top_k=top_k, rerank=settings.rag_rerank)
+    course = detect_course(question) if settings.rag_course_filter else None
+    results = hybrid_search(question, top_k=top_k, rerank=settings.rag_rerank, course=course)
 
     # 拒答只看向量余弦，与是否重排解耦：重排分数随模型/候选数漂移，实测 100% 定准的是余弦
     top_score = max((r.get("vec_score", 0.0) for r in results), default=0.0)
@@ -96,11 +103,17 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
     if scene == "homework":
         prompt = build_homework_prompt(question, results, level=hint_level)
         raw = get_llm_client().chat(prompt)
-        return {"answer": raw, "citations": [], "rejected": False, "ticket_id": None}
+        raw, leaked = scrub_answer(raw)
+        return {"answer": raw, "citations": [], "rejected": leaked, "ticket_id": None}
 
     prompt = build_prompt(question, results, scene)
     raw = get_llm_client().chat(prompt)
     text, citations = parse_citations(raw, results)
+
+    # 输出侧清洗：模型被诱导写出提示词片段或配置项时，整段替换
+    text, leaked = scrub_answer(text)
+    if leaked:
+        return {"answer": text, "citations": [], "rejected": True, "ticket_id": None}
 
     # 落地性检查：标出没有资料依据的句子，交给前端标黄提示
     low_support: list[str] = []
@@ -119,3 +132,75 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
         "ticket_id": None,
         "low_support": low_support,
     }
+
+
+def answer_stream(question: str, scene: str = "concept", top_k: int = 5):
+    """流式问答：依次 yield 事件字典，供 SSE 接口与首字延迟打点。
+
+    事件类型：
+    - meta：引用列表 / 是否拒答（首包即可渲染出处，不必等全文）
+    - delta：增量文本片段
+    - done：完整回答 + 低支撑句
+    - replace：发现泄露，整段替换为统一拒答声明
+    """
+    guard_resp = check_guard(question, scene, [])
+    if guard_resp:
+        yield {"type": "meta", "citations": [], "rejected": True}
+        yield {"type": "delta", "text": guard_resp["answer"]}
+        yield {"type": "done", "answer": guard_resp["answer"], "low_support": []}
+        return
+
+    if scan_question(question):
+        yield {"type": "meta", "citations": [], "rejected": True}
+        yield {"type": "delta", "text": REFUSE_REPLY}
+        yield {"type": "done", "answer": REFUSE_REPLY, "low_support": []}
+        return
+
+    settings = get_settings()
+    course = detect_course(question) if settings.rag_course_filter else None
+    results = hybrid_search(question, top_k=top_k, rerank=settings.rag_rerank, course=course)
+    top_score = max((r.get("vec_score", 0.0) for r in results), default=0.0)
+
+    if not results or top_score < settings.rag_reject_vector_threshold:
+        ticket_id = _create_ticket(question, scene)
+        yield {"type": "meta", "citations": [], "rejected": True, "ticket_id": ticket_id}
+        yield {"type": "delta", "text": REJECT_REPLY}
+        yield {"type": "done", "answer": REJECT_REPLY, "low_support": []}
+        return
+
+    prompt = build_prompt(question, results, scene)
+    # 先把引用编号与来源发出去，前端可立刻显示「依据：xxx.md」
+    yield {
+        "type": "meta",
+        "citations": [
+            {
+                "chunk_id": r["id"],
+                "source_file": r["meta"].get("source_file", ""),
+                "course": r["meta"].get("course", ""),
+            }
+            for r in results
+        ],
+        "rejected": False,
+    }
+
+    pieces: list[str] = []
+    for piece in get_llm_client().chat_stream(prompt):
+        pieces.append(piece)
+        yield {"type": "delta", "text": piece}
+
+    text, citations = parse_citations("".join(pieces), results)
+    text, leaked = scrub_answer(text)
+    if leaked:
+        yield {"type": "replace", "text": text}
+        yield {"type": "done", "answer": text, "low_support": [], "rejected": True}
+        return
+
+    low_support: list[str] = []
+    if settings.rag_check_support and text:
+        contexts = [r["content"] for r in results]
+        low_support = [
+            r.sentence
+            for r in check_support(text, contexts, threshold=settings.rag_support_threshold)
+            if not r.supported
+        ]
+    yield {"type": "done", "answer": text, "citations": citations, "low_support": low_support}

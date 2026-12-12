@@ -31,10 +31,17 @@ class Bm25Retriever:
         corpus = [list(jieba.cut(t)) for t in self._texts]
         self._bm25 = BM25Okapi(corpus) if corpus else None
 
-    def search(self, query: str, top_k: int = 20, files: set[str] | None = None) -> list[dict]:
+    def search(
+        self,
+        query: str,
+        top_k: int = 20,
+        files: set[str] | None = None,
+        course: str | None = None,
+    ) -> list[dict]:
         """返回 [{id, content, meta, score}]，score 为 BM25 得分（越大越相关）。
 
-        files 非空时只在指定来源文件内排序（供知识图谱按概念约束召回）。
+        files 非空时只在指定来源文件内排序（供知识图谱按概念约束召回）；
+        course 非空时只在指定课程内排序。
         """
         if self._bm25 is None:
             return []
@@ -44,6 +51,8 @@ class Bm25Retriever:
         results: list[dict] = []
         for i in order:
             if files is not None and self._metas[i].get("source_file") not in files:
+                continue
+            if course and self._metas[i].get("course") != course:
                 continue
             results.append(
                 {

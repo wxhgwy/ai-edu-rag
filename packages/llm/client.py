@@ -24,13 +24,28 @@ class LLMClient:
         )
 
     def chat(self, prompt: str, temperature: float = 0.1) -> str:
-        """单轮问答，返回模型文本。后续 04 模块再补流式输出方法。"""
+        """单轮问答，返回模型文本。"""
         resp = self._client.chat.completions.create(
             model=self.model,
             messages=[{"role": "user", "content": prompt}],
             temperature=temperature,
         )
         return resp.choices[0].message.content or ""
+
+    def chat_stream(self, prompt: str, temperature: float = 0.1):
+        """流式单轮问答：逐段 yield 增量文本，用于首字延迟打点与前端打字机效果。"""
+        stream = self._client.chat.completions.create(
+            model=self.model,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=temperature,
+            stream=True,
+        )
+        for chunk in stream:
+            if not chunk.choices:
+                continue
+            piece = chunk.choices[0].delta.content
+            if piece:
+                yield piece
 
 
 @lru_cache

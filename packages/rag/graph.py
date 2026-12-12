@@ -123,16 +123,19 @@ def graph_search(
     rerank: bool = True,
     fusion_k: int = DEFAULT_FUSION_K,
     candidate_k: int = CANDIDATE_K,
+    course: str | None = None,
 ) -> list[dict]:
     """图谱约束的三路混合检索；未命中概念时等价于普通混合检索。"""
     kg = get_kg()
     expansion = kg.expand(query)
     if not expansion["files"]:
-        return hybrid_search(query, top_k=top_k, rerank=rerank, fusion_k=fusion_k, candidate_k=candidate_k)
+        return hybrid_search(
+            query, top_k=top_k, rerank=rerank, fusion_k=fusion_k, candidate_k=candidate_k, course=course
+        )
 
-    vec_all = vector_search(query, top_k=candidate_k)
-    bm25_all = get_bm25().search(query, top_k=candidate_k)
-    vec_kg = vector_search(query, top_k=candidate_k, files=expansion["files"])
+    vec_all = vector_search(query, top_k=candidate_k, course=course)
+    bm25_all = get_bm25().search(query, top_k=candidate_k, course=course)
+    vec_kg = vector_search(query, top_k=candidate_k, files=expansion["files"], course=course)
 
     # 三路都是「语义 + 词面」的组合：两路向量给 2 倍权重，BM25 给 1 倍
     fused = rrf_fusion([vec_all, bm25_all, vec_kg], k=fusion_k, weights=[2.0, 1.0, 2.0])

@@ -1,0 +1,2420 @@
+{
+  "eval_set_size": 40,
+  "answerable": 36,
+  "reject": 4,
+  "top_k": 5,
+  "fusion_k": 10,
+  "methods": {
+    "①纯向量": {
+      "top5_hit_rate": 0.9444,
+      "hits": 34,
+      "total": 36,
+      "latency_mean_ms": 845.6,
+      "latency_p95_ms": 401.4,
+      "per_question": [
+        {
+          "id": "H01",
+          "question": "数组和链表到底怎么选？如果主要操作是在中间插入，哪个更合适？",
+          "expected": [
+            "array_and_linkedlist__array.md",
+            "array_and_linkedlist__linked_list.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "array_and_linkedlist__summary.md"
+        },
+        {
+          "id": "H02",
+          "question": "栈用数组实现和用链表实现，各有什么问题？",
+          "expected": [
+            "stack_and_queue__stack.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "stack_and_queue__stack.md"
+        },
+        {
+          "id": "H03",
+          "question": "用两个栈实现一个队列，思路是什么？",
+          "expected": [
+            "stack_and_queue__queue.md",
+            "stack_and_queue__exercises.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "stack_and_queue__queue.md"
+        },
+        {
+          "id": "H04",
+          "question": "哈希表什么时候该扩容，负载因子大了会怎样？",
+          "expected": [
+            "hashing__hash_map.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "hashing__hash_map.md"
+        },
+        {
+          "id": "H05",
+          "question": "哈希冲突的链式地址法和开放寻址法，哪个更省内存、哪个查询更快？",
+          "expected": [
+            "hashing__hash_collision.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "hashing__hash_collision.md"
+        },
+        {
+          "id": "H06",
+          "question": "只给前序遍历和中序遍历的结果，能不能唯一还原一棵二叉树？为什么？",
+          "expected": [
+            "tree__binary_tree_traversal.md",
+            "divide_and_conquer__build_binary_tree_problem.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "tree__summary.md"
+        },
+        {
+          "id": "H07",
+          "question": "堆排序具体是怎么排的，为什么要先建堆？",
+          "expected": [
+            "sorting__heap_sort.md",
+            "heap__heap.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__heap_sort.md"
+        },
+        {
+          "id": "H08",
+          "question": "快速排序什么情况下会退化，退化后复杂度变成多少？",
+          "expected": [
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "sorting__summary.md"
+        },
+        {
+          "id": "H09",
+          "question": "归并排序和快速排序都是分治，为什么一个稳定一个不稳定？",
+          "expected": [
+            "sorting__merge_sort.md",
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 5,
+          "top1": "divide_and_conquer__divide_and_conquer.md"
+        },
+        {
+          "id": "H10",
+          "question": "计数排序为什么只能处理整数，它和桶排序的区别在哪？",
+          "expected": [
+            "sorting__counting_sort.md",
+            "sorting__bucket_sort.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__counting_sort.md"
+        },
+        {
+          "id": "H11",
+          "question": "二分查找为什么必须先有序？数据乱序还能不能用？",
+          "expected": [
+            "searching__binary_search.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "searching__summary.md"
+        },
+        {
+          "id": "H12",
+          "question": "动态规划和分治法的根本区别是什么？为什么背包问题不能直接用分治？",
+          "expected": [
+            "dynamic_programming__dp_problem_features.md",
+            "divide_and_conquer__divide_and_conquer.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "dynamic_programming__dp_problem_features.md"
+        },
+        {
+          "id": "H13",
+          "question": "回溯和深度优先遍历是什么关系？N 皇后问题为什么要剪枝？",
+          "expected": [
+            "backtracking__backtracking_algorithm.md",
+            "backtracking__n_queens_problem.md",
+            "graph__graph_traversal.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "tree__binary_tree_traversal.md"
+        },
+        {
+          "id": "H14",
+          "question": "图的广度优先为什么要用队列，深度优先为什么要用栈或递归？",
+          "expected": [
+            "graph__graph_traversal.md"
+          ],
+          "hit": true,
+          "rank": 4,
+          "top1": "tree__binary_tree_traversal.md"
+        },
+        {
+          "id": "H15",
+          "question": "AVL 树失衡分哪几种情况，分别怎么旋转？",
+          "expected": [
+            "tree__avl_tree.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "tree__avl_tree.md"
+        },
+        {
+          "id": "H16",
+          "question": "O(n log n) 这个量级是怎么来的，快速排序平均为什么是它？",
+          "expected": [
+            "computational_complexity__time_complexity.md",
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__quick_sort.md"
+        },
+        {
+          "id": "H17",
+          "question": "列表推导式和用 for 循环 append，写法上有什么区别，各自适合什么场景？",
+          "expected": [
+            "05_datastructures_02.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "05_datastructures_02.md"
+        },
+        {
+          "id": "H18",
+          "question": "函数默认参数写成空列表会踩什么坑？",
+          "expected": [
+            "04_controlflow_10.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "array_and_linkedlist__list.md"
+        },
+        {
+          "id": "H19",
+          "question": "with 语句为什么能保证文件一定被关闭？",
+          "expected": [
+            "08_errors_09.md",
+            "07_inputoutput_03.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "07_inputoutput_03.md"
+        },
+        {
+          "id": "H20",
+          "question": "在 except 里 raise 之后，finally 还会不会执行？",
+          "expected": [
+            "08_errors_04.md",
+            "08_errors_08.md",
+            "08_errors_05.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "08_errors_08.md"
+        },
+        {
+          "id": "H21",
+          "question": "生成器和迭代器差在哪，yield 到底把什么暂停了？",
+          "expected": [
+            "09_classes_09.md",
+            "09_classes_10.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "09_classes_10.md"
+        },
+        {
+          "id": "H22",
+          "question": "多继承里 super() 到底调用的是哪个父类的方法？",
+          "expected": [
+            "09_classes_06.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "09_classes_06.md"
+        },
+        {
+          "id": "H23",
+          "question": "为什么把列表传进函数里改，外面的列表也跟着变了，而传整数不会？",
+          "expected": [
+            "09_classes_02.md",
+            "09_classes_04.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "array_and_linkedlist__summary.md"
+        },
+        {
+          "id": "H24",
+          "question": "虚拟环境到底解决了什么问题，不建会怎样？",
+          "expected": [
+            "12_venv_02.md",
+            "12_venv_01.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "12_venv_01.md"
+        },
+        {
+          "id": "H25",
+          "question": "三次握手为什么不能两次，四次挥手为什么不能三次？",
+          "expected": [
+            "02-application-layer__048.md",
+            "03-transport-layer__063.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "02-application-layer__048.md"
+        },
+        {
+          "id": "H26",
+          "question": "TCP 的流量控制和拥塞控制是不是一回事？各自解决什么问题？",
+          "expected": [
+            "03-transport-layer__064.md",
+            "03-transport-layer__062.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "03-transport-layer__064.md"
+        },
+        {
+          "id": "H27",
+          "question": "DNS 解析的完整过程是怎样的，递归和迭代分别指谁的行为？",
+          "expected": [
+            "02-application-layer__038.md",
+            "02-application-layer__039.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "02-application-layer__039.md"
+        },
+        {
+          "id": "H28",
+          "question": "既然有 MAC 地址，为什么还要 IP 地址？",
+          "expected": [
+            "06-link-layer-and-lans__110.md",
+            "04-network-layer__078.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__110.md"
+        },
+        {
+          "id": "H29",
+          "question": "交换机是怎么知道该把帧转发到哪个端口的？",
+          "expected": [
+            "06-link-layer-and-lans__112.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__112.md"
+        },
+        {
+          "id": "H30",
+          "question": "NAT 为什么能让多台机器共用一个公网 IP，它改写了报文里的什么？",
+          "expected": [
+            "04-network-layer__079.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "04-network-layer__079.md"
+        },
+        {
+          "id": "H31",
+          "question": "ARP 是干什么用的，为什么不能直接用 IP 地址发帧？",
+          "expected": [
+            "06-link-layer-and-lans__110.md",
+            "06-link-layer-and-lans__118.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__110.md"
+        },
+        {
+          "id": "H32",
+          "question": "TCP 和 UDP 都工作在传输层，为什么视频通话更偏好 UDP？",
+          "expected": [
+            "02-application-layer__046.md",
+            "02-application-layer__026.md",
+            "03-transport-layer__050.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "03-transport-layer__049.md"
+        },
+        {
+          "id": "H33",
+          "question": "FastAPI 里 Depends 是怎么把数据库会话注入到路由函数里的？用完谁来关？",
+          "expected": [
+            "code__api_deps.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "code__api_deps.md"
+        },
+        {
+          "id": "H34",
+          "question": "登录接口发出去的 JWT 后面是怎么校验的，过期了会怎样？",
+          "expected": [
+            "code__core_security.md",
+            "code__api_routes_login.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "code__utils.md"
+        },
+        {
+          "id": "H35",
+          "question": "这个项目里 JWT 的签名密钥和令牌过期时间是在哪儿配置的？",
+          "expected": [
+            "code__core_config.md",
+            "code__core_security.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "code__core_security.md"
+        },
+        {
+          "id": "H36",
+          "question": "这个项目本地开发要起哪些服务，少起一个数据库会怎么样？",
+          "expected": [
+            "docs__development.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "docs__development.md"
+        }
+      ]
+    },
+    "②纯BM25": {
+      "top5_hit_rate": 0.75,
+      "hits": 27,
+      "total": 36,
+      "latency_mean_ms": 50.2,
+      "latency_p95_ms": 12.5,
+      "per_question": [
+        {
+          "id": "H01",
+          "question": "数组和链表到底怎么选？如果主要操作是在中间插入，哪个更合适？",
+          "expected": [
+            "array_and_linkedlist__array.md",
+            "array_and_linkedlist__linked_list.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "array_and_linkedlist__exercises.md"
+        },
+        {
+          "id": "H02",
+          "question": "栈用数组实现和用链表实现，各有什么问题？",
+          "expected": [
+            "stack_and_queue__stack.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "array_and_linkedlist__exercises.md"
+        },
+        {
+          "id": "H03",
+          "question": "用两个栈实现一个队列，思路是什么？",
+          "expected": [
+            "stack_and_queue__queue.md",
+            "stack_and_queue__exercises.md"
+          ],
+          "hit": true,
+          "rank": 5,
+          "top1": "stack_and_queue__summary.md"
+        },
+        {
+          "id": "H04",
+          "question": "哈希表什么时候该扩容，负载因子大了会怎样？",
+          "expected": [
+            "hashing__hash_map.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "hashing__hash_map.md"
+        },
+        {
+          "id": "H05",
+          "question": "哈希冲突的链式地址法和开放寻址法，哪个更省内存、哪个查询更快？",
+          "expected": [
+            "hashing__hash_collision.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "hashing__summary.md"
+        },
+        {
+          "id": "H06",
+          "question": "只给前序遍历和中序遍历的结果，能不能唯一还原一棵二叉树？为什么？",
+          "expected": [
+            "tree__binary_tree_traversal.md",
+            "divide_and_conquer__build_binary_tree_problem.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "divide_and_conquer__exercises.md"
+        },
+        {
+          "id": "H07",
+          "question": "堆排序具体是怎么排的，为什么要先建堆？",
+          "expected": [
+            "sorting__heap_sort.md",
+            "heap__heap.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "divide_and_conquer__divide_and_conquer.md"
+        },
+        {
+          "id": "H08",
+          "question": "快速排序什么情况下会退化，退化后复杂度变成多少？",
+          "expected": [
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "sorting__summary.md"
+        },
+        {
+          "id": "H09",
+          "question": "归并排序和快速排序都是分治，为什么一个稳定一个不稳定？",
+          "expected": [
+            "sorting__merge_sort.md",
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__quick_sort.md"
+        },
+        {
+          "id": "H10",
+          "question": "计数排序为什么只能处理整数，它和桶排序的区别在哪？",
+          "expected": [
+            "sorting__counting_sort.md",
+            "sorting__bucket_sort.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "sorting__exercises.md"
+        },
+        {
+          "id": "H11",
+          "question": "二分查找为什么必须先有序？数据乱序还能不能用？",
+          "expected": [
+            "searching__binary_search.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "hashing__summary.md"
+        },
+        {
+          "id": "H12",
+          "question": "动态规划和分治法的根本区别是什么？为什么背包问题不能直接用分治？",
+          "expected": [
+            "dynamic_programming__dp_problem_features.md",
+            "divide_and_conquer__divide_and_conquer.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "dynamic_programming__dp_problem_features.md"
+        },
+        {
+          "id": "H13",
+          "question": "回溯和深度优先遍历是什么关系？N 皇后问题为什么要剪枝？",
+          "expected": [
+            "backtracking__backtracking_algorithm.md",
+            "backtracking__n_queens_problem.md",
+            "graph__graph_traversal.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "backtracking__summary.md"
+        },
+        {
+          "id": "H14",
+          "question": "图的广度优先为什么要用队列，深度优先为什么要用栈或递归？",
+          "expected": [
+            "graph__graph_traversal.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "graph__exercises.md"
+        },
+        {
+          "id": "H15",
+          "question": "AVL 树失衡分哪几种情况，分别怎么旋转？",
+          "expected": [
+            "tree__avl_tree.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "tree__avl_tree.md"
+        },
+        {
+          "id": "H16",
+          "question": "O(n log n) 这个量级是怎么来的，快速排序平均为什么是它？",
+          "expected": [
+            "computational_complexity__time_complexity.md",
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__quick_sort.md"
+        },
+        {
+          "id": "H17",
+          "question": "列表推导式和用 for 循环 append，写法上有什么区别，各自适合什么场景？",
+          "expected": [
+            "05_datastructures_02.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "05_datastructures_02.md"
+        },
+        {
+          "id": "H18",
+          "question": "函数默认参数写成空列表会踩什么坑？",
+          "expected": [
+            "04_controlflow_10.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "09_classes_04.md"
+        },
+        {
+          "id": "H19",
+          "question": "with 语句为什么能保证文件一定被关闭？",
+          "expected": [
+            "08_errors_09.md",
+            "07_inputoutput_03.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "07_inputoutput_03.md"
+        },
+        {
+          "id": "H20",
+          "question": "在 except 里 raise 之后，finally 还会不会执行？",
+          "expected": [
+            "08_errors_04.md",
+            "08_errors_08.md",
+            "08_errors_05.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "08_errors_08.md"
+        },
+        {
+          "id": "H21",
+          "question": "生成器和迭代器差在哪，yield 到底把什么暂停了？",
+          "expected": [
+            "09_classes_09.md",
+            "09_classes_10.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "09_classes_10.md"
+        },
+        {
+          "id": "H22",
+          "question": "多继承里 super() 到底调用的是哪个父类的方法？",
+          "expected": [
+            "09_classes_06.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "09_classes_06.md"
+        },
+        {
+          "id": "H23",
+          "question": "为什么把列表传进函数里改，外面的列表也跟着变了，而传整数不会？",
+          "expected": [
+            "09_classes_02.md",
+            "09_classes_04.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "array_and_linkedlist__exercises.md"
+        },
+        {
+          "id": "H24",
+          "question": "虚拟环境到底解决了什么问题，不建会怎样？",
+          "expected": [
+            "12_venv_02.md",
+            "12_venv_01.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "12_venv_01.md"
+        },
+        {
+          "id": "H25",
+          "question": "三次握手为什么不能两次，四次挥手为什么不能三次？",
+          "expected": [
+            "02-application-layer__048.md",
+            "03-transport-layer__063.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "03-transport-layer__063.md"
+        },
+        {
+          "id": "H26",
+          "question": "TCP 的流量控制和拥塞控制是不是一回事？各自解决什么问题？",
+          "expected": [
+            "03-transport-layer__064.md",
+            "03-transport-layer__062.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "03-transport-layer__064.md"
+        },
+        {
+          "id": "H27",
+          "question": "DNS 解析的完整过程是怎样的，递归和迭代分别指谁的行为？",
+          "expected": [
+            "02-application-layer__038.md",
+            "02-application-layer__039.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "computational_complexity__exercises.md"
+        },
+        {
+          "id": "H28",
+          "question": "既然有 MAC 地址，为什么还要 IP 地址？",
+          "expected": [
+            "06-link-layer-and-lans__110.md",
+            "04-network-layer__078.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__110.md"
+        },
+        {
+          "id": "H29",
+          "question": "交换机是怎么知道该把帧转发到哪个端口的？",
+          "expected": [
+            "06-link-layer-and-lans__112.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__112.md"
+        },
+        {
+          "id": "H30",
+          "question": "NAT 为什么能让多台机器共用一个公网 IP，它改写了报文里的什么？",
+          "expected": [
+            "04-network-layer__079.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "04-network-layer__079.md"
+        },
+        {
+          "id": "H31",
+          "question": "ARP 是干什么用的，为什么不能直接用 IP 地址发帧？",
+          "expected": [
+            "06-link-layer-and-lans__110.md",
+            "06-link-layer-and-lans__118.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__110.md"
+        },
+        {
+          "id": "H32",
+          "question": "TCP 和 UDP 都工作在传输层，为什么视频通话更偏好 UDP？",
+          "expected": [
+            "02-application-layer__046.md",
+            "02-application-layer__026.md",
+            "03-transport-layer__050.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "03-transport-layer__049.md"
+        },
+        {
+          "id": "H33",
+          "question": "FastAPI 里 Depends 是怎么把数据库会话注入到路由函数里的？用完谁来关？",
+          "expected": [
+            "code__api_deps.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "code__api_deps.md"
+        },
+        {
+          "id": "H34",
+          "question": "登录接口发出去的 JWT 后面是怎么校验的，过期了会怎样？",
+          "expected": [
+            "code__core_security.md",
+            "code__api_routes_login.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "code__api_routes_login.md"
+        },
+        {
+          "id": "H35",
+          "question": "这个项目里 JWT 的签名密钥和令牌过期时间是在哪儿配置的？",
+          "expected": [
+            "code__core_config.md",
+            "code__core_security.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "code__api_routes_login.md"
+        },
+        {
+          "id": "H36",
+          "question": "这个项目本地开发要起哪些服务，少起一个数据库会怎么样？",
+          "expected": [
+            "docs__development.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "01_appetite_01.md"
+        }
+      ]
+    },
+    "③带权RRF": {
+      "top5_hit_rate": 0.9722,
+      "hits": 35,
+      "total": 36,
+      "latency_mean_ms": 361.0,
+      "latency_p95_ms": 388.2,
+      "per_question": [
+        {
+          "id": "H01",
+          "question": "数组和链表到底怎么选？如果主要操作是在中间插入，哪个更合适？",
+          "expected": [
+            "array_and_linkedlist__array.md",
+            "array_and_linkedlist__linked_list.md"
+          ],
+          "hit": true,
+          "rank": 5,
+          "top1": "array_and_linkedlist__ram_and_cache.md"
+        },
+        {
+          "id": "H02",
+          "question": "栈用数组实现和用链表实现，各有什么问题？",
+          "expected": [
+            "stack_and_queue__stack.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "stack_and_queue__stack.md"
+        },
+        {
+          "id": "H03",
+          "question": "用两个栈实现一个队列，思路是什么？",
+          "expected": [
+            "stack_and_queue__queue.md",
+            "stack_and_queue__exercises.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "stack_and_queue__summary.md"
+        },
+        {
+          "id": "H04",
+          "question": "哈希表什么时候该扩容，负载因子大了会怎样？",
+          "expected": [
+            "hashing__hash_map.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "hashing__hash_map.md"
+        },
+        {
+          "id": "H05",
+          "question": "哈希冲突的链式地址法和开放寻址法，哪个更省内存、哪个查询更快？",
+          "expected": [
+            "hashing__hash_collision.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "hashing__summary.md"
+        },
+        {
+          "id": "H06",
+          "question": "只给前序遍历和中序遍历的结果，能不能唯一还原一棵二叉树？为什么？",
+          "expected": [
+            "tree__binary_tree_traversal.md",
+            "divide_and_conquer__build_binary_tree_problem.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "tree__summary.md"
+        },
+        {
+          "id": "H07",
+          "question": "堆排序具体是怎么排的，为什么要先建堆？",
+          "expected": [
+            "sorting__heap_sort.md",
+            "heap__heap.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__heap_sort.md"
+        },
+        {
+          "id": "H08",
+          "question": "快速排序什么情况下会退化，退化后复杂度变成多少？",
+          "expected": [
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "sorting__summary.md"
+        },
+        {
+          "id": "H09",
+          "question": "归并排序和快速排序都是分治，为什么一个稳定一个不稳定？",
+          "expected": [
+            "sorting__merge_sort.md",
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 4,
+          "top1": "divide_and_conquer__divide_and_conquer.md"
+        },
+        {
+          "id": "H10",
+          "question": "计数排序为什么只能处理整数，它和桶排序的区别在哪？",
+          "expected": [
+            "sorting__counting_sort.md",
+            "sorting__bucket_sort.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "sorting__summary.md"
+        },
+        {
+          "id": "H11",
+          "question": "二分查找为什么必须先有序？数据乱序还能不能用？",
+          "expected": [
+            "searching__binary_search.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "searching__summary.md"
+        },
+        {
+          "id": "H12",
+          "question": "动态规划和分治法的根本区别是什么？为什么背包问题不能直接用分治？",
+          "expected": [
+            "dynamic_programming__dp_problem_features.md",
+            "divide_and_conquer__divide_and_conquer.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "dynamic_programming__dp_problem_features.md"
+        },
+        {
+          "id": "H13",
+          "question": "回溯和深度优先遍历是什么关系？N 皇后问题为什么要剪枝？",
+          "expected": [
+            "backtracking__backtracking_algorithm.md",
+            "backtracking__n_queens_problem.md",
+            "graph__graph_traversal.md"
+          ],
+          "hit": true,
+          "rank": 5,
+          "top1": "backtracking__summary.md"
+        },
+        {
+          "id": "H14",
+          "question": "图的广度优先为什么要用队列，深度优先为什么要用栈或递归？",
+          "expected": [
+            "graph__graph_traversal.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "tree__binary_tree_traversal.md"
+        },
+        {
+          "id": "H15",
+          "question": "AVL 树失衡分哪几种情况，分别怎么旋转？",
+          "expected": [
+            "tree__avl_tree.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "tree__avl_tree.md"
+        },
+        {
+          "id": "H16",
+          "question": "O(n log n) 这个量级是怎么来的，快速排序平均为什么是它？",
+          "expected": [
+            "computational_complexity__time_complexity.md",
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__quick_sort.md"
+        },
+        {
+          "id": "H17",
+          "question": "列表推导式和用 for 循环 append，写法上有什么区别，各自适合什么场景？",
+          "expected": [
+            "05_datastructures_02.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "05_datastructures_02.md"
+        },
+        {
+          "id": "H18",
+          "question": "函数默认参数写成空列表会踩什么坑？",
+          "expected": [
+            "04_controlflow_10.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "array_and_linkedlist__list.md"
+        },
+        {
+          "id": "H19",
+          "question": "with 语句为什么能保证文件一定被关闭？",
+          "expected": [
+            "08_errors_09.md",
+            "07_inputoutput_03.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "07_inputoutput_03.md"
+        },
+        {
+          "id": "H20",
+          "question": "在 except 里 raise 之后，finally 还会不会执行？",
+          "expected": [
+            "08_errors_04.md",
+            "08_errors_08.md",
+            "08_errors_05.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "08_errors_08.md"
+        },
+        {
+          "id": "H21",
+          "question": "生成器和迭代器差在哪，yield 到底把什么暂停了？",
+          "expected": [
+            "09_classes_09.md",
+            "09_classes_10.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "09_classes_10.md"
+        },
+        {
+          "id": "H22",
+          "question": "多继承里 super() 到底调用的是哪个父类的方法？",
+          "expected": [
+            "09_classes_06.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "09_classes_06.md"
+        },
+        {
+          "id": "H23",
+          "question": "为什么把列表传进函数里改，外面的列表也跟着变了，而传整数不会？",
+          "expected": [
+            "09_classes_02.md",
+            "09_classes_04.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "array_and_linkedlist__summary.md"
+        },
+        {
+          "id": "H24",
+          "question": "虚拟环境到底解决了什么问题，不建会怎样？",
+          "expected": [
+            "12_venv_02.md",
+            "12_venv_01.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "12_venv_01.md"
+        },
+        {
+          "id": "H25",
+          "question": "三次握手为什么不能两次，四次挥手为什么不能三次？",
+          "expected": [
+            "02-application-layer__048.md",
+            "03-transport-layer__063.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "03-transport-layer__063.md"
+        },
+        {
+          "id": "H26",
+          "question": "TCP 的流量控制和拥塞控制是不是一回事？各自解决什么问题？",
+          "expected": [
+            "03-transport-layer__064.md",
+            "03-transport-layer__062.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "03-transport-layer__064.md"
+        },
+        {
+          "id": "H27",
+          "question": "DNS 解析的完整过程是怎样的，递归和迭代分别指谁的行为？",
+          "expected": [
+            "02-application-layer__038.md",
+            "02-application-layer__039.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "02-application-layer__039.md"
+        },
+        {
+          "id": "H28",
+          "question": "既然有 MAC 地址，为什么还要 IP 地址？",
+          "expected": [
+            "06-link-layer-and-lans__110.md",
+            "04-network-layer__078.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__110.md"
+        },
+        {
+          "id": "H29",
+          "question": "交换机是怎么知道该把帧转发到哪个端口的？",
+          "expected": [
+            "06-link-layer-and-lans__112.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__112.md"
+        },
+        {
+          "id": "H30",
+          "question": "NAT 为什么能让多台机器共用一个公网 IP，它改写了报文里的什么？",
+          "expected": [
+            "04-network-layer__079.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "04-network-layer__079.md"
+        },
+        {
+          "id": "H31",
+          "question": "ARP 是干什么用的，为什么不能直接用 IP 地址发帧？",
+          "expected": [
+            "06-link-layer-and-lans__110.md",
+            "06-link-layer-and-lans__118.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__110.md"
+        },
+        {
+          "id": "H32",
+          "question": "TCP 和 UDP 都工作在传输层，为什么视频通话更偏好 UDP？",
+          "expected": [
+            "02-application-layer__046.md",
+            "02-application-layer__026.md",
+            "03-transport-layer__050.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "03-transport-layer__049.md"
+        },
+        {
+          "id": "H33",
+          "question": "FastAPI 里 Depends 是怎么把数据库会话注入到路由函数里的？用完谁来关？",
+          "expected": [
+            "code__api_deps.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "code__api_deps.md"
+        },
+        {
+          "id": "H34",
+          "question": "登录接口发出去的 JWT 后面是怎么校验的，过期了会怎样？",
+          "expected": [
+            "code__core_security.md",
+            "code__api_routes_login.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "code__api_routes_login.md"
+        },
+        {
+          "id": "H35",
+          "question": "这个项目里 JWT 的签名密钥和令牌过期时间是在哪儿配置的？",
+          "expected": [
+            "code__core_config.md",
+            "code__core_security.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "code__core_security.md"
+        },
+        {
+          "id": "H36",
+          "question": "这个项目本地开发要起哪些服务，少起一个数据库会怎么样？",
+          "expected": [
+            "docs__development.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "01_appetite_01.md"
+        }
+      ]
+    },
+    "④RRF+重排": {
+      "top5_hit_rate": 0.9444,
+      "hits": 34,
+      "total": 36,
+      "latency_mean_ms": 6825.9,
+      "latency_p95_ms": 7610.1,
+      "per_question": [
+        {
+          "id": "H01",
+          "question": "数组和链表到底怎么选？如果主要操作是在中间插入，哪个更合适？",
+          "expected": [
+            "array_and_linkedlist__array.md",
+            "array_and_linkedlist__linked_list.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "array_and_linkedlist__ram_and_cache.md"
+        },
+        {
+          "id": "H02",
+          "question": "栈用数组实现和用链表实现，各有什么问题？",
+          "expected": [
+            "stack_and_queue__stack.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "array_and_linkedlist__ram_and_cache.md"
+        },
+        {
+          "id": "H03",
+          "question": "用两个栈实现一个队列，思路是什么？",
+          "expected": [
+            "stack_and_queue__queue.md",
+            "stack_and_queue__exercises.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "stack_and_queue__queue.md"
+        },
+        {
+          "id": "H04",
+          "question": "哈希表什么时候该扩容，负载因子大了会怎样？",
+          "expected": [
+            "hashing__hash_map.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "hashing__hash_map.md"
+        },
+        {
+          "id": "H05",
+          "question": "哈希冲突的链式地址法和开放寻址法，哪个更省内存、哪个查询更快？",
+          "expected": [
+            "hashing__hash_collision.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "hashing__hash_collision.md"
+        },
+        {
+          "id": "H06",
+          "question": "只给前序遍历和中序遍历的结果，能不能唯一还原一棵二叉树？为什么？",
+          "expected": [
+            "tree__binary_tree_traversal.md",
+            "divide_and_conquer__build_binary_tree_problem.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "tree__array_representation_of_tree.md"
+        },
+        {
+          "id": "H07",
+          "question": "堆排序具体是怎么排的，为什么要先建堆？",
+          "expected": [
+            "sorting__heap_sort.md",
+            "heap__heap.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__heap_sort.md"
+        },
+        {
+          "id": "H08",
+          "question": "快速排序什么情况下会退化，退化后复杂度变成多少？",
+          "expected": [
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "sorting__summary.md"
+        },
+        {
+          "id": "H09",
+          "question": "归并排序和快速排序都是分治，为什么一个稳定一个不稳定？",
+          "expected": [
+            "sorting__merge_sort.md",
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__quick_sort.md"
+        },
+        {
+          "id": "H10",
+          "question": "计数排序为什么只能处理整数，它和桶排序的区别在哪？",
+          "expected": [
+            "sorting__counting_sort.md",
+            "sorting__bucket_sort.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "sorting__summary.md"
+        },
+        {
+          "id": "H11",
+          "question": "二分查找为什么必须先有序？数据乱序还能不能用？",
+          "expected": [
+            "searching__binary_search.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "searching__binary_search.md"
+        },
+        {
+          "id": "H12",
+          "question": "动态规划和分治法的根本区别是什么？为什么背包问题不能直接用分治？",
+          "expected": [
+            "dynamic_programming__dp_problem_features.md",
+            "divide_and_conquer__divide_and_conquer.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "dynamic_programming__dp_problem_features.md"
+        },
+        {
+          "id": "H13",
+          "question": "回溯和深度优先遍历是什么关系？N 皇后问题为什么要剪枝？",
+          "expected": [
+            "backtracking__backtracking_algorithm.md",
+            "backtracking__n_queens_problem.md",
+            "graph__graph_traversal.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "backtracking__summary.md"
+        },
+        {
+          "id": "H14",
+          "question": "图的广度优先为什么要用队列，深度优先为什么要用栈或递归？",
+          "expected": [
+            "graph__graph_traversal.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "tree__binary_tree_traversal.md"
+        },
+        {
+          "id": "H15",
+          "question": "AVL 树失衡分哪几种情况，分别怎么旋转？",
+          "expected": [
+            "tree__avl_tree.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "tree__avl_tree.md"
+        },
+        {
+          "id": "H16",
+          "question": "O(n log n) 这个量级是怎么来的，快速排序平均为什么是它？",
+          "expected": [
+            "computational_complexity__time_complexity.md",
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__quick_sort.md"
+        },
+        {
+          "id": "H17",
+          "question": "列表推导式和用 for 循环 append，写法上有什么区别，各自适合什么场景？",
+          "expected": [
+            "05_datastructures_02.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "05_datastructures_02.md"
+        },
+        {
+          "id": "H18",
+          "question": "函数默认参数写成空列表会踩什么坑？",
+          "expected": [
+            "04_controlflow_10.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "03_introduction_02.md"
+        },
+        {
+          "id": "H19",
+          "question": "with 语句为什么能保证文件一定被关闭？",
+          "expected": [
+            "08_errors_09.md",
+            "07_inputoutput_03.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "07_inputoutput_03.md"
+        },
+        {
+          "id": "H20",
+          "question": "在 except 里 raise 之后，finally 还会不会执行？",
+          "expected": [
+            "08_errors_04.md",
+            "08_errors_08.md",
+            "08_errors_05.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "08_errors_08.md"
+        },
+        {
+          "id": "H21",
+          "question": "生成器和迭代器差在哪，yield 到底把什么暂停了？",
+          "expected": [
+            "09_classes_09.md",
+            "09_classes_10.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "09_classes_10.md"
+        },
+        {
+          "id": "H22",
+          "question": "多继承里 super() 到底调用的是哪个父类的方法？",
+          "expected": [
+            "09_classes_06.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "09_classes_06.md"
+        },
+        {
+          "id": "H23",
+          "question": "为什么把列表传进函数里改，外面的列表也跟着变了，而传整数不会？",
+          "expected": [
+            "09_classes_02.md",
+            "09_classes_04.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "array_and_linkedlist__summary.md"
+        },
+        {
+          "id": "H24",
+          "question": "虚拟环境到底解决了什么问题，不建会怎样？",
+          "expected": [
+            "12_venv_02.md",
+            "12_venv_01.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "12_venv_02.md"
+        },
+        {
+          "id": "H25",
+          "question": "三次握手为什么不能两次，四次挥手为什么不能三次？",
+          "expected": [
+            "02-application-layer__048.md",
+            "03-transport-layer__063.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "03-transport-layer__063.md"
+        },
+        {
+          "id": "H26",
+          "question": "TCP 的流量控制和拥塞控制是不是一回事？各自解决什么问题？",
+          "expected": [
+            "03-transport-layer__064.md",
+            "03-transport-layer__062.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "03-transport-layer__064.md"
+        },
+        {
+          "id": "H27",
+          "question": "DNS 解析的完整过程是怎样的，递归和迭代分别指谁的行为？",
+          "expected": [
+            "02-application-layer__038.md",
+            "02-application-layer__039.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "computational_complexity__iteration_and_recursion.md"
+        },
+        {
+          "id": "H28",
+          "question": "既然有 MAC 地址，为什么还要 IP 地址？",
+          "expected": [
+            "06-link-layer-and-lans__110.md",
+            "04-network-layer__078.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__110.md"
+        },
+        {
+          "id": "H29",
+          "question": "交换机是怎么知道该把帧转发到哪个端口的？",
+          "expected": [
+            "06-link-layer-and-lans__112.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__112.md"
+        },
+        {
+          "id": "H30",
+          "question": "NAT 为什么能让多台机器共用一个公网 IP，它改写了报文里的什么？",
+          "expected": [
+            "04-network-layer__079.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "04-network-layer__079.md"
+        },
+        {
+          "id": "H31",
+          "question": "ARP 是干什么用的，为什么不能直接用 IP 地址发帧？",
+          "expected": [
+            "06-link-layer-and-lans__110.md",
+            "06-link-layer-and-lans__118.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__110.md"
+        },
+        {
+          "id": "H32",
+          "question": "TCP 和 UDP 都工作在传输层，为什么视频通话更偏好 UDP？",
+          "expected": [
+            "02-application-layer__046.md",
+            "02-application-layer__026.md",
+            "03-transport-layer__050.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "02-application-layer__048.md"
+        },
+        {
+          "id": "H33",
+          "question": "FastAPI 里 Depends 是怎么把数据库会话注入到路由函数里的？用完谁来关？",
+          "expected": [
+            "code__api_deps.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "code__api_deps.md"
+        },
+        {
+          "id": "H34",
+          "question": "登录接口发出去的 JWT 后面是怎么校验的，过期了会怎样？",
+          "expected": [
+            "code__core_security.md",
+            "code__api_routes_login.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "code__utils.md"
+        },
+        {
+          "id": "H35",
+          "question": "这个项目里 JWT 的签名密钥和令牌过期时间是在哪儿配置的？",
+          "expected": [
+            "code__core_config.md",
+            "code__core_security.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "code__core_security.md"
+        },
+        {
+          "id": "H36",
+          "question": "这个项目本地开发要起哪些服务，少起一个数据库会怎么样？",
+          "expected": [
+            "docs__development.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "docs__development.md"
+        }
+      ]
+    },
+    "⑤RRF+图谱": {
+      "top5_hit_rate": 0.9722,
+      "hits": 35,
+      "total": 36,
+      "latency_mean_ms": 671.6,
+      "latency_p95_ms": 791.8,
+      "per_question": [
+        {
+          "id": "H01",
+          "question": "数组和链表到底怎么选？如果主要操作是在中间插入，哪个更合适？",
+          "expected": [
+            "array_and_linkedlist__array.md",
+            "array_and_linkedlist__linked_list.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "array_and_linkedlist__ram_and_cache.md"
+        },
+        {
+          "id": "H02",
+          "question": "栈用数组实现和用链表实现，各有什么问题？",
+          "expected": [
+            "stack_and_queue__stack.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "stack_and_queue__stack.md"
+        },
+        {
+          "id": "H03",
+          "question": "用两个栈实现一个队列，思路是什么？",
+          "expected": [
+            "stack_and_queue__queue.md",
+            "stack_and_queue__exercises.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "stack_and_queue__queue.md"
+        },
+        {
+          "id": "H04",
+          "question": "哈希表什么时候该扩容，负载因子大了会怎样？",
+          "expected": [
+            "hashing__hash_map.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "hashing__hash_map.md"
+        },
+        {
+          "id": "H05",
+          "question": "哈希冲突的链式地址法和开放寻址法，哪个更省内存、哪个查询更快？",
+          "expected": [
+            "hashing__hash_collision.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "hashing__hash_collision.md"
+        },
+        {
+          "id": "H06",
+          "question": "只给前序遍历和中序遍历的结果，能不能唯一还原一棵二叉树？为什么？",
+          "expected": [
+            "tree__binary_tree_traversal.md",
+            "divide_and_conquer__build_binary_tree_problem.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "tree__binary_tree_traversal.md"
+        },
+        {
+          "id": "H07",
+          "question": "堆排序具体是怎么排的，为什么要先建堆？",
+          "expected": [
+            "sorting__heap_sort.md",
+            "heap__heap.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__heap_sort.md"
+        },
+        {
+          "id": "H08",
+          "question": "快速排序什么情况下会退化，退化后复杂度变成多少？",
+          "expected": [
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__quick_sort.md"
+        },
+        {
+          "id": "H09",
+          "question": "归并排序和快速排序都是分治，为什么一个稳定一个不稳定？",
+          "expected": [
+            "sorting__merge_sort.md",
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 5,
+          "top1": "divide_and_conquer__divide_and_conquer.md"
+        },
+        {
+          "id": "H10",
+          "question": "计数排序为什么只能处理整数，它和桶排序的区别在哪？",
+          "expected": [
+            "sorting__counting_sort.md",
+            "sorting__bucket_sort.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__counting_sort.md"
+        },
+        {
+          "id": "H11",
+          "question": "二分查找为什么必须先有序？数据乱序还能不能用？",
+          "expected": [
+            "searching__binary_search.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "searching__binary_search.md"
+        },
+        {
+          "id": "H12",
+          "question": "动态规划和分治法的根本区别是什么？为什么背包问题不能直接用分治？",
+          "expected": [
+            "dynamic_programming__dp_problem_features.md",
+            "divide_and_conquer__divide_and_conquer.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "dynamic_programming__dp_problem_features.md"
+        },
+        {
+          "id": "H13",
+          "question": "回溯和深度优先遍历是什么关系？N 皇后问题为什么要剪枝？",
+          "expected": [
+            "backtracking__backtracking_algorithm.md",
+            "backtracking__n_queens_problem.md",
+            "graph__graph_traversal.md"
+          ],
+          "hit": true,
+          "rank": 5,
+          "top1": "tree__binary_tree_traversal.md"
+        },
+        {
+          "id": "H14",
+          "question": "图的广度优先为什么要用队列，深度优先为什么要用栈或递归？",
+          "expected": [
+            "graph__graph_traversal.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "tree__binary_tree_traversal.md"
+        },
+        {
+          "id": "H15",
+          "question": "AVL 树失衡分哪几种情况，分别怎么旋转？",
+          "expected": [
+            "tree__avl_tree.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "tree__avl_tree.md"
+        },
+        {
+          "id": "H16",
+          "question": "O(n log n) 这个量级是怎么来的，快速排序平均为什么是它？",
+          "expected": [
+            "computational_complexity__time_complexity.md",
+            "sorting__quick_sort.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "sorting__quick_sort.md"
+        },
+        {
+          "id": "H17",
+          "question": "列表推导式和用 for 循环 append，写法上有什么区别，各自适合什么场景？",
+          "expected": [
+            "05_datastructures_02.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "05_datastructures_02.md"
+        },
+        {
+          "id": "H18",
+          "question": "函数默认参数写成空列表会踩什么坑？",
+          "expected": [
+            "04_controlflow_10.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "array_and_linkedlist__list.md"
+        },
+        {
+          "id": "H19",
+          "question": "with 语句为什么能保证文件一定被关闭？",
+          "expected": [
+            "08_errors_09.md",
+            "07_inputoutput_03.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "07_inputoutput_03.md"
+        },
+        {
+          "id": "H20",
+          "question": "在 except 里 raise 之后，finally 还会不会执行？",
+          "expected": [
+            "08_errors_04.md",
+            "08_errors_08.md",
+            "08_errors_05.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "08_errors_08.md"
+        },
+        {
+          "id": "H21",
+          "question": "生成器和迭代器差在哪，yield 到底把什么暂停了？",
+          "expected": [
+            "09_classes_09.md",
+            "09_classes_10.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "09_classes_10.md"
+        },
+        {
+          "id": "H22",
+          "question": "多继承里 super() 到底调用的是哪个父类的方法？",
+          "expected": [
+            "09_classes_06.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "09_classes_06.md"
+        },
+        {
+          "id": "H23",
+          "question": "为什么把列表传进函数里改，外面的列表也跟着变了，而传整数不会？",
+          "expected": [
+            "09_classes_02.md",
+            "09_classes_04.md"
+          ],
+          "hit": false,
+          "rank": null,
+          "top1": "04_controlflow_04.md"
+        },
+        {
+          "id": "H24",
+          "question": "虚拟环境到底解决了什么问题，不建会怎样？",
+          "expected": [
+            "12_venv_02.md",
+            "12_venv_01.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "12_venv_01.md"
+        },
+        {
+          "id": "H25",
+          "question": "三次握手为什么不能两次，四次挥手为什么不能三次？",
+          "expected": [
+            "02-application-layer__048.md",
+            "03-transport-layer__063.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "02-application-layer__048.md"
+        },
+        {
+          "id": "H26",
+          "question": "TCP 的流量控制和拥塞控制是不是一回事？各自解决什么问题？",
+          "expected": [
+            "03-transport-layer__064.md",
+            "03-transport-layer__062.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "03-transport-layer__064.md"
+        },
+        {
+          "id": "H27",
+          "question": "DNS 解析的完整过程是怎样的，递归和迭代分别指谁的行为？",
+          "expected": [
+            "02-application-layer__038.md",
+            "02-application-layer__039.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "02-application-layer__039.md"
+        },
+        {
+          "id": "H28",
+          "question": "既然有 MAC 地址，为什么还要 IP 地址？",
+          "expected": [
+            "06-link-layer-and-lans__110.md",
+            "04-network-layer__078.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__110.md"
+        },
+        {
+          "id": "H29",
+          "question": "交换机是怎么知道该把帧转发到哪个端口的？",
+          "expected": [
+            "06-link-layer-and-lans__112.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "06-link-layer-and-lans__112.md"
+        },
+        {
+          "id": "H30",
+          "question": "NAT 为什么能让多台机器共用一个公网 IP，它改写了报文里的什么？",
+          "expected": [
+            "04-network-layer__079.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "04-network-layer__079.md"
+        },
+        {
+          "id": "H31",
+          "question": "ARP 是干什么用的，为什么不能直接用 IP 地址发帧？",
+          "expected": [
+            "06-link-layer-and-lans__110.md",
+            "06-link-layer-and-lans__118.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "04-network-layer__079.md"
+        },
+        {
+          "id": "H32",
+          "question": "TCP 和 UDP 都工作在传输层，为什么视频通话更偏好 UDP？",
+          "expected": [
+            "02-application-layer__046.md",
+            "02-application-layer__026.md",
+            "03-transport-layer__050.md"
+          ],
+          "hit": true,
+          "rank": 2,
+          "top1": "03-transport-layer__049.md"
+        },
+        {
+          "id": "H33",
+          "question": "FastAPI 里 Depends 是怎么把数据库会话注入到路由函数里的？用完谁来关？",
+          "expected": [
+            "code__api_deps.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "code__api_deps.md"
+        },
+        {
+          "id": "H34",
+          "question": "登录接口发出去的 JWT 后面是怎么校验的，过期了会怎样？",
+          "expected": [
+            "code__core_security.md",
+            "code__api_routes_login.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "code__api_routes_login.md"
+        },
+        {
+          "id": "H35",
+          "question": "这个项目里 JWT 的签名密钥和令牌过期时间是在哪儿配置的？",
+          "expected": [
+            "code__core_config.md",
+            "code__core_security.md"
+          ],
+          "hit": true,
+          "rank": 1,
+          "top1": "code__core_security.md"
+        },
+        {
+          "id": "H36",
+          "question": "这个项目本地开发要起哪些服务，少起一个数据库会怎么样？",
+          "expected": [
+            "docs__development.md"
+          ],
+          "hit": true,
+          "rank": 3,
+          "top1": "01_appetite_01.md"
+        }
+      ]
+    }
+  },
+  "rejection": {
+    "rerank": {
+      "signal": "重排分数",
+      "threshold": 0.2,
+      "reject_accuracy": 1.0,
+      "reject_ok": 4,
+      "reject_total": 4,
+      "false_reject_rate": 0.0556,
+      "false_reject": 2,
+      "answer_total": 36
+    },
+    "vector": {
+      "signal": "向量余弦",
+      "threshold": 0.58,
+      "reject_accuracy": 1.0,
+      "reject_ok": 4,
+      "reject_total": 4,
+      "false_reject_rate": 0.0556,
+      "false_reject": 2,
+      "answer_total": 36
+    }
+  },
+  "calibration": {
+    "rerank_score": {
+      "pos_min": 0.0742,
+      "pos_median": 0.9648,
+      "neg_max": 0.1104,
+      "neg_median": 0.0378,
+      "suggested_threshold": 0.092,
+      "best_threshold": 0.2,
+      "best_accuracy": 0.95,
+      "grid": [
+        {
+          "threshold": 0.0,
+          "accuracy": 0.9
+        },
+        {
+          "threshold": 0.05,
+          "accuracy": 0.95
+        },
+        {
+          "threshold": 0.1,
+          "accuracy": 0.95
+        },
+        {
+          "threshold": 0.15,
+          "accuracy": 0.95
+        },
+        {
+          "threshold": 0.2,
+          "accuracy": 0.95
+        },
+        {
+          "threshold": 0.25,
+          "accuracy": 0.925
+        },
+        {
+          "threshold": 0.3,
+          "accuracy": 0.925
+        },
+        {
+          "threshold": 0.35,
+          "accuracy": 0.925
+        },
+        {
+          "threshold": 0.4,
+          "accuracy": 0.925
+        }
+      ]
+    },
+    "vector_cosine": {
+      "pos_min": 0.5162,
+      "pos_median": 0.6611,
+      "neg_max": 0.5493,
+      "neg_median": 0.472,
+      "suggested_threshold": 0.533,
+      "best_threshold": 0.58,
+      "best_accuracy": 0.95,
+      "grid": [
+        {
+          "threshold": 0.33,
+          "accuracy": 0.9
+        },
+        {
+          "threshold": 0.38,
+          "accuracy": 0.9
+        },
+        {
+          "threshold": 0.43,
+          "accuracy": 0.9
+        },
+        {
+          "threshold": 0.48,
+          "accuracy": 0.95
+        },
+        {
+          "threshold": 0.53,
+          "accuracy": 0.95
+        },
+        {
+          "threshold": 0.58,
+          "accuracy": 0.95
+        },
+        {
+          "threshold": 0.63,
+          "accuracy": 0.75
+        },
+        {
+          "threshold": 0.68,
+          "accuracy": 0.425
+        },
+        {
+          "threshold": 0.73,
+          "accuracy": 0.2
+        }
+      ]
+    },
+    "details": [
+      {
+        "id": "H01",
+        "question": "数组和链表到底怎么选？如果主要操作是在中间插入，哪个更合适？",
+        "is_reject": false,
+        "top_score": 0.9851,
+        "vec_score": 0.7234,
+        "top_file": "array_and_linkedlist__ram_and_cache.md"
+      },
+      {
+        "id": "H02",
+        "question": "栈用数组实现和用链表实现，各有什么问题？",
+        "is_reject": false,
+        "top_score": 0.9919,
+        "vec_score": 0.7697,
+        "top_file": "array_and_linkedlist__ram_and_cache.md"
+      },
+      {
+        "id": "H03",
+        "question": "用两个栈实现一个队列，思路是什么？",
+        "is_reject": false,
+        "top_score": 0.9193,
+        "vec_score": 0.685,
+        "top_file": "stack_and_queue__queue.md"
+      },
+      {
+        "id": "H04",
+        "question": "哈希表什么时候该扩容，负载因子大了会怎样？",
+        "is_reject": false,
+        "top_score": 0.9918,
+        "vec_score": 0.7343,
+        "top_file": "hashing__hash_map.md"
+      },
+      {
+        "id": "H05",
+        "question": "哈希冲突的链式地址法和开放寻址法，哪个更省内存、哪个查询更快？",
+        "is_reject": false,
+        "top_score": 0.9956,
+        "vec_score": 0.6512,
+        "top_file": "hashing__hash_collision.md"
+      },
+      {
+        "id": "H06",
+        "question": "只给前序遍历和中序遍历的结果，能不能唯一还原一棵二叉树？为什么？",
+        "is_reject": false,
+        "top_score": 0.9928,
+        "vec_score": 0.6611,
+        "top_file": "tree__array_representation_of_tree.md"
+      },
+      {
+        "id": "H07",
+        "question": "堆排序具体是怎么排的，为什么要先建堆？",
+        "is_reject": false,
+        "top_score": 0.9767,
+        "vec_score": 0.6816,
+        "top_file": "sorting__heap_sort.md"
+      },
+      {
+        "id": "H08",
+        "question": "快速排序什么情况下会退化，退化后复杂度变成多少？",
+        "is_reject": false,
+        "top_score": 0.9496,
+        "vec_score": 0.6447,
+        "top_file": "sorting__summary.md"
+      },
+      {
+        "id": "H09",
+        "question": "归并排序和快速排序都是分治，为什么一个稳定一个不稳定？",
+        "is_reject": false,
+        "top_score": 0.9826,
+        "vec_score": 0.6261,
+        "top_file": "sorting__quick_sort.md"
+      },
+      {
+        "id": "H10",
+        "question": "计数排序为什么只能处理整数，它和桶排序的区别在哪？",
+        "is_reject": false,
+        "top_score": 0.9896,
+        "vec_score": 0.6595,
+        "top_file": "sorting__summary.md"
+      },
+      {
+        "id": "H11",
+        "question": "二分查找为什么必须先有序？数据乱序还能不能用？",
+        "is_reject": false,
+        "top_score": 0.9645,
+        "vec_score": 0.6837,
+        "top_file": "searching__binary_search.md"
+      },
+      {
+        "id": "H12",
+        "question": "动态规划和分治法的根本区别是什么？为什么背包问题不能直接用分治？",
+        "is_reject": false,
+        "top_score": 0.9529,
+        "vec_score": 0.6373,
+        "top_file": "dynamic_programming__dp_problem_features.md"
+      },
+      {
+        "id": "H13",
+        "question": "回溯和深度优先遍历是什么关系？N 皇后问题为什么要剪枝？",
+        "is_reject": false,
+        "top_score": 0.9825,
+        "vec_score": 0.6204,
+        "top_file": "backtracking__summary.md"
+      },
+      {
+        "id": "H14",
+        "question": "图的广度优先为什么要用队列，深度优先为什么要用栈或递归？",
+        "is_reject": false,
+        "top_score": 0.9916,
+        "vec_score": 0.7083,
+        "top_file": "tree__binary_tree_traversal.md"
+      },
+      {
+        "id": "H15",
+        "question": "AVL 树失衡分哪几种情况，分别怎么旋转？",
+        "is_reject": false,
+        "top_score": 0.9941,
+        "vec_score": 0.7209,
+        "top_file": "tree__avl_tree.md"
+      },
+      {
+        "id": "H16",
+        "question": "O(n log n) 这个量级是怎么来的，快速排序平均为什么是它？",
+        "is_reject": false,
+        "top_score": 0.9928,
+        "vec_score": 0.6616,
+        "top_file": "sorting__quick_sort.md"
+      },
+      {
+        "id": "H17",
+        "question": "列表推导式和用 for 循环 append，写法上有什么区别，各自适合什么场景？",
+        "is_reject": false,
+        "top_score": 0.876,
+        "vec_score": 0.5802,
+        "top_file": "05_datastructures_02.md"
+      },
+      {
+        "id": "H18",
+        "question": "函数默认参数写成空列表会踩什么坑？",
+        "is_reject": false,
+        "top_score": 0.1493,
+        "vec_score": 0.5683,
+        "top_file": "03_introduction_02.md"
+      },
+      {
+        "id": "H19",
+        "question": "with 语句为什么能保证文件一定被关闭？",
+        "is_reject": false,
+        "top_score": 0.7532,
+        "vec_score": 0.6657,
+        "top_file": "07_inputoutput_03.md"
+      },
+      {
+        "id": "H20",
+        "question": "在 except 里 raise 之后，finally 还会不会执行？",
+        "is_reject": false,
+        "top_score": 0.7614,
+        "vec_score": 0.5835,
+        "top_file": "08_errors_08.md"
+      },
+      {
+        "id": "H21",
+        "question": "生成器和迭代器差在哪，yield 到底把什么暂停了？",
+        "is_reject": false,
+        "top_score": 0.8091,
+        "vec_score": 0.6492,
+        "top_file": "09_classes_10.md"
+      },
+      {
+        "id": "H22",
+        "question": "多继承里 super() 到底调用的是哪个父类的方法？",
+        "is_reject": false,
+        "top_score": 0.9825,
+        "vec_score": 0.661,
+        "top_file": "09_classes_06.md"
+      },
+      {
+        "id": "H23",
+        "question": "为什么把列表传进函数里改，外面的列表也跟着变了，而传整数不会？",
+        "is_reject": false,
+        "top_score": 0.6381,
+        "vec_score": 0.6732,
+        "top_file": "array_and_linkedlist__summary.md"
+      },
+      {
+        "id": "H24",
+        "question": "虚拟环境到底解决了什么问题，不建会怎样？",
+        "is_reject": false,
+        "top_score": 0.5575,
+        "vec_score": 0.5162,
+        "top_file": "12_venv_02.md"
+      },
+      {
+        "id": "H25",
+        "question": "三次握手为什么不能两次，四次挥手为什么不能三次？",
+        "is_reject": false,
+        "top_score": 0.8821,
+        "vec_score": 0.6355,
+        "top_file": "03-transport-layer__063.md"
+      },
+      {
+        "id": "H26",
+        "question": "TCP 的流量控制和拥塞控制是不是一回事？各自解决什么问题？",
+        "is_reject": false,
+        "top_score": 0.9978,
+        "vec_score": 0.7659,
+        "top_file": "03-transport-layer__064.md"
+      },
+      {
+        "id": "H27",
+        "question": "DNS 解析的完整过程是怎样的，递归和迭代分别指谁的行为？",
+        "is_reject": false,
+        "top_score": 0.4246,
+        "vec_score": 0.6126,
+        "top_file": "computational_complexity__iteration_and_recursion.md"
+      },
+      {
+        "id": "H28",
+        "question": "既然有 MAC 地址，为什么还要 IP 地址？",
+        "is_reject": false,
+        "top_score": 0.9101,
+        "vec_score": 0.6608,
+        "top_file": "06-link-layer-and-lans__110.md"
+      },
+      {
+        "id": "H29",
+        "question": "交换机是怎么知道该把帧转发到哪个端口的？",
+        "is_reject": false,
+        "top_score": 0.9775,
+        "vec_score": 0.6815,
+        "top_file": "06-link-layer-and-lans__112.md"
+      },
+      {
+        "id": "H30",
+        "question": "NAT 为什么能让多台机器共用一个公网 IP，它改写了报文里的什么？",
+        "is_reject": false,
+        "top_score": 0.969,
+        "vec_score": 0.6659,
+        "top_file": "04-network-layer__079.md"
+      },
+      {
+        "id": "H31",
+        "question": "ARP 是干什么用的，为什么不能直接用 IP 地址发帧？",
+        "is_reject": false,
+        "top_score": 0.9651,
+        "vec_score": 0.7428,
+        "top_file": "06-link-layer-and-lans__110.md"
+      },
+      {
+        "id": "H32",
+        "question": "TCP 和 UDP 都工作在传输层，为什么视频通话更偏好 UDP？",
+        "is_reject": false,
+        "top_score": 0.9881,
+        "vec_score": 0.7059,
+        "top_file": "02-application-layer__048.md"
+      },
+      {
+        "id": "H33",
+        "question": "FastAPI 里 Depends 是怎么把数据库会话注入到路由函数里的？用完谁来关？",
+        "is_reject": false,
+        "top_score": 0.8899,
+        "vec_score": 0.6902,
+        "top_file": "code__api_deps.md"
+      },
+      {
+        "id": "H34",
+        "question": "登录接口发出去的 JWT 后面是怎么校验的，过期了会怎样？",
+        "is_reject": false,
+        "top_score": 0.8071,
+        "vec_score": 0.6235,
+        "top_file": "code__utils.md"
+      },
+      {
+        "id": "H35",
+        "question": "这个项目里 JWT 的签名密钥和令牌过期时间是在哪儿配置的？",
+        "is_reject": false,
+        "top_score": 0.0742,
+        "vec_score": 0.6167,
+        "top_file": "code__core_security.md"
+      },
+      {
+        "id": "H36",
+        "question": "这个项目本地开发要起哪些服务，少起一个数据库会怎么样？",
+        "is_reject": false,
+        "top_score": 0.2437,
+        "vec_score": 0.5818,
+        "top_file": "docs__development.md"
+      },
+      {
+        "id": "H37",
+        "question": "操作系统里进程和线程到底有什么区别？",
+        "is_reject": true,
+        "top_score": 0.0563,
+        "vec_score": 0.5493,
+        "top_file": "05-network-layer-2__097.md"
+      },
+      {
+        "id": "H38",
+        "question": "Redis 的持久化有哪两种方式，RDB 和 AOF 怎么选？",
+        "is_reject": true,
+        "top_score": 0.0003,
+        "vec_score": 0.4548,
+        "top_file": "dynamic_programming__knapsack_problem.md"
+      },
+      {
+        "id": "H39",
+        "question": "Kubernetes 里 Pod 和 Deployment 是什么关系？",
+        "is_reject": true,
+        "top_score": 0.1104,
+        "vec_score": 0.4873,
+        "top_file": "computational_complexity__iteration_and_recursion.md"
+      },
+      {
+        "id": "H40",
+        "question": "这学期期末考试的监考安排在哪里查？",
+        "is_reject": true,
+        "top_score": 0.0193,
+        "vec_score": 0.4568,
+        "top_file": "hashing__hash_map.md"
+      }
+    ]
+  },
+  "generated_at": "2026-12-12 21:27:48"
+}

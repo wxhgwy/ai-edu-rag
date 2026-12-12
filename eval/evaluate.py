@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from packages.agents.asking import detect_course
 from packages.rag.graph import graph_search
 from packages.rag.hybrid import DEFAULT_FUSION_K, bm25_search, hybrid_search, rrf_only_search
 from packages.rag.retrieve import search as vector_search
@@ -32,7 +33,17 @@ DEFAULT_THRESHOLD = 0.35
 
 def load_eval_set(path: str | Path) -> list[dict]:
     with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
+        data = json.load(fh)
+    return data["items"] if isinstance(data, dict) else data
+
+
+def expected_sources(x: dict) -> list[str]:
+    """一条题目的可接受出处：多出处命中任一即算对。"""
+    if x.get("sources"):
+        return list(x["sources"])
+    if x.get("source"):
+        return [x["source"]]
+    return []
 
 
 def percentile(values: list[float], p: float) -> float:
@@ -42,17 +53,26 @@ def percentile(values: list[float], p: float) -> float:
     return sorted(values)[idx]
 
 
+# 课程范围过滤：问题里能识别出课程时，只在该课程内检索，避免「Python 列表」命中 DSA 的「列表」
+USE_COURSE_FILTER = True
+
 METHODS = {
-    "①纯向量": lambda q: vector_search(q, top_k=TOP_K),
-    "②纯BM25": lambda q: bm25_search(q, top_k=TOP_K),
-    "③带权RRF": lambda q: rrf_only_search(q, top_k=TOP_K),
-    "④RRF+重排": lambda q: hybrid_search(q, top_k=TOP_K, rerank=True),
-    "⑤RRF+图谱": lambda q: graph_search(q, top_k=TOP_K, rerank=False),
+    "①纯向量": lambda q, c: vector_search(q, top_k=TOP_K, course=c),
+    "②纯BM25": lambda q, c: bm25_search(q, top_k=TOP_K, course=c),
+    "③带权RRF": lambda q, c: rrf_only_search(q, top_k=TOP_K, course=c),
+    "④RRF+重排": lambda q, c: hybrid_search(q, top_k=TOP_K, rerank=True, course=c),
+    "⑤RRF+图谱": lambda q, c: graph_search(q, top_k=TOP_K, rerank=False, course=c),
 }
 
 
-def run(eval_path: str | Path = DEFAULT_EVAL_SET) -> dict:
+def run(eval_path: str | Path = DEFAULT_EVAL_SET, report_path: str | Path | None = None) -> dict:
     eval_set = load_eval_set(eval_path)
+    if report_path is None:
+        stem = Path(eval_path).stem
+        report_path = REPORT_PATH if stem == "eval_set" else REPORT_PATH.with_name(
+            f"eval_report_{stem.replace('eval_', '')}.json"
+        )
+    
     n_reject = sum(1 for x in eval_set if x.get("is_reject"))
     n_answer = len(eval_set) - n_reject
     print(f"评测集：{len(eval_set)} 条（有依据 {n_answer} 条 / 拒答 {n_reject} 条）")
@@ -67,23 +87,25 @@ def run(eval_path: str | Path = DEFAULT_EVAL_SET) -> dict:
     for x in eval_set:
         for name, fn in METHODS.items():
             t0 = time.perf_counter()
-            results = fn(x["question"])
+            course = detect_course(x["question"]) if USE_COURSE_FILTER else None
+            results = fn(x["question"], course)
             ms = (time.perf_counter() - t0) * 1000
             st = methods_stat[name]
             st["latencies"].append(ms)
 
             sources = [r["meta"].get("source_file") for r in results]
-            if x.get("source"):
+            exp = expected_sources(x)
+            if exp:
                 st["total"] += 1
-                hit = x["source"] in sources
-                rank = sources.index(x["source"]) + 1 if hit else None
+                hit = any(e in sources for e in exp)
+                rank = next((i + 1 for i, s in enumerate(sources) if s in exp), None)
                 st["hits"] += int(hit)
                 st["ranks"].append(rank)
                 st["per_question"].append(
                     {
                         "id": x["id"],
                         "question": x["question"],
-                        "expected": x["source"],
+                        "expected": exp,
                         "hit": hit,
                         "rank": rank,
                         "top1": sources[0] if sources else None,
@@ -111,6 +133,7 @@ def run(eval_path: str | Path = DEFAULT_EVAL_SET) -> dict:
         "reject": n_reject,
         "top_k": TOP_K,
         "fusion_k": DEFAULT_FUSION_K,
+        "course_filter": USE_COURSE_FILTER,
         "methods": {},
     }
     for name, st in methods_stat.items():
@@ -212,11 +235,22 @@ def run(eval_path: str | Path = DEFAULT_EVAL_SET) -> dict:
     }
     report["generated_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
 
-    with open(REPORT_PATH, "w", encoding="utf-8") as fh:
+    with open(report_path, "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=2)
-    print(f"\n明细已写入：{REPORT_PATH}")
+    print(f"\n明细已写入：{report_path}")
+
+    # 未命中清单（便于难例分析）
+    for name in ("③带权RRF", "⑤RRF+图谱"):
+        miss = [p for p in report["methods"][name]["per_question"] if not p["hit"]]
+        if miss:
+            print(f"\n{name} 未命中 {len(miss)} 题：")
+            for p in miss:
+                print(f"  {p['id']} 期望 {p['expected']}｜实际 Top1 {p['top1']}｜{p['question'][:36]}")
     return report
 
 
 if __name__ == "__main__":
-    run(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_EVAL_SET)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    out = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--out=")), None)
+    USE_COURSE_FILTER = "--no-course-filter" not in sys.argv
+    run(args[0] if args else DEFAULT_EVAL_SET, out)

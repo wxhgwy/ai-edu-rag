@@ -1,0 +1,342 @@
+{
+  "note": "难题卷：口语化、多跳、跨章节、易混概念。sources 为可接受出处（命中任一即算对）。",
+  "items": [
+    {
+      "id": "H01",
+      "course": "数据结构与算法",
+      "question": "数组和链表到底怎么选？如果主要操作是在中间插入，哪个更合适？",
+      "sources": [
+        "array_and_linkedlist__array.md",
+        "array_and_linkedlist__linked_list.md"
+      ]
+    },
+    {
+      "id": "H02",
+      "course": "数据结构与算法",
+      "question": "栈用数组实现和用链表实现，各有什么问题？",
+      "sources": [
+        "stack_and_queue__stack.md"
+      ]
+    },
+    {
+      "id": "H03",
+      "course": "数据结构与算法",
+      "question": "用两个栈实现一个队列，思路是什么？",
+      "sources": [
+        "stack_and_queue__queue.md",
+        "stack_and_queue__exercises.md"
+      ]
+    },
+    {
+      "id": "H04",
+      "course": "数据结构与算法",
+      "question": "哈希表什么时候该扩容，负载因子大了会怎样？",
+      "sources": [
+        "hashing__hash_map.md"
+      ]
+    },
+    {
+      "id": "H05",
+      "course": "数据结构与算法",
+      "question": "哈希冲突的链式地址法和开放寻址法，哪个更省内存、哪个查询更快？",
+      "sources": [
+        "hashing__hash_collision.md"
+      ]
+    },
+    {
+      "id": "H06",
+      "course": "数据结构与算法",
+      "question": "只给前序遍历和中序遍历的结果，能不能唯一还原一棵二叉树？为什么？",
+      "sources": [
+        "tree__binary_tree_traversal.md",
+        "divide_and_conquer__build_binary_tree_problem.md"
+      ]
+    },
+    {
+      "id": "H07",
+      "course": "数据结构与算法",
+      "question": "堆排序具体是怎么排的，为什么要先建堆？",
+      "sources": [
+        "sorting__heap_sort.md",
+        "heap__heap.md"
+      ]
+    },
+    {
+      "id": "H08",
+      "course": "数据结构与算法",
+      "question": "快速排序什么情况下会退化，退化后复杂度变成多少？",
+      "sources": [
+        "sorting__quick_sort.md"
+      ]
+    },
+    {
+      "id": "H09",
+      "course": "数据结构与算法",
+      "question": "归并排序和快速排序都是分治，为什么一个稳定一个不稳定？",
+      "sources": [
+        "sorting__merge_sort.md",
+        "sorting__quick_sort.md"
+      ]
+    },
+    {
+      "id": "H10",
+      "course": "数据结构与算法",
+      "question": "计数排序为什么只能处理整数，它和桶排序的区别在哪？",
+      "sources": [
+        "sorting__counting_sort.md",
+        "sorting__bucket_sort.md"
+      ]
+    },
+    {
+      "id": "H11",
+      "course": "数据结构与算法",
+      "question": "二分查找为什么必须先有序？数据乱序还能不能用？",
+      "sources": [
+        "searching__binary_search.md"
+      ]
+    },
+    {
+      "id": "H12",
+      "course": "数据结构与算法",
+      "question": "动态规划和分治法的根本区别是什么？为什么背包问题不能直接用分治？",
+      "sources": [
+        "dynamic_programming__dp_problem_features.md",
+        "divide_and_conquer__divide_and_conquer.md"
+      ]
+    },
+    {
+      "id": "H13",
+      "course": "数据结构与算法",
+      "question": "回溯和深度优先遍历是什么关系？N 皇后问题为什么要剪枝？",
+      "sources": [
+        "backtracking__backtracking_algorithm.md",
+        "backtracking__n_queens_problem.md",
+        "graph__graph_traversal.md"
+      ]
+    },
+    {
+      "id": "H14",
+      "course": "数据结构与算法",
+      "question": "图的广度优先为什么要用队列，深度优先为什么要用栈或递归？",
+      "sources": [
+        "graph__graph_traversal.md"
+      ]
+    },
+    {
+      "id": "H15",
+      "course": "数据结构与算法",
+      "question": "AVL 树失衡分哪几种情况，分别怎么旋转？",
+      "sources": [
+        "tree__avl_tree.md"
+      ]
+    },
+    {
+      "id": "H16",
+      "course": "数据结构与算法",
+      "question": "O(n log n) 这个量级是怎么来的，快速排序平均为什么是它？",
+      "sources": [
+        "computational_complexity__time_complexity.md",
+        "sorting__quick_sort.md"
+      ]
+    },
+    {
+      "id": "H17",
+      "course": "Python程序设计",
+      "question": "列表推导式和用 for 循环 append，写法上有什么区别，各自适合什么场景？",
+      "sources": [
+        "05_datastructures_02.md"
+      ]
+    },
+    {
+      "id": "H18",
+      "course": "Python程序设计",
+      "question": "函数默认参数写成空列表会踩什么坑？",
+      "sources": [
+        "04_controlflow_10.md"
+      ]
+    },
+    {
+      "id": "H19",
+      "course": "Python程序设计",
+      "question": "with 语句为什么能保证文件一定被关闭？",
+      "sources": [
+        "08_errors_09.md",
+        "07_inputoutput_03.md"
+      ]
+    },
+    {
+      "id": "H20",
+      "course": "Python程序设计",
+      "question": "在 except 里 raise 之后，finally 还会不会执行？",
+      "sources": [
+        "08_errors_04.md",
+        "08_errors_08.md",
+        "08_errors_05.md"
+      ]
+    },
+    {
+      "id": "H21",
+      "course": "Python程序设计",
+      "question": "生成器和迭代器差在哪，yield 到底把什么暂停了？",
+      "sources": [
+        "09_classes_09.md",
+        "09_classes_10.md"
+      ]
+    },
+    {
+      "id": "H22",
+      "course": "Python程序设计",
+      "question": "多继承里 super() 到底调用的是哪个父类的方法？",
+      "sources": [
+        "09_classes_06.md"
+      ]
+    },
+    {
+      "id": "H23",
+      "course": "Python程序设计",
+      "question": "为什么把列表传进函数里改，外面的列表也跟着变了，而传整数不会？",
+      "sources": [
+        "09_classes_02.md",
+        "09_classes_04.md"
+      ]
+    },
+    {
+      "id": "H24",
+      "course": "Python程序设计",
+      "question": "虚拟环境到底解决了什么问题，不建会怎样？",
+      "sources": [
+        "12_venv_02.md",
+        "12_venv_01.md"
+      ]
+    },
+    {
+      "id": "H25",
+      "course": "计算机网络",
+      "question": "三次握手为什么不能两次，四次挥手为什么不能三次？",
+      "sources": [
+        "02-application-layer__048.md",
+        "03-transport-layer__063.md"
+      ]
+    },
+    {
+      "id": "H26",
+      "course": "计算机网络",
+      "question": "TCP 的流量控制和拥塞控制是不是一回事？各自解决什么问题？",
+      "sources": [
+        "03-transport-layer__064.md",
+        "03-transport-layer__062.md"
+      ]
+    },
+    {
+      "id": "H27",
+      "course": "计算机网络",
+      "question": "DNS 解析的完整过程是怎样的，递归和迭代分别指谁的行为？",
+      "sources": [
+        "02-application-layer__038.md",
+        "02-application-layer__039.md"
+      ]
+    },
+    {
+      "id": "H28",
+      "course": "计算机网络",
+      "question": "既然有 MAC 地址，为什么还要 IP 地址？",
+      "sources": [
+        "06-link-layer-and-lans__110.md",
+        "04-network-layer__078.md"
+      ]
+    },
+    {
+      "id": "H29",
+      "course": "计算机网络",
+      "question": "交换机是怎么知道该把帧转发到哪个端口的？",
+      "sources": [
+        "06-link-layer-and-lans__112.md"
+      ]
+    },
+    {
+      "id": "H30",
+      "course": "计算机网络",
+      "question": "NAT 为什么能让多台机器共用一个公网 IP，它改写了报文里的什么？",
+      "sources": [
+        "04-network-layer__079.md"
+      ]
+    },
+    {
+      "id": "H31",
+      "course": "计算机网络",
+      "question": "ARP 是干什么用的，为什么不能直接用 IP 地址发帧？",
+      "sources": [
+        "06-link-layer-and-lans__110.md",
+        "06-link-layer-and-lans__118.md"
+      ]
+    },
+    {
+      "id": "H32",
+      "course": "计算机网络",
+      "question": "TCP 和 UDP 都工作在传输层，为什么视频通话更偏好 UDP？",
+      "sources": [
+        "02-application-layer__046.md",
+        "02-application-layer__026.md",
+        "03-transport-layer__050.md"
+      ]
+    },
+    {
+      "id": "H33",
+      "course": "产业项目",
+      "question": "FastAPI 里 Depends 是怎么把数据库会话注入到路由函数里的？用完谁来关？",
+      "sources": [
+        "code__api_deps.md"
+      ]
+    },
+    {
+      "id": "H34",
+      "course": "产业项目",
+      "question": "登录接口发出去的 JWT 后面是怎么校验的，过期了会怎样？",
+      "sources": [
+        "code__core_security.md",
+        "code__api_routes_login.md"
+      ]
+    },
+    {
+      "id": "H35",
+      "course": "产业项目",
+      "question": "这个项目里 JWT 的签名密钥和令牌过期时间是在哪儿配置的？",
+      "sources": [
+        "code__core_config.md",
+        "code__core_security.md"
+      ]
+    },
+    {
+      "id": "H36",
+      "course": "产业项目",
+      "question": "这个项目本地开发要起哪些服务，少起一个数据库会怎么样？",
+      "sources": [
+        "docs__development.md"
+      ]
+    },
+    {
+      "id": "H37",
+      "course": "",
+      "question": "操作系统里进程和线程到底有什么区别？",
+      "is_reject": true
+    },
+    {
+      "id": "H38",
+      "course": "",
+      "question": "Redis 的持久化有哪两种方式，RDB 和 AOF 怎么选？",
+      "is_reject": true
+    },
+    {
+      "id": "H39",
+      "course": "",
+      "question": "Kubernetes 里 Pod 和 Deployment 是什么关系？",
+      "is_reject": true
+    },
+    {
+      "id": "H40",
+      "course": "",
+      "question": "这学期期末考试的监考安排在哪里查？",
+      "is_reject": true
+    }
+  ]
+}

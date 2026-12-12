@@ -40,6 +40,7 @@ class Settings(BaseSettings):
     # 落地性检查：逐句与资料做余弦比对，低于阈值的句子标为「低支撑」
     rag_check_support: bool = True
     rag_support_threshold: float = 0.65
+    rag_course_filter: bool = True       # 识别出课程时只在本课程内检索，防跨课程同名词误召回
 
     @property
     def database_url(self) -> str:

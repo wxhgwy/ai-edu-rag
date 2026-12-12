@@ -49,6 +49,7 @@ def hybrid_search(
     fusion_k: int = DEFAULT_FUSION_K,
     candidate_k: int = CANDIDATE_K,
     rerank_candidates: int | None = None,
+    course: str | None = None,
 ) -> list[dict]:
     """混合检索：向量 + BM25 → RRF → （可选）重排 → Top-K。
 
@@ -61,8 +62,8 @@ def hybrid_search(
 
         rerank_candidates = get_settings().rag_rerank_candidates
 
-    vec = vector_search(query, top_k=candidate_k)
-    bm25 = get_bm25().search(query, top_k=candidate_k)
+    vec = vector_search(query, top_k=candidate_k, course=course)
+    bm25 = get_bm25().search(query, top_k=candidate_k, course=course)
     vec_scores = {item["id"]: item["score"] for item in vec}
     fused = rrf_fusion([vec, bm25], k=fusion_k, weights=[VECTOR_WEIGHT, BM25_WEIGHT])
 
@@ -81,13 +82,15 @@ def hybrid_search(
     return fused[:top_k]
 
 
-def bm25_search(query: str, top_k: int = 5) -> list[dict]:
+def bm25_search(query: str, top_k: int = 5, course: str | None = None) -> list[dict]:
     """纯 BM25 检索（消融实验②）。"""
-    return get_bm25().search(query, top_k=top_k)
+    return get_bm25().search(query, top_k=top_k, course=course)
 
 
-def rrf_only_search(query: str, top_k: int = 5, fusion_k: int = DEFAULT_FUSION_K) -> list[dict]:
+def rrf_only_search(
+    query: str, top_k: int = 5, fusion_k: int = DEFAULT_FUSION_K, course: str | None = None
+) -> list[dict]:
     """RRF 融合不重排（消融实验③）。"""
-    vec = vector_search(query, top_k=CANDIDATE_K)
-    bm25 = get_bm25().search(query, top_k=CANDIDATE_K)
+    vec = vector_search(query, top_k=CANDIDATE_K, course=course)
+    bm25 = get_bm25().search(query, top_k=CANDIDATE_K, course=course)
     return rrf_fusion([vec, bm25], k=fusion_k, weights=[VECTOR_WEIGHT, BM25_WEIGHT])[:top_k]
