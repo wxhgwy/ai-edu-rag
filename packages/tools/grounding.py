@@ -13,6 +13,8 @@ from packages.rag.embed import get_embedder
 
 _SENT_SPLIT = re.compile(r"(?<=[。！？!?；;\n])")
 _CITE_RE = re.compile(r"\[\d+\]")
+# 「资料中没有……」本身就是诚实声明，不该被标成低支撑句
+_DISCLAIMER_RE = re.compile(r"资料中(没有|未|不包含|找不到)")
 
 DEFAULT_THRESHOLD = 0.65
 # 阈值 0.65 是按样本实测定的：有依据的改写句 0.74~0.96，无关句 0.53~0.55，取中间空档
@@ -59,6 +61,9 @@ def check_support(
 
     results: list[SupportCheckResult] = []
     for i, sentence in enumerate(sentences):
+        if _DISCLAIMER_RE.search(sentence):
+            results.append(SupportCheckResult(sentence, True, 1.0))
+            continue
         score = float(sim[i].max())
         results.append(SupportCheckResult(sentence, score >= threshold, round(score, 4)))
     return results

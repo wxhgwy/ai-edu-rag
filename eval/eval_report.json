@@ -9,8 +9,8 @@
       "top5_hit_rate": 0.9773,
       "hits": 43,
       "total": 44,
-      "latency_mean_ms": 1012.8,
-      "latency_p95_ms": 503.8,
+      "latency_mean_ms": 918.3,
+      "latency_p95_ms": 403.4,
       "per_question": [
         {
           "id": 1,
@@ -370,8 +370,8 @@
       "top5_hit_rate": 0.7955,
       "hits": 35,
       "total": 44,
-      "latency_mean_ms": 57.7,
-      "latency_p95_ms": 13.2,
+      "latency_mean_ms": 59.4,
+      "latency_p95_ms": 8.1,
       "per_question": [
         {
           "id": 1,
@@ -727,12 +727,12 @@
         }
       ]
     },
-    "③RRF融合": {
+    "③带权RRF": {
       "top5_hit_rate": 1.0,
       "hits": 44,
       "total": 44,
-      "latency_mean_ms": 430.4,
-      "latency_p95_ms": 507.7,
+      "latency_mean_ms": 349.8,
+      "latency_p95_ms": 409.9,
       "per_question": [
         {
           "id": 1,
@@ -1088,12 +1088,12 @@
         }
       ]
     },
-    "④融合+重排": {
+    "④RRF+重排": {
       "top5_hit_rate": 0.9545,
       "hits": 42,
       "total": 44,
-      "latency_mean_ms": 8254.3,
-      "latency_p95_ms": 9208.0,
+      "latency_mean_ms": 6871.5,
+      "latency_p95_ms": 7988.5,
       "per_question": [
         {
           "id": 1,
@@ -1449,28 +1449,28 @@
         }
       ]
     },
-    "⑤融合+重排+图谱": {
-      "top5_hit_rate": 0.9318,
-      "hits": 41,
+    "⑤RRF+图谱": {
+      "top5_hit_rate": 1.0,
+      "hits": 44,
       "total": 44,
-      "latency_mean_ms": 15792.3,
-      "latency_p95_ms": 24100.3,
+      "latency_mean_ms": 631.7,
+      "latency_p95_ms": 800.4,
       "per_question": [
         {
           "id": 1,
           "question": "数组在头部插入元素的时间复杂度是多少？",
           "expected": "array_and_linkedlist__array.md",
-          "hit": false,
-          "rank": null,
-          "top1": "sorting__insertion_sort.md"
+          "hit": true,
+          "rank": 3,
+          "top1": "computational_complexity__time_complexity.md"
         },
         {
           "id": 2,
           "question": "链表相比数组有什么优点和缺点？",
           "expected": "array_and_linkedlist__linked_list.md",
           "hit": true,
-          "rank": 4,
-          "top1": "array_and_linkedlist__ram_and_cache.md"
+          "rank": 1,
+          "top1": "array_and_linkedlist__linked_list.md"
         },
         {
           "id": 3,
@@ -1478,7 +1478,7 @@
           "expected": "stack_and_queue__stack.md",
           "hit": true,
           "rank": 2,
-          "top1": "stack_and_queue__deque.md"
+          "top1": "stack_and_queue__summary.md"
         },
         {
           "id": 4,
@@ -1500,25 +1500,25 @@
           "id": 6,
           "question": "归并排序的时间复杂度是多少？",
           "expected": "sorting__merge_sort.md",
-          "hit": false,
-          "rank": null,
-          "top1": "divide_and_conquer__divide_and_conquer.md"
+          "hit": true,
+          "rank": 3,
+          "top1": "computational_complexity__time_complexity.md"
         },
         {
           "id": 7,
           "question": "冒泡排序可以怎么优化？",
           "expected": "sorting__bubble_sort.md",
           "hit": true,
-          "rank": 2,
-          "top1": "sorting__summary.md"
+          "rank": 1,
+          "top1": "sorting__bubble_sort.md"
         },
         {
           "id": 8,
           "question": "堆排序的实现步骤是怎样的？",
           "expected": "sorting__heap_sort.md",
           "hit": true,
-          "rank": 2,
-          "top1": "heap__heap.md"
+          "rank": 1,
+          "top1": "sorting__heap_sort.md"
         },
         {
           "id": 9,
@@ -1533,8 +1533,8 @@
           "question": "二分查找的前提条件是什么？",
           "expected": "searching__binary_search.md",
           "hit": true,
-          "rank": 2,
-          "top1": "searching__binary_search_insertion.md"
+          "rank": 1,
+          "top1": "searching__binary_search.md"
         },
         {
           "id": 11,
@@ -1573,8 +1573,8 @@
           "question": "图的广度优先遍历和深度优先遍历有什么区别？",
           "expected": "graph__graph_traversal.md",
           "hit": true,
-          "rank": 1,
-          "top1": "graph__graph_traversal.md"
+          "rank": 2,
+          "top1": "tree__binary_tree_traversal.md"
         },
         {
           "id": 16,
@@ -1589,7 +1589,7 @@
           "question": "0-1 背包问题的状态转移方程怎么推导？",
           "expected": "dynamic_programming__knapsack_problem.md",
           "hit": true,
-          "rank": 2,
+          "rank": 3,
           "top1": "dynamic_programming__unbounded_knapsack_problem.md"
         },
         {
@@ -1637,7 +1637,7 @@
           "question": "Python 列表有哪些常用方法？",
           "expected": "05_datastructures_02.md",
           "hit": true,
-          "rank": 4,
+          "rank": 2,
           "top1": "array_and_linkedlist__list.md"
         },
         {
@@ -1725,16 +1725,16 @@
           "question": "TCP 三次握手的过程是怎样的？",
           "expected": "02-application-layer__048.md",
           "hit": true,
-          "rank": 1,
-          "top1": "02-application-layer__048.md"
+          "rank": 3,
+          "top1": "03-transport-layer__063.md"
         },
         {
           "id": 35,
           "question": "TCP 和 UDP 有什么区别？",
           "expected": "02-application-layer__046.md",
-          "hit": false,
-          "rank": null,
-          "top1": "02-application-layer__026.md"
+          "hit": true,
+          "rank": 1,
+          "top1": "02-application-layer__046.md"
         },
         {
           "id": 36,
@@ -1757,16 +1757,16 @@
           "question": "Cookie 在 Web 中起什么作用？",
           "expected": "02-application-layer__032.md",
           "hit": true,
-          "rank": 1,
-          "top1": "02-application-layer__032.md"
+          "rank": 2,
+          "top1": "02-application-layer__033.md"
         },
         {
           "id": 39,
           "question": "DNS 是怎么工作的？",
           "expected": "02-application-layer__038.md",
           "hit": true,
-          "rank": 2,
-          "top1": "02-application-layer__039.md"
+          "rank": 1,
+          "top1": "02-application-layer__038.md"
         },
         {
           "id": 40,
@@ -1805,8 +1805,8 @@
           "question": "这个项目在本地怎么启动开发环境？",
           "expected": "docs__development.md",
           "hit": true,
-          "rank": 2,
-          "top1": "preface__suggestions.md"
+          "rank": 5,
+          "top1": "appendix__installation.md"
         }
       ]
     }
@@ -2331,5 +2331,5 @@
       }
     ]
   },
-  "generated_at": "2026-12-12 20:35:27"
+  "generated_at": "2026-12-12 20:51:08"
 }

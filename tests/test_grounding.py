@@ -40,3 +40,11 @@ def test_mark_low_support_appends_marker():
 def test_empty_context_marks_everything():
     results = check_support("数组支持随机访问。", [], threshold=0.65)
     assert results and all(not r.supported for r in results)
+
+
+def test_disclaimer_sentence_is_not_flagged():
+    """「资料中没有……」是诚实声明，不该标低支撑。"""
+    answer = "资料中没有这部分内容。建议你多刷真题。"
+    results = check_support(answer, CONTEXT, threshold=0.65)
+    assert results[0].supported
+    assert not results[1].supported
