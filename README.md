@@ -95,6 +95,10 @@ venv\Scripts\python eval\leakage_test.py                                # 100 �
 venv\Scripts\python scripts\cost_report.py 20                           # token 用量 / 成本
 ```
 
+## AI 辅助使用说明
+
+本仓库的应用代码、测试与评测脚本、图表脚本及文档在开发过程中使用了生成式 AI 工具（豆包 AI 助手）辅助起草与修改；代码中的模块与函数注释（docstring）同样由 AI 辅助生成后经人工确认。系统运行时经统一 LLM 抽象层调用 `deepseek-v4.1-flash` 生成答案并作为 RAGAS 评测裁判，属于被评测系统的组成部分。AI 参与范围、人工核验方式与责任归属详见 [AI_USAGE.md](AI_USAGE.md)，论文对应说明见附录 C。全部实验数字由本机脚本运行产生，原始结果保存在 `eval/` 目录。
+
 ## 说明
 
 - 仓库内不含任何真实密钥、数据库密码与课程原始语料。
