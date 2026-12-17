@@ -6,8 +6,8 @@
 - retrieved_contexts：回答里实际引用到的 chunk 原文（citations[].content）；
 - 判分：ragas.metrics.Faithfulness（ragas 0.4.3，LLM 裁判 = .env 里配置的模型，经 llm_factory 走 OpenAI 兼容接口）。
 
-用法：python -u eval/ragas_eval.py [题数，0 = 全部，默认 0]
-输出：eval/ragas_report.json
+用法：python -u eval/ragas_eval.py [题数，0 = 全部，默认 0] [--set=eval/eval_200.json]
+输出：eval/ragas_report.json（--set 指定其它评测集时写 ragas_report_<卷名>.json）
 """
 import json
 import sys
@@ -32,7 +32,23 @@ from ragas.metrics import Faithfulness  # noqa: E402
 REPORT_PATH = ROOT / "eval" / "ragas_report.json"
 
 
-def load_items(n: int) -> list[dict]:
+def load_items(n: int, set_name: str | None = None) -> list[dict]:
+    if set_name:  # 指定卷：读入该卷非拒答题，给 n 时均匀抽样
+        path = ROOT / set_name if not Path(set_name).is_absolute() else Path(set_name)
+        data = json.load(open(path, encoding="utf-8"))
+        rows = data["items"] if isinstance(data, dict) else data
+        items = []
+        for it in rows:
+            if it.get("is_reject"):
+                continue
+            it = dict(it)
+            it["_set"] = path.name
+            items.append(it)
+        if n:
+            step = max(1, len(items) // n)
+            items = items[::step][:n]
+        return items
+
     items: list[dict] = []
     for name in ("eval_set.json", "eval_hard.json"):
         path = ROOT / "eval" / name
@@ -50,8 +66,13 @@ def load_items(n: int) -> list[dict]:
 
 
 def main() -> int:
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 0
-    items = load_items(n)
+    args = sys.argv[1:]
+    n = int(next((a for a in args if not a.startswith("--")), 0))
+    set_arg = next((a.split("=", 1)[1] for a in args if a.startswith("--set=")), None)
+    report_path = REPORT_PATH if set_arg is None else REPORT_PATH.with_name(
+        f"ragas_report_{Path(set_arg).stem.replace('eval_', '')}.json"
+    )
+    items = load_items(n, set_arg)
     print(f"样本 {len(items)} 题（非拒答题，answer() 真实生成）")
 
     meta = []
@@ -126,8 +147,8 @@ def main() -> int:
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "per_question": meta,
     }
-    REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n明细已写入：{REPORT_PATH}")
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\n明细已写入：{report_path}")
     return 0
 
 

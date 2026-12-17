@@ -1,0 +1,284 @@
+{
+  "metric": "ragas.metrics.Faithfulness",
+  "ragas_version": "0.4.3",
+  "judge_model": "deepseek-v4.1-flash",
+  "n_samples": 30,
+  "skipped": [],
+  "nan_ids": [],
+  "mean_faithfulness": 0.9688,
+  "pass_0_80": true,
+  "n_below_0_8": 2,
+  "generated_at": "2026-12-17 23:59:37",
+  "per_question": [
+    {
+      "id": 1,
+      "set": "eval_200.json",
+      "question": "数组在头部插入元素的时间复杂度是多少？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "资料中没有直接说明“数组在头部插入元素”的时间复杂度。资料只提到，如果想在数组中间插入一个元素，则需要将该元素之后的所有元素都向后移动一位，之后再把元素赋值给该",
+      "faithfulness": 0.6666666666666666
+    },
+    {
+      "id": 6,
+      "set": "eval_200.json",
+      "question": "归并排序的时间复杂度是多少？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "归并排序的时间复杂度为 O(n log n)[4]。划分产生高度为 log n 的递归树，每层合并的总操作数量为 n，因此总体时间复杂度为 O(n log n)",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 11,
+      "set": "eval_200.json",
+      "question": "哈希冲突有哪些解决方法？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "哈希冲突的解决方法包括：每当遇到哈希冲突时进行哈希表扩容，直至冲突消失为止，但此方法效率太低 [1]。为提升效率，可以采用以下策略：改良哈希表数据结构，使得哈希",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 16,
+      "set": "eval_200.json",
+      "question": "动态规划的解题步骤是什么？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "动态规划的解题流程会因问题的性质和难度而有所不同，但通常遵循以下步骤：描述决策，定义状态，建立 dp 表，推导状态转移方程，确定边界条件等。[1]",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 21,
+      "set": "eval_200.json",
+      "question": "分治算法分为哪几个步骤？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "分治通常基于递归实现，包括“分”和“治”两个步骤。[2] 分（划分阶段）是递归地将原问题分解为两个或多个子问题，直至到达最小子问题时终止。[2] 治（合并阶段）",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 26,
+      "set": "eval_200.json",
+      "question": "字典的键有什么要求？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "字典是以键来索引的，键可以是任何不可变类型；字符串和数字总是可以作为键。[1] 元组在其仅包含字符串、数字或元组时也可以作为键；如果一个元组直接或间接地包含了任",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 31,
+      "set": "eval_200.json",
+      "question": "Python 的 match 语句怎么用？",
+      "rejected": false,
+      "n_contexts": 4,
+      "answer_head": "match 语句接受一个表达式并把它的值与一个或多个 case 块给出的一系列模式进行比较 [1]。只有第一个匹配的模式会被执行，并且它还可以提取值的组成部分（",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 36,
+      "set": "eval_200.json",
+      "question": "TCP 的流量控制是怎么实现的？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "TCP 提供一种机制可以让「发送方」根据「接收方」的实际接收能力控制发送的数据量，这就是所谓的流量控制 [1]。流量控制是接收端告诉发送端该发多少，解决发送方和",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 41,
+      "set": "eval_200.json",
+      "question": "FastAPI 里怎么定义一个依赖注入？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "资料中没有直接说明“FastAPI 里怎么定义一个依赖注入”的通用方法。资料[1]只说明 api/deps.py 模块的职责是接口依赖注入：当前登录用户、数据库",
+      "faithfulness": 0.6
+    },
+    {
+      "id": "H02",
+      "set": "eval_200.json",
+      "question": "栈用数组实现和用链表实现，各有什么问题？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "基于数组实现的栈在入栈时超出数组容量会触发扩容机制，导致该次入栈操作的时间复杂度变为 O(n)[2][5]。基于数组实现的栈在初始化时会分配“初始容量”，该容量",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H07",
+      "set": "eval_200.json",
+      "question": "堆排序具体是怎么排的，为什么要先建堆？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "堆排序在实际中通常使用一种更加优雅的实现方式，不需要借助额外数组来保存弹出的元素[1]。设数组的长度为 n，堆排序的流程如下：首先输入数组并建立大顶堆，完成后最",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H12",
+      "set": "eval_200.json",
+      "question": "动态规划和分治法的根本区别是什么？为什么背包问题不能直接用分治？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "动态规划也对问题进行递归分解，但与分治算法的主要区别是，动态规划中的子问题是相互依赖的，在分解过程中会出现许多重叠子问题[1]。分治算法递归地将原问题划分为多个",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H17",
+      "set": "eval_200.json",
+      "question": "列表推导式和用 for 循环 append，写法上有什么区别，各自适合什么场景？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "列表推导式写法更简洁、易读 [1]。列表推导式的方括号内包含一个表达式，后面为一个 for 子句，然后是零个或多个 for 或 if 子句，结果是由表达式依据 ",
+      "faithfulness": 0.9166666666666666
+    },
+    {
+      "id": "H22",
+      "set": "eval_200.json",
+      "question": "多继承里 super() 到底调用的是哪个父类的方法？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "方法解析顺序会动态改变以支持对 super() 的协同调用 [2]。动态算法会用一种特殊方式将搜索顺序线性化，保留每个类所指定的从左至右的顺序，只调用每个上级类",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H27",
+      "set": "eval_200.json",
+      "question": "DNS 解析的完整过程是怎样的，递归和迭代分别指谁的行为？",
+      "rejected": false,
+      "n_contexts": 4,
+      "answer_head": "当存根解析器获取来自某个应用程序的请求时，其首先检查自己的缓存，以便查看是否有此记录；如果没有，则将本地网络外部的 DNS 查询（设置了递归标记）发送到 Int",
+      "faithfulness": 0.9473684210526315
+    },
+    {
+      "id": "H32",
+      "set": "eval_200.json",
+      "question": "TCP 和 UDP 都工作在传输层，为什么视频通话更偏好 UDP？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "TCP 提供可靠的数据传输，而 UDP 则提供无连接、不可靠和基于报文的传输 [1]。UDP 是一个非连接的协议，传输数据之前源端和终端不建立连接，当它想传送时",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E01",
+      "set": "eval_200.json",
+      "question": "dir() 不带参数时列出的名称里，为什么没有内置函数和变量？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "dir() 不带参数时列出当前已定义的名称，注意它列出所有类型的名称：变量，模块，函数，……[1]。dir() 不会列出内置函数和变量的名称[1]。这些内容的定",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E06",
+      "set": "eval_200.json",
+      "question": "栈的入栈和出栈操作时间复杂度是多少？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "栈的 `push()` 元素入栈（添加至栈顶）时间复杂度为 O(1)[3]。栈的 `pop()` 栈顶元素出栈时间复杂度为 O(1)[3]。使用数组实现栈时，入",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E11",
+      "set": "eval_200.json",
+      "question": "三次握手的那三个包通常都不带数据，那它们里面到底装的是什么？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "三次握手的那三个包通常不包含任何数据 [2]。它们里面装的是 TCP 头部中的 SYN 和 ACK 标志位 [2][4]。第一次握手时 client 标志位 S",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E16",
+      "set": "eval_200.json",
+      "question": "Python 模块的 pyc 缓存什么时候不会检查？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "Python 在两种情况下不检查缓存：一，从命令行直接载入的模块，每次都会重新编译，且不储存编译结果；二，没有源模块，就不会检查缓存。[1][2]",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E21",
+      "set": "eval_200.json",
+      "question": "用 Docker Compose 跑 FastAPI 和前端，还需要先 bun run build 吗？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "用 Docker Compose 跑后端和已构建的前端时，资料给出的步骤是运行 `docker compose run --rm backend bash sc",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E26",
+      "set": "eval_200.json",
+      "question": "A 广播 ARP 查询包时，为什么 Dest MAC 地址是 FF-FF-FF-FF-FF-FF？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "A 广播包含 B 的 IP 地址的 ARP 查询包时，Dest MAC address = FF-FF-FF-FF-FF-FF [1]。由于并不知道目标物理地址",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E31",
+      "set": "eval_200.json",
+      "question": "HTTP 503 时为什么要用 exponential backoff 重试？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "HTTP 503 表示 Service Unavailable: PlayFab API servers are not available to proces",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E36",
+      "set": "eval_200.json",
+      "question": "二分查找和归并排序都是分治，那它们处理数组时复杂度有啥不一样？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "二分查找是分治策略的典型应用，它不包含将子问题的解进行合并的步骤。[1] 二分查找的每一步都将问题（在数组中搜索目标元素）分解为一个小问题（在数组的一半中搜索目",
+      "faithfulness": 0.9333333333333333
+    },
+    {
+      "id": "E41",
+      "set": "eval_200.json",
+      "question": "二分结束时 i 指向首个大于 target 的元素，那数组不包含 target 时插入索引为啥是 i？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "二分结束时一定有：i 指向首个大于 `target` 的元素，j 指向最右一个小于 `target` 的元素[1]。易得当数组不包含 `target` 时，插入",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E46",
+      "set": "eval_200.json",
+      "question": "分治生成的子问题相互独立，是不是就能并行排序来降低复杂度？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "分治生成的子问题是相互独立的，因此通常可以并行解决[1][3]。分治不仅可以降低算法的时间复杂度，还有利于操作系统的并行优化[1]。并行优化在多核或多处理器的环",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E51",
+      "set": "eval_200.json",
+      "question": "TCP 连接用 timeout 检测丢包，那这个 timeout 具体是怎么起作用的？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "TCP 连接可以通过 timeout 检测丢失的数据包 [2]。设置 TCP timeout 值时，如果设置得太短，会导致过早超时和不必要的重传；如果设置得太长",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E56",
+      "set": "eval_200.json",
+      "question": "毒性逆转说 z 通告 y 到 x 的距离是无穷大，那它到底能不能解决路由选择环路？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "毒性逆转的思想是：如果 z 通过 y 路由选择目的地 x，则 z 将通告 y，它到 x 的距离是无穷大 [1]。但毒性逆转并不能解决一般的无穷计数问题 [1]。",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E61",
+      "set": "eval_200.json",
+      "question": "Python 比 C、C++、Java 代码短很多，是因为高级数据类型和缩进这些原因吗？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "是的，Python 程序简洁、易读，通常比实现同种功能的 C、C++、Java 代码短很多[1][2]。原因包括高级数据类型允许在单一语句中表述复杂操作[1][",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "E66",
+      "set": "eval_200.json",
+      "question": "Python 里实例对象的数据属性为什么不用声明，首次赋值就能出现？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "实例对象所能理解的唯一操作是属性引用，有两种有效的属性名称：数据属性和方法 [2]。数据属性无需声明；与局部变量一样，它们在首次赋值时就会出现 [2]。",
+      "faithfulness": 1.0
+    }
+  ]
+}

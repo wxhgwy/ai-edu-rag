@@ -4,12 +4,14 @@
 - base_url / 模型名 / Key 全部来自 `.env`，切换官方 DashScope、第三方中转或本地
   Qwen（Ollama 等 OpenAI 兼容服务）只改配置，不动这里的调用逻辑。
 - 本地不跑 7B 大模型；4GB 显存只跑嵌入与重排小模型，大模型走云端 API。
+- 每次调用的 token 用量写进 `packages.llm.usage` 账本，供成本统计与界面展示。
 """
 from functools import lru_cache
 
 from openai import OpenAI
 
 from packages.common.config import get_settings
+from packages.llm.usage import get_ledger
 
 
 class LLMClient:
@@ -36,18 +38,32 @@ class LLMClient:
             temperature=temperature,
             **self._extra(),
         )
+        usage = getattr(resp, "usage", None)
+        if usage is not None:
+            get_ledger().add(self.model, usage.prompt_tokens, usage.completion_tokens)
         return resp.choices[0].message.content or ""
 
     def chat_stream(self, prompt: str, temperature: float = 0.1):
         """流式单轮问答：逐段 yield 增量文本，用于首字延迟打点与前端打字机效果。"""
-        stream = self._client.chat.completions.create(
+        kwargs = dict(
             model=self.model,
             messages=[{"role": "user", "content": prompt}],
             temperature=temperature,
             stream=True,
             **self._extra(),
         )
+        try:
+            stream = self._client.chat.completions.create(
+                stream_options={"include_usage": True}, **kwargs
+            )
+        except Exception:  # 个别中转/本地服务不认 stream_options，退回不带该参数
+            stream = self._client.chat.completions.create(**kwargs)
+        usage_recorded = False
         for chunk in stream:
+            usage = getattr(chunk, "usage", None)
+            if usage is not None and not usage_recorded:
+                get_ledger().add(self.model, usage.prompt_tokens, usage.completion_tokens)
+                usage_recorded = True
             if not chunk.choices:
                 continue
             piece = chunk.choices[0].delta.content

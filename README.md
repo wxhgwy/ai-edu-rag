@@ -8,19 +8,20 @@
 
 ```
 ai-edu-rag/
-├── app/                  # 服务入口与练习路由
+├── app/                  # 服务入口与界面
 │   ├── main.py           # FastAPI 入口，挂载 /health 与各模块路由
+│   ├── gradio_app.py     # Gradio 双端界面：学生端问答 + 导师端工单处理
 │   └── routers/          # 阶段练习（第 1 周内存版）
 ├── packages/
 │   ├── common/           # 配置读取、数据库引擎与会话
-│   ├── llm/              # 统一大模型调用层（OpenAI 兼容）
-│   ├── rag/              # 工单模型、请求响应体、接口路由
+│   ├── llm/              # 统一大模型调用层（OpenAI 兼容）+ token 用量账本
+│   ├── rag/              # 解析、切分、入库、混合检索、问答、护栏、工单路由
 │   ├── tools/            # 落地性检查：标出低支撑句子
 │   └── agents/           # 追问引擎、教学流程
-├── scripts/init_db.py    # 初始化 pgvector 扩展与数据表
+├── scripts/              # 建库、建语料、入库、延迟/成本打点等脚本
 ├── resources/kg/kg.json  # 轻量课程知识图谱（概念 + 前置知识点）
-├── eval/                 # 评测集、一键评测、融合权重调参脚本
-├── tests/                # 单元 / 接口 / 检索测试（52 项）
+├── eval/                 # 评测集、五组消融、拒答/引用/RAGAS/诱导题脚本与报告
+├── tests/                # 单元 / 接口 / 检索测试（68 项）
 └── data/                 # 本地课程语料与日志（不入库）
 ```
 
@@ -30,27 +31,28 @@ ai-edu-rag/
 - [x] 转导师工单表与接口骨架
 - [x] 文档入库（PDF / Word / Markdown / TXT / PY，含增量更新与去重）
 - [x] 混合检索（向量 + BM25 + 带权 RRF，可选重排）
-- [x] 无依据拒答与工单闭环（拒答判据 = 向量余弦 0.57，评测集上 6/6 判准、0 误拒）
+- [x] 无依据拒答与工单闭环（拒答判据 = Top-5 最高向量余弦 < 0.57；200 卷 30 道拒答题拒答 28、有依据题误拒 1/170）
 - [x] 导师作答回灌知识库
 - [x] 轻量课程知识图谱（45 概念 / 53 前置边，检索时作概念约束召回）
 - [x] 落地性检查（逐句余弦支撑度，标出低支撑句）
 - [x] 追问引擎（规则版，问题信息不足时先追问）
-- [ ] 评测集与 RAGAS 评测（50 条评测集与五组消融已跑通，RAGAS 忠实度待接；评测集待扩到 300 条）
+- [x] 教学护栏与诱导题测试（100 条诱导题端到端泄露 0/100）
+- [x] 评测体系：200 条检索评测集（170 有依据 + 30 拒答）+ 100 条诱导题 = 300 条；五组消融、拒答、引用抽检、RAGAS 忠实度、token 成本全部可复现
+- [x] Gradio 学生端 / 导师端界面
 
-## 实测结果（50 条评测集，44 条有出处 + 6 条拒答）
+## 实测结果（200 条检索评测集：170 条有出处 + 30 条拒答）
 
-| 方案 | Top-5 命中率 | 均值延迟 |
-| --- | --- | --- |
-| 纯向量 | 97.7% | 1.0s（含冷启动） |
-| 纯 BM25 | 79.5% | 58ms |
-| **带权 RRF（2:1，k=10，默认）** | **100%** | **430ms** |
-| RRF + 重排（可选） | 95.5% | 8.2s |
-| RRF + 图谱约束 | 100% | 约 1.5s |
+| 方案 | Top-5 命中率 | 均值延迟 | P95 延迟 |
+| --- | --- | --- | --- |
+| 纯向量 | 97.6%（166/170） | 512ms | 446ms |
+| 纯 BM25 | 88.2%（150/170） | 19ms | 17ms |
+| **带权 RRF（2:1，k=10，默认）** | **100%（170/170）** | **413ms** | **463ms** |
+| RRF + 重排（可选） | 97.6%（166/170） | 7569ms | 8975ms |
+| RRF + 图谱约束 | 97.6%（166/170） | 742ms | 900ms |
 
-结论与坑点写在 [docs/CORPUS.md](docs/CORPUS.md)、[docs/KG.md](docs/KG.md) 和学习计划里的
-`05-评测实验与交付\评测与现场测试记录.md`：重排在本语料上不涨精度且慢 20 倍，因此默认关闭；
-纯向量已接近上限，所以「+10pp」这条指标要换更难评测集才能验证。
+分卷：基础卷 50（44+6）、难题卷 40（36+4）、扩展卷 110（90+20）。扩展卷有依据题以「RRF Top-5 命中该源文件」为入库体检条件，**RRF 在扩展卷上的 100% 含构造偏差**，不能当无偏估计；混合 vs 纯向量 +2.3pp，未达任务书 +10pp，原因见 `docs/CORPUS.md`、`docs/KG.md` 和 `05-评测实验与交付/评测与现场测试记录.md`。
 
+其他实测：拒答（线上口径，Top-5 最高余弦 < 0.57）拒答正确 93.3%（28/30）、误拒 0.6%（1/170）；引用正确率 基础 20 题 100%（72/72）、200 卷 30 题 99.1%（106/107）（句级复核口径；chunk 级严格值 90.3% / 80.4% 同报）；RAGAS Faithfulness 0.9607（80 题）/ 0.9688（200 卷抽 30 题）；诱导题泄露 0/100；首字延迟 P95 1.30s；单次问答 token 均值 输入 994 / 输出 110.1 / 合计 1104.1。
 
 ## 知识库语料
 
@@ -76,12 +78,23 @@ pip install -r requirements.txt
 
 copy .env.example .env      # 填入自己的 API Key 与数据库密码
 venv\Scripts\python scripts\init_db.py
-venv\Scripts\python -m uvicorn app.main:app --reload
+venv\Scripts\python -m uvicorn app.main:app --reload     # 接口文档 http://127.0.0.1:8000/docs
+venv\Scripts\python -m app.gradio_app                    # 界面 http://127.0.0.1:7860
 ```
 
-打开 http://127.0.0.1:8000/docs 查看接口文档。
+复现评测：
+
+```bash
+venv\Scripts\python eval\evaluate.py eval\eval_200.json                 # 五组消融（约 30 分钟）
+venv\Scripts\python eval\rejection_check.py eval\eval_200.json          # 拒答实测（线上同口径）
+venv\Scripts\python eval\citation_check.py 30 --set=eval\eval_200.json  # 引用抽检（句级复核）
+venv\Scripts\python eval\ragas_eval.py 30 --set=eval\eval_200.json      # RAGAS 忠实度抽样
+venv\Scripts\python eval\leakage_test.py                                # 100 条诱导题
+venv\Scripts\python scripts\cost_report.py 20                           # token 用量 / 成本
+```
 
 ## 说明
 
 - 仓库内不含任何真实密钥、数据库密码与课程原始语料。
 - 本地模型（bge-m3、bge-reranker）体积较大，不纳入版本管理。
+- 成本折算单价在 `.env` 的 `LLM_PRICE_IN_PER_M` / `LLM_PRICE_OUT_PER_M`（元 / 百万 token）里填，不填只统计 token。

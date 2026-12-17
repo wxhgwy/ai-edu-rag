@@ -119,7 +119,8 @@ def run(eval_path: str | Path = DEFAULT_EVAL_SET, report_path: str | Path | None
                         "question": x["question"],
                         "is_reject": bool(x.get("is_reject")),
                         "top_score": round(results[0]["score"], 4) if results else 0.0,
-                        "vec_score": round(results[0].get("vec_score", 0.0), 4) if results else 0.0,
+                        # 与线上 answer() 的拒答判据保持一致：取 Top-5 里最高向量余弦（不是第 1 条结果的余弦）
+                        "vec_score": round(max((r.get("vec_score", 0.0) for r in results), default=0.0), 4),
                         "top_file": sources[0] if sources else None,
                     }
                 )

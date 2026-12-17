@@ -1,0 +1,775 @@
+{
+  "note": "扩展卷（E01-E90 有依据，R01-R20 拒答）：由知识库 chunk 生成并经课程识别+RRF Top-5 命中体检",
+  "items": [
+    {
+      "question": "dir() 不带参数时列出的名称里，为什么没有内置函数和变量？",
+      "source": "06_modules_04.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E01"
+    },
+    {
+      "question": "用 dataclass 把数据项捆绑在一起，跟用字典或类有啥区别？",
+      "source": "09_classes_08.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E02"
+    },
+    {
+      "question": "rdt 2.0 里 ACK 到底是怎么让发送者知道报文收对了的？",
+      "source": "03-transport-layer__054.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E03"
+    },
+    {
+      "question": "撤销时把操作从栈 A 压入栈 B，那栈 B 会不会越攒越多？",
+      "source": "stack_and_queue__summary.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E04"
+    },
+    {
+      "question": "alembic/env.py 在 FastAPI 项目里到底管什么？",
+      "source": "code__alembic_env.md",
+      "course": "产业项目",
+      "is_reject": false,
+      "id": "E05"
+    },
+    {
+      "question": "栈的入栈和出栈操作时间复杂度是多少？",
+      "source": "stack_and_queue__stack.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E06"
+    },
+    {
+      "question": "有 DHCP 中继时，DHCP 客户端和 DHCP 服务器之间的报文交互跟无中继场景有啥不一样？",
+      "source": "04-network-layer__078.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E07"
+    },
+    {
+      "question": "冒泡排序外层循环 n-1 次、内层平均 n/2 次，为什么复杂度就是 O(n^2)？",
+      "source": "computational_complexity__time_complexity.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E08"
+    },
+    {
+      "question": "DNS 记录到底存在哪儿，它跟 IP 地址是什么关系？",
+      "source": "02-application-layer__040.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E09"
+    },
+    {
+      "question": "urllib.request 模块里 urlopen 返回的对象能直接按行遍历吗？",
+      "source": "10_stdlib_07.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E10"
+    },
+    {
+      "question": "三次握手的那三个包通常都不带数据，那它们里面到底装的是什么？",
+      "source": "03-transport-layer__060.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E11"
+    },
+    {
+      "question": "User 这个数据模型里 hashed_password 为啥没设 max_length 啊？",
+      "source": "code__models.md",
+      "course": "产业项目",
+      "is_reject": false,
+      "id": "E12"
+    },
+    {
+      "question": "heapq 模块里 heapify 是怎么把列表调整成堆顺序的？",
+      "source": "11_stdlib2_08.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E13"
+    },
+    {
+      "question": "float.as_integer_ratio() 方法能把浮点数表示成分数吗？",
+      "source": "15_floatingpoint_01.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E14"
+    },
+    {
+      "question": "0.1加十次为什么不等于1.0，decimal模块能解决吗？",
+      "source": "11_stdlib2_09.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E15"
+    },
+    {
+      "question": "Python 模块的 pyc 缓存什么时候不会检查？",
+      "source": "06_modules_02.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E16"
+    },
+    {
+      "question": "非连通图里，是不是至少有一个顶点从某顶点出发无法到达？",
+      "source": "graph__graph.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E17"
+    },
+    {
+      "question": "分治提升排序效率的底层逻辑，为啥操作数量会更少？",
+      "source": "divide_and_conquer__divide_and_conquer.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E18"
+    },
+    {
+      "question": "链表比数组占更多内存，是因为每个节点都要多存一个引用吗？",
+      "source": "array_and_linkedlist__linked_list.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E19"
+    },
+    {
+      "question": "配置 FastAPI 部署时，PROJECT_NAME 这个环境变量是干嘛用的？",
+      "source": "docs__deployment.md",
+      "course": "产业项目",
+      "is_reject": false,
+      "id": "E20"
+    },
+    {
+      "question": "用 Docker Compose 跑 FastAPI 和前端，还需要先 bun run build 吗？",
+      "source": "docs__development.md",
+      "course": "产业项目",
+      "is_reject": false,
+      "id": "E21"
+    },
+    {
+      "question": "集合推导式里那个带星号的 {*fruit for fruit in fruits} 到底会得到什么结果啊？",
+      "source": "05_datastructures_05.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E22"
+    },
+    {
+      "question": "邻接表和邻接矩阵表示同一个无向图时，判断 A 和 D 是否直接相连，哪种只需查一个条目？",
+      "source": "graph__exercises.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E23"
+    },
+    {
+      "question": "except* 和 except 处理异常组时到底有啥区别呀？",
+      "source": "08_errors_10.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E24"
+    },
+    {
+      "question": "处理延迟里说的header checksum计算，是路由器对每个IP报文都要做的吗？",
+      "source": "01-introduction__012.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E25"
+    },
+    {
+      "question": "A 广播 ARP 查询包时，为什么 Dest MAC 地址是 FF-FF-FF-FF-FF-FF？",
+      "source": "06-link-layer-and-lans__110.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E26"
+    },
+    {
+      "question": "HTTP/1.0 里加的那个状态码，是怎么让浏览器知道请求成没成功的？",
+      "source": "02-application-layer__027.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E27"
+    },
+    {
+      "question": "前缀和到底怎么帮对象按价格排序，而不是只排价格数组？",
+      "source": "sorting__counting_sort.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E28"
+    },
+    {
+      "question": "归并排序排数组要 O(n) 辅助空间，那排链表为啥能优化到 O(1)？",
+      "source": "sorting__summary.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E29"
+    },
+    {
+      "question": "集合里重复的 'apple' 为什么打印时只剩一个了？",
+      "source": "05_datastructures_05.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E30"
+    },
+    {
+      "question": "HTTP 503 时为什么要用 exponential backoff 重试？",
+      "source": "02-application-layer__031.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E31"
+    },
+    {
+      "question": "Python 里用三重引号写多行字符串时，行尾加  是干嘛的？",
+      "source": "03_introduction_02.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E32"
+    },
+    {
+      "question": "str.rjust() 和 str.zfill() 都能填充，Python 里它俩到底有啥区别？",
+      "source": "07_inputoutput_02.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E33"
+    },
+    {
+      "question": "三次握手和四次挥手具体是怎么建立和断开连接的？",
+      "source": "03-transport-layer__063.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E34"
+    },
+    {
+      "question": "前序遍历首元素是根节点，那怎么用它把中序遍历的左右子树划分出来？",
+      "source": "divide_and_conquer__build_binary_tree_problem.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E35"
+    },
+    {
+      "question": "二分查找和归并排序都是分治，那它们处理数组时复杂度有啥不一样？",
+      "source": "divide_and_conquer__divide_and_conquer.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E36"
+    },
+    {
+      "question": "二分查找每一步都把数组分成两半，这不就是分治策略吗？",
+      "source": "divide_and_conquer__binary_search_recur.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E37"
+    },
+    {
+      "question": "ItemPublic.model_validate(item) 这行在接口里是干嘛的？",
+      "source": "code__api_routes_items.md",
+      "course": "产业项目",
+      "is_reject": false,
+      "id": "E38"
+    },
+    {
+      "question": "DNS 解析器没有 NS 记录时，怎么跳过根服务器直接查 .com？",
+      "source": "02-application-layer__039.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E39"
+    },
+    {
+      "question": "diags1 和 diags2 长度都是 2n-1，那 row-col 和 row+col 的范围怎么对应到数组下标？",
+      "source": "backtracking__n_queens_problem.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E40"
+    },
+    {
+      "question": "二分结束时 i 指向首个大于 target 的元素，那数组不包含 target 时插入索引为啥是 i？",
+      "source": "searching__binary_search_insertion.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E41"
+    },
+    {
+      "question": "互联网和万维网到底啥区别，为啥说万维网要用 HTTP？",
+      "source": "01-introduction__003.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E42"
+    },
+    {
+      "question": "既然哈希冲突没法减少，那设计哈希算法时到底要满足啥特点才能让键值对分布均匀？",
+      "source": "hashing__hash_algorithm.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E43"
+    },
+    {
+      "question": "GBK 里汉字用两个字节、ASCII 用一个字节，那它算不算哈希那种定长编码？",
+      "source": "data_structure__character_encoding.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E44"
+    },
+    {
+      "question": "Mailpit 捕获的邮件在哪儿看？跟本地后端怎么连？",
+      "source": "docs__development.md",
+      "course": "产业项目",
+      "is_reject": false,
+      "id": "E45"
+    },
+    {
+      "question": "分治生成的子问题相互独立，是不是就能并行排序来降低复杂度？",
+      "source": "divide_and_conquer__divide_and_conquer.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E46"
+    },
+    {
+      "question": "链路层在无线链路上为啥常做差错检测和纠正，而光纤上很少用？",
+      "source": "06-link-layer-and-lans__100.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E47"
+    },
+    {
+      "question": "回溯算法时间复杂度到指数阶，那剪枝能把它降到什么复杂度？",
+      "source": "backtracking__backtracking_algorithm.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E48"
+    },
+    {
+      "question": "链表实现栈时，为什么用头插法就能直接当入栈操作？",
+      "source": "stack_and_queue__stack.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E49"
+    },
+    {
+      "question": "循环里改列表时，为什么新建一个列表更安全？",
+      "source": "05_datastructures_07.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E50"
+    },
+    {
+      "question": "TCP 连接用 timeout 检测丢包，那这个 timeout 具体是怎么起作用的？",
+      "source": "03-transport-layer__060.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E51"
+    },
+    {
+      "question": "safe_substitute 遇到字典里缺的占位符会怎样，和 substitute 抛 KeyError 有啥区别？",
+      "source": "11_stdlib2_03.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E52"
+    },
+    {
+      "question": "UDP checksum 是怎么检测出传输中比特位翻转的？",
+      "source": "03-transport-layer__052.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E53"
+    },
+    {
+      "question": "dp[i] 只和 dp[i-1]、dp[i-2] 有关，为什么就能用滚动变量把空间复杂度降到 O(1)？",
+      "source": "dynamic_programming__intro_to_dynamic_programming.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E54"
+    },
+    {
+      "question": "Python 注释里带 # 号，字符串里的 # 号也算注释吗？",
+      "source": "03_introduction_01.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E55"
+    },
+    {
+      "question": "毒性逆转说 z 通告 y 到 x 的距离是无穷大，那它到底能不能解决路由选择环路？",
+      "source": "05-network-layer-2__083.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E56"
+    },
+    {
+      "question": "login_access_token 这个 FastAPI 接口是怎么用 OAuth2 拿到 token 的？",
+      "source": "code__api_routes_login.md",
+      "course": "产业项目",
+      "is_reject": false,
+      "id": "E57"
+    },
+    {
+      "question": "rdt2.0 里 ACK 和 NAK 到底怎么配合，才能让发送方重发受损报文？",
+      "source": "03-transport-layer__057.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E58"
+    },
+    {
+      "question": "UserCreate 和 UserRegister 这两个数据模型有啥区别？",
+      "source": "code__models.md",
+      "course": "产业项目",
+      "is_reject": false,
+      "id": "E59"
+    },
+    {
+      "question": "OSPF 用 Dijkstra 算法算最短路径，那它广播链路状态信息时跟路由有啥关系？",
+      "source": "05-network-layer-2__084.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E60"
+    },
+    {
+      "question": "Python 比 C、C++、Java 代码短很多，是因为高级数据类型和缩进这些原因吗？",
+      "source": "01_appetite_01.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E61"
+    },
+    {
+      "question": "哈希表解法里空间复杂度为什么是 O(n)，哈希查找又是怎么把复杂度降到 O(n) 的？",
+      "source": "searching__replace_linear_by_hashing.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E62"
+    },
+    {
+      "question": "Python 解释器支持用 GNU Readline 编辑输入行和历史记录吗？",
+      "source": "14_interactive_01.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E63"
+    },
+    {
+      "question": "数组分配多了会浪费空间，那它为什么还适合做排序和搜索？",
+      "source": "array_and_linkedlist__array.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E64"
+    },
+    {
+      "question": "items.py 里这些 FastAPI 接口是怎么用数据模型做增删改查的？",
+      "source": "code__api_routes_items.md",
+      "course": "产业项目",
+      "is_reject": false,
+      "id": "E65"
+    },
+    {
+      "question": "Python 里实例对象的数据属性为什么不用声明，首次赋值就能出现？",
+      "source": "09_classes_04.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E66"
+    },
+    {
+      "question": "dp[i, j] 依赖左方、上方、左上方，为什么两层循环正序遍历就能保证这些值都算好了？",
+      "source": "dynamic_programming__edit_distance_problem.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E67"
+    },
+    {
+      "question": "双向队列用链表或数组实现时，push_last 和 pop_first 的复杂度都是 O(1) 吗？",
+      "source": "stack_and_queue__deque.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E68"
+    },
+    {
+      "question": "Python 里 8 / 5 为什么结果是 1.6 而不是整数？",
+      "source": "03_introduction_02.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E69"
+    },
+    {
+      "question": "Python 里默认值只计算一次，那为什么 f() 输出的是 5 而不是 6？",
+      "source": "04_controlflow_10.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E70"
+    },
+    {
+      "question": "IETF 和 RFC 文档是什么关系，TCP、IP 这些协议都出自 RFC 吗？",
+      "source": "01-introduction__001.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E71"
+    },
+    {
+      "question": "函数返回后它的局部命名空间就没了，那递归调用怎么还能各有各的命名空间？",
+      "source": "09_classes_03.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E72"
+    },
+    {
+      "question": "报文到了目的地后，为什么还要在buffer里排队等一会儿才被处理？",
+      "source": "01-introduction__012.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E73"
+    },
+    {
+      "question": "recover_password 这个接口为什么不管用户存不存在都返回同样的响应？",
+      "source": "code__api_routes_login.md",
+      "course": "产业项目",
+      "is_reject": false,
+      "id": "E74"
+    },
+    {
+      "question": "Python 的类成员是不是都像 C++ 那样默认 public？",
+      "source": "09_classes_01.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E75"
+    },
+    {
+      "question": "堆的 push() 操作时间复杂度为什么是 O(log n)？",
+      "source": "heap__heap.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E76"
+    },
+    {
+      "question": "分数背包里，为什么按单位重量价值排序的贪心算法能保证最大总价值？",
+      "source": "greedy__exercises.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E77"
+    },
+    {
+      "question": "选择排序每轮都要在未排序区间找最小元素，那它的复杂度是多少啊？",
+      "source": "sorting__selection_sort.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E78"
+    },
+    {
+      "question": "插入排序遇到完全有序的数组时，复杂度为啥能降到 O(n)？",
+      "source": "sorting__insertion_sort.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E79"
+    },
+    {
+      "question": "模块里的 __name__ 到底能拿到什么，是模块名吗？",
+      "source": "06_modules_01.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E80"
+    },
+    {
+      "question": "完美二叉树也是完全二叉树，那它和完满二叉树的区别到底在哪？",
+      "source": "tree__binary_tree.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E81"
+    },
+    {
+      "question": "Python 里用 as 捕获子模式时，为什么 **_ 不允许用？",
+      "source": "04_controlflow_08.md",
+      "course": "Python程序设计",
+      "is_reject": false,
+      "id": "E82"
+    },
+    {
+      "question": "为什么逻辑集中的控制平面能让路由器的配置更轻松、还能编程路由器？",
+      "source": "05-network-layer-2__092.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E83"
+    },
+    {
+      "question": "DNS 里的 A 记录和 CNAME 记录到底有啥区别呀？",
+      "source": "02-application-layer__040.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E84"
+    },
+    {
+      "question": "第三方在DNS或路由信息交换时搞窃听和伪装，具体是怎么做到的？",
+      "source": "07-security__122.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E85"
+    },
+    {
+      "question": "TCP 四次挥手时，第二次挥手那个 ACK 的确认序号为啥是收到序号 + 1？",
+      "source": "02-application-layer__048.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E86"
+    },
+    {
+      "question": "交换机每个端口用独立以太网协议，那它到底算冲突域还是广播域？",
+      "source": "06-link-layer-and-lans__111.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E87"
+    },
+    {
+      "question": "HTTP 里的 301 Moved Permanently 是什么意思，Location 字段又指什么？",
+      "source": "02-application-layer__031.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E88"
+    },
+    {
+      "question": "OpenFlow 用 TCP 交换哪三类报文？",
+      "source": "05-network-layer-2__094.md",
+      "course": "计算机网络",
+      "is_reject": false,
+      "id": "E89"
+    },
+    {
+      "question": "递归深度优化后，为什么向下递归的子数组长度最大是原数组的一半？",
+      "source": "sorting__summary.md",
+      "course": "数据结构与算法",
+      "is_reject": false,
+      "id": "E90"
+    },
+    {
+      "id": "R01",
+      "question": "MySQL 的 InnoDB 引擎是怎么实现 MVCC 的？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R02",
+      "question": "LLVM 的 SSA 中间表示是什么意思？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R03",
+      "question": "C++ 里的 RAII 是什么机制？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R04",
+      "question": "Linux 内核的 epoll 和 select 有什么区别？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R05",
+      "question": "Vue 的响应式数据绑定是怎么实现的？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R06",
+      "question": "Kafka 的分区和消费者组是什么关系？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R07",
+      "question": "Spark 的 RDD 血缘机制是怎么工作的？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R08",
+      "question": "Memcached 和 Redis 有什么区别？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R09",
+      "question": "Transformer 的多头注意力为什么要除以根号 d？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R10",
+      "question": "编译原理里 NFA 转 DFA 的子集构造法怎么做？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R11",
+      "question": "汇编语言里 EAX 和 RAX 寄存器有什么区别？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R12",
+      "question": "分布式系统的 CAP 定理是什么？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R13",
+      "question": "Git 的分支合并 rebase 和 merge 有什么区别？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R14",
+      "question": "Nginx 的反向代理是怎么配置的？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R15",
+      "question": "操作系统里的死锁四个必要条件是什么？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R16",
+      "question": "Java 的 synchronized 和 volatile 有什么区别？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R17",
+      "question": "Go 语言的 goroutine 调度模型是什么？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R18",
+      "question": "React 的虚拟 DOM 是什么？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R19",
+      "question": "MongoDB 的文档模型和关系型数据库有什么区别？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    },
+    {
+      "id": "R20",
+      "question": "MySQL 的 binlog 和 redo log 有什么区别？",
+      "source": "",
+      "is_reject": true,
+      "course": ""
+    }
+  ]
+}

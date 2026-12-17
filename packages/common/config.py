@@ -44,6 +44,9 @@ class Settings(BaseSettings):
     # 思考型模型（如 deepseek-v4.1-flash）会先吐一段 reasoning_content，实测把首字延迟从 ~3s 拉到 4~38s。
     # 打开此开关时传 enable_thinking=False 关闭思考；换成不支持该参数的服务（如本地 Ollama）时置为 false。
     llm_disable_thinking: bool = True
+    # 成本折算单价（元 / 百万 token），按所用服务的账单口径填；留 0 表示只统计 token 不折算金额
+    llm_price_in_per_m: float = 0.0
+    llm_price_out_per_m: float = 0.0
 
     @property
     def database_url(self) -> str:

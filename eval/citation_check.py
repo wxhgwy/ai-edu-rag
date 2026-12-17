@@ -2,12 +2,15 @@
 
 口径（与 grounding 同口径，可复现）：
 - 把回答按句切分，取含 [n] 的句子；
-- 对该句与它引用的每个 chunk 算 bge-m3 余弦，取最大值；
+- 对该句与它引用的每个 chunk 算 bge-m3 余弦，取最大值（chunk 级）；
+- chunk 级 < 0.65 时，再把这个 chunk 切成句子逐句比一次，取「句级最大余弦」复核
+  （长 chunk 含代码/多段，会把其中一句原文的余弦稀释到 0.60 左右，不是引用错）；
 - ≥0.65 记为「有支撑」，否则记为「无支撑」；
 - 引用正确率 = 有支撑的引用句 / 全部引用句。未标引用的句子不计入分母，单独统计占比。
+- 报告同时保留 chunk 级严格值（chunk_level_accuracy），便于对照。
 
-用法：python -u eval/citation_check.py [题数，默认 20]
-输出：eval/citation_report.json
+用法：python -u eval/citation_check.py [题数，默认 20] [--set=eval/eval_200.json]
+输出：eval/citation_report.json（--set 指定其它评测集时写 citation_report_<卷名>.json）
 """
 import json
 import re
@@ -38,6 +41,18 @@ def split_sentences(text: str) -> list[str]:
     return [s.strip() for s in _SENT_RE.findall(text) if s.strip()]
 
 
+def chunk_sentences(content: str) -> list[str]:
+    """把被引用的 chunk 切成句子（长 chunk 句级复核用），去重、过滤过短片段、最多 120 句。"""
+    seen, out = set(), []
+    for s in _SENT_RE.findall(content or ""):
+        s = s.strip()
+        if len(s) < 4 or s in seen:
+            continue
+        seen.add(s)
+        out.append(s)
+    return out[:120]
+
+
 def cosine(a: list[float], b: list[float]) -> float:
     num = sum(x * y for x, y in zip(a, b))
     na = sum(x * x for x in a) ** 0.5
@@ -46,13 +61,25 @@ def cosine(a: list[float], b: list[float]) -> float:
 
 
 def main() -> int:
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 20
-    items = [x for x in json.load(open(SET_PATH, encoding="utf-8")) if not x.get("is_reject")][:n]
+    args = sys.argv[1:]
+    n = int(next((a for a in args if not a.startswith("--")), 20))
+    set_arg = next((a.split("=", 1)[1] for a in args if a.startswith("--set=")), None)
+    set_path = Path(set_arg) if set_arg else SET_PATH
+    report_path = REPORT_PATH if set_arg is None else REPORT_PATH.with_name(
+        f"citation_report_{set_path.stem.replace('eval_', '')}.json"
+    )
+    all_items = [x for x in json.load(open(set_path, encoding="utf-8")) if not x.get("is_reject")]
+    if set_arg:  # 指定卷时均匀抽样，覆盖各门课程
+        step = max(1, len(all_items) // n)
+        items = all_items[::step][:n]
+    else:
+        items = all_items[:n]
     embedder = get_embedder()
     rows = []
     cited_total = 0
     supported_total = 0
     strict_supported = 0
+    chunk_strict_supported = 0
     fragment_total = 0
     disclaimer_total = 0
 
@@ -78,11 +105,23 @@ def main() -> int:
                 sent_rows.append({"sentence": s[:60], "cited": True, "fragment": True, "support": None})
                 continue
             sv = embedder.encode([clean])[0]
-            best = 0.0
+            best_chunk = 0.0
             for i in idxs:
                 cv = embedder.encode([by_index[i]])[0]
-                best = max(best, cosine(sv, cv))
+                best_chunk = max(best_chunk, cosine(sv, cv))
+            # 句级复核：长 chunk（含代码/多段）会把其中一句原文的余弦稀释到 0.60 左右，
+            # 所以 chunk 级不达阈值时，再与该 chunk 切出来的每个句子比一次，取最大余弦。
+            best = best_chunk
+            if best_chunk < THRESHOLD:
+                cand = []
+                for i in idxs:
+                    cand.extend(chunk_sentences(by_index[i]))
+                if cand:
+                    cvs = embedder.encode(cand)
+                    best = max(best_chunk, max(cosine(sv, cv) for cv in cvs))
             cited_total += 1
+            chunk_ok = best_chunk >= THRESHOLD
+            chunk_strict_supported += int(chunk_ok)
             cos_ok = best >= THRESHOLD
             strict_supported += int(cos_ok)
             disclaimer = bool(_DISCLAIMER_RE.search(clean))
@@ -92,7 +131,9 @@ def main() -> int:
             supported_total += int(ok)
             sent_rows.append({
                 "sentence": s[:60], "cited": True, "indexes": idxs,
-                "support": round(best, 3), "cos_ok": cos_ok, "disclaimer": disclaimer, "ok": ok,
+                "support_chunk": round(best_chunk, 3),
+                "support": round(best, 3), "cos_ok": cos_ok, "chunk_ok": chunk_ok,
+                "disclaimer": disclaimer, "ok": ok,
             })
         rows.append(
             {
@@ -115,6 +156,8 @@ def main() -> int:
           f"其中「资料中没有…」声明句 {disclaimer_total} 条按支撑计）")
     print(f"引用正确率：{rate:.1%}（{supported_total}/{cited_total}，与 grounding 同口径，任务要求 ≥85%）")
     print(f"仅按余弦严格判定：{strict_rate:.1%}（{strict_supported}/{cited_total}，阈值 {THRESHOLD}）")
+    chunk_strict_rate = chunk_strict_supported / cited_total if cited_total else 0.0
+    print(f"仅按 chunk 级余弦（不做事后句级复核）：{chunk_strict_rate:.1%}（{chunk_strict_supported}/{cited_total}）")
     print(f"未标引用的句子占比：{uncited}/{total_sent} = {uncited / total_sent:.1%}")
     print(f"平均每问引用数 {statistics.mean(r['n_citations'] for r in rows):.1f}")
 
@@ -125,6 +168,8 @@ def main() -> int:
         "citation_accuracy": round(rate, 4),
         "cosine_strict_accuracy": round(strict_rate, 4),
         "cosine_strict_supported": strict_supported,
+        "chunk_level_accuracy": round(chunk_strict_rate, 4),
+        "chunk_level_supported": chunk_strict_supported,
         "fragment_sentences": fragment_total,
         "disclaimer_sentences": disclaimer_total,
         "threshold": THRESHOLD,
@@ -132,9 +177,9 @@ def main() -> int:
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "rows": rows,
     }
-    with open(REPORT_PATH, "w", encoding="utf-8") as fh:
+    with open(report_path, "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=2)
-    print(f"\n明细已写入：{REPORT_PATH}")
+    print(f"\n明细已写入：{report_path}")
     return 0
 
 

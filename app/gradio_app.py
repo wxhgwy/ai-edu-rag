@@ -1,0 +1,213 @@
+"""Gradio 界面：学生端问答 + 导师端工单处理。
+
+启动（项目根目录下）：
+    venv\\Scripts\\python -m app.gradio_app
+默认地址：http://127.0.0.1:7860
+
+- 学生端：选场景（概念答疑 / 作业求解）→ 流式显示回答 → 右侧显示引用出处、状态提示、本会话 token 用量。
+- 导师端：查看工单队列（可按状态过滤）→ 选中工单 → 填写回答 → 提交 → 一键回灌知识库。
+- 界面只做展示与转发，检索、护栏、拒答、回灌全部复用 packages.rag 里已有的函数。
+"""
+import gradio as gr
+import pandas as pd
+from sqlalchemy import select
+
+from packages.common.config import get_settings
+from packages.common.database import SessionLocal
+from packages.llm.usage import estimate_cost, get_ledger
+from packages.rag.ask import answer_stream
+from packages.rag.backfill import backfill_ticket
+from packages.rag.models import Ticket
+
+SCENE_LABEL = {"概念答疑": "concept", "作业求解": "homework"}
+TICKET_COLUMNS = ["ID", "状态", "场景", "创建时间", "问题", "回答（前 40 字）"]
+
+
+def _usage_md() -> str:
+    """本会话 token 用量与折算费用（单价未配置时只说 token）。"""
+    s = get_settings()
+    snap = get_ledger().snapshot()
+    if s.llm_price_in_per_m or s.llm_price_out_per_m:
+        cost = estimate_cost(snap["prompt_tokens"], snap["completion_tokens"], s.llm_price_in_per_m, s.llm_price_out_per_m)
+        fee = f"约 {cost:.4f} 元（输入 {s.llm_price_in_per_m:g} / 输出 {s.llm_price_out_per_m:g} 元每百万 token）"
+    else:
+        fee = "未配置单价（在 .env 填 LLM_PRICE_IN_PER_M / LLM_PRICE_OUT_PER_M 后自动折算）"
+    return (
+        f"**本会话用量**：LLM 调用 {snap['calls']} 次｜输入 {snap['prompt_tokens']} tokens｜"
+        f"输出 {snap['completion_tokens']} tokens｜{fee}"
+    )
+
+
+def _fmt_refs(citations: list[dict]) -> str:
+    if not citations:
+        return "_无引用_"
+    lines = []
+    for c in citations:
+        idx = c.get("index", "")
+        src = c.get("source_file", "")
+        course = c.get("course", "")
+        snippet = (c.get("content") or "").strip().replace("\n", " ")
+        if len(snippet) > 160:
+            snippet = snippet[:160] + "…"
+        lines.append(f"- **[{idx}] `{src}`**（{course}）\n  > {snippet}")
+    return "\n".join(lines)
+
+
+def ask_ui(question: str, scene_label: str, hint_level: int):
+    """学生端流式问答生成器：依次产出 (回答, 引用, 状态, 用量)。"""
+    question = (question or "").strip()
+    if not question:
+        yield "请输入你的问题。", "", "", _usage_md()
+        return
+
+    scene = SCENE_LABEL.get(scene_label, "concept")
+    text, refs_md, status_md = "", "", ""
+    low_support: list[str] = []
+    for ev in answer_stream(question, scene=scene, hint_level=int(hint_level or 1)):
+        kind = ev.get("type")
+        if kind == "meta":
+            if ev.get("rejected"):
+                if ev.get("ticket_id"):
+                    status_md = f"⚠️ 知识库中没有可靠依据，已自动转为导师工单 **#{ev['ticket_id']}**。"
+                else:
+                    status_md = "⚠️ 该问题已被护栏拦截（考试期间关闭 / 诱导请求 / 越界）。"
+            else:
+                cites = [{**c, "index": i + 1} for i, c in enumerate(ev.get("citations") or [])]
+                refs_md = _fmt_refs(cites)
+        elif kind == "delta":
+            text += ev.get("text", "")
+        elif kind == "replace":
+            text = ev.get("text", "")
+            status_md = "⚠️ 回答触发输出侧清洗，已整段替换为统一说明。"
+        elif kind == "done":
+            low_support = ev.get("low_support") or []
+            if ev.get("citations"):
+                refs_md = _fmt_refs(ev["citations"])
+        yield text, refs_md, status_md, _usage_md()
+
+    if low_support:
+        picked = "；".join(f"「{s.strip()}」" for s in low_support[:3])
+        extra = f"🔎 以下句子在资料中支撑度偏低，请自行判断：{picked}"
+        status_md = f"{status_md}\n\n{extra}" if status_md else extra
+    yield text, refs_md, status_md, _usage_md()
+
+
+# ---------------------- 导师端 ----------------------
+def _ticket_rows(status_filter: str) -> list[list]:
+    with SessionLocal() as db:
+        stmt = select(Ticket).order_by(Ticket.created_at.desc(), Ticket.id.desc()).limit(100)
+        if status_filter and status_filter != "全部":
+            stmt = select(Ticket).where(Ticket.status == status_filter).order_by(Ticket.created_at.desc(), Ticket.id.desc()).limit(100)
+        tickets = db.scalars(stmt).all()
+        return [
+            [
+                t.id,
+                t.status,
+                t.scene or "",
+                t.created_at.strftime("%m-%d %H:%M") if t.created_at else "",
+                t.question,
+                (t.answer or "").replace("\n", " ")[:40],
+            ]
+            for t in tickets
+        ]
+
+
+def refresh_tickets(status_filter: str):
+    rows = _ticket_rows(status_filter)
+    choices = [f"{r[0]}｜{r[1]}｜{r[4][:30]}" for r in rows]
+    return (
+        gr.update(choices=choices, value=None),
+        pd.DataFrame(rows, columns=TICKET_COLUMNS),
+        "请选择一条工单。",
+    )
+
+
+def show_ticket(choice: str | None) -> str:
+    if not choice:
+        return "请选择一条工单。"
+    tid = int(choice.split("｜")[0])
+    with SessionLocal() as db:
+        t = db.get(Ticket, tid)
+        if t is None:
+            return "工单不存在。"
+        ans = t.answer or "（尚未作答）"
+        return f"**工单 #{t.id}**（{t.status}）\n\n**问题**：{t.question}\n\n**回答**：{ans}"
+
+
+def submit_answer(choice: str | None, answer_text: str) -> str:
+    if not choice:
+        return "请先选择工单。"
+    answer_text = (answer_text or "").strip()
+    if not answer_text:
+        return "回答不能为空。"
+    tid = int(choice.split("｜")[0])
+    with SessionLocal() as db:
+        t = db.get(Ticket, tid)
+        if t is None:
+            return "工单不存在。"
+        t.answer = answer_text
+        t.status = "answered"
+        db.commit()
+    return f"工单 #{tid} 已提交给导师回答，状态置为 answered；可点「回灌知识库」写入知识库。"
+
+
+def do_backfill(choice: str | None) -> str:
+    if not choice:
+        return "请先选择工单。"
+    tid = int(choice.split("｜")[0])
+    try:
+        res = backfill_ticket(tid)
+        return f"工单 #{tid} 已回灌知识库（新增 {res['chunks_added']} 条 chunk，状态置为 closed）。"
+    except ValueError as exc:
+        return f"回灌失败：{exc}"
+
+
+def build_ui() -> gr.Blocks:
+    with gr.Blocks(title="AI_EDU 教学智能体 · 课程知识库问答") as demo:
+        gr.Markdown("### AI_EDU 教学智能体 · 课程与项目知识库问答")
+        with gr.Tabs():
+            with gr.Tab("学生端"):
+                with gr.Row():
+                    scene = gr.Radio(list(SCENE_LABEL), value="概念答疑", label="场景")
+                    hint = gr.Slider(1, 3, value=1, step=1, label="作业提示等级（仅作业求解）")
+                question = gr.Textbox(label="你的问题", lines=2, placeholder="例如：三次握手为什么需要三次？")
+                ask_btn = gr.Button("提问", variant="primary")
+                status_md = gr.Markdown()
+                with gr.Row():
+                    answer_md = gr.Markdown(label="回答")
+                    refs_md = gr.Markdown(label="引用出处")
+                usage_md = gr.Markdown(_usage_md())
+                ask_btn.click(
+                    ask_ui,
+                    inputs=[question, scene, hint],
+                    outputs=[answer_md, refs_md, status_md, usage_md],
+                )
+
+            with gr.Tab("导师端"):
+                with gr.Row():
+                    status_filter = gr.Radio(["全部", "pending", "answered", "closed"], value="pending", label="按状态过滤")
+                    refresh_btn = gr.Button("刷新队列")
+                ticket_df = gr.Dataframe(
+                    value=pd.DataFrame([], columns=TICKET_COLUMNS),
+                    headers=TICKET_COLUMNS,
+                    interactive=False,
+                    label="工单队列（最近 100 条）",
+                )
+                ticket_pick = gr.Dropdown(choices=[], label="选择工单（ID｜状态｜问题前 30 字）")
+                detail_md = gr.Markdown("请选择一条工单。")
+                answer_box = gr.Textbox(label="导师回答", lines=3)
+                with gr.Row():
+                    submit_btn = gr.Button("提交回答", variant="primary")
+                    backfill_btn = gr.Button("回灌知识库")
+                result_md = gr.Markdown()
+
+                refresh_btn.click(refresh_tickets, inputs=[status_filter], outputs=[ticket_pick, ticket_df, detail_md])
+                ticket_pick.change(show_ticket, inputs=[ticket_pick], outputs=[detail_md])
+                submit_btn.click(submit_answer, inputs=[ticket_pick, answer_box], outputs=[result_md])
+                backfill_btn.click(do_backfill, inputs=[ticket_pick], outputs=[result_md])
+                demo.load(refresh_tickets, inputs=[status_filter], outputs=[ticket_pick, ticket_df, detail_md])
+    return demo
+
+
+if __name__ == "__main__":
+    build_ui().launch(server_name="127.0.0.1", server_port=7860, inbrowser=True)
