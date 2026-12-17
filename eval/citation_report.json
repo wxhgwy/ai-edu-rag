@@ -1,15 +1,15 @@
 {
   "items": 20,
-  "cited_sentences": 79,
-  "supported_sentences": 71,
-  "citation_accuracy": 0.8987,
-  "cosine_strict_accuracy": 0.8987,
-  "cosine_strict_supported": 71,
-  "fragment_sentences": 0,
+  "cited_sentences": 76,
+  "supported_sentences": 68,
+  "citation_accuracy": 0.8947,
+  "cosine_strict_accuracy": 0.8947,
+  "cosine_strict_supported": 68,
+  "fragment_sentences": 4,
   "disclaimer_sentences": 0,
   "threshold": 0.65,
-  "uncited_ratio": 0.092,
-  "generated_at": "2026-12-17 20:49:54",
+  "uncited_ratio": 0.1111,
+  "generated_at": "2026-12-17 22:00:25",
   "rows": [
     {
       "id": 1,
@@ -24,12 +24,12 @@
           "support": null
         },
         {
-          "sentence": "资料中提到，如果想在数组中间插入一个元素，则需要将该元素之后的所有元素都向后移动一位，之后再把元素赋值给该索引[3]。",
+          "sentence": "资料只提到，如果想在数组中间插入一个元素，则需要将该元素之后的所有元素都向后移动一位，之后再把元素赋值给该索引[3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support": 0.759,
+          "support": 0.752,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -40,16 +40,16 @@
       "id": 2,
       "question": "链表相比数组有什么优点和缺点？",
       "rejected": false,
-      "n_citations": 3,
+      "n_citations": 4,
       "n_sentences": 10,
       "sentences": [
         {
-          "sentence": "链表相比数组的优点：链表可灵活扩展[2]；",
+          "sentence": "链表相比数组的优点：链表采用分散内存空间存储，容量可灵活扩展[2]；",
           "cited": true,
           "indexes": [
             2
           ],
-          "support": 0.791,
+          "support": 0.846,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -66,12 +66,13 @@
           "ok": true
         },
         {
-          "sentence": "链表在内存使用上更加灵活[4]。",
+          "sentence": "链表在内存使用上更加灵活[3][4]。",
           "cited": true,
           "indexes": [
+            3,
             4
           ],
-          "support": 0.755,
+          "support": 0.796,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -163,7 +164,7 @@
       "n_sentences": 6,
       "sentences": [
         {
-          "sentence": "栈是一种遵循先入后出逻辑的线性数据结构[5]。",
+          "sentence": "栈是一种遵循先入后出逻辑的线性数据结构 [5]。",
           "cited": true,
           "indexes": [
             5
@@ -179,34 +180,35 @@
           "support": null
         },
         {
-          "sentence": "当用户点击后退按钮时，该页面会从栈顶弹出[1]。",
+          "sentence": "当用户点击后退按钮时，该页面会从栈顶弹出 [1][2]。",
           "cited": true,
           "indexes": [
-            1
-          ],
-          "support": 0.625,
-          "cos_ok": false,
-          "disclaimer": false,
-          "ok": false
-        },
-        {
-          "sentence": "撤销（undo）和反撤销（redo）使用两个栈，栈 `A` 用于撤销，栈 `B` 用于反撤销[2]。",
-          "cited": true,
-          "indexes": [
+            1,
             2
           ],
-          "support": 0.688,
+          "support": 0.691,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "此外，递归与栈关系密切，“调用栈”和“栈帧空间”这类递归术语已经暗示了递归与栈之间的密切关系[3]。",
+          "sentence": "撤销（undo）和反撤销（redo）使用两个栈来实现，栈 A 用于撤销，栈 B 用于反撤销 [2]。",
+          "cited": true,
+          "indexes": [
+            2
+          ],
+          "support": 0.691,
+          "cos_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "此外，递归与栈关系密切，“调用栈”和“栈帧空间”这类递归术语已经暗示了递归与栈之间的密切关系 [3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support": 0.792,
+          "support": 0.794,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -222,37 +224,36 @@
       "id": 4,
       "question": "双端队列和普通队列有什么区别？",
       "rejected": false,
-      "n_citations": 4,
+      "n_citations": 3,
       "n_sentences": 4,
       "sentences": [
         {
-          "sentence": "普通队列仅能删除头部元素或在尾部添加元素[2]。",
+          "sentence": "普通队列仅能删除头部元素或在尾部添加元素 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support": 0.709,
+          "support": 0.712,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "双向队列允许在头部和尾部执行元素的添加或删除操作[2]。",
+          "sentence": "双向队列允许在头部和尾部执行元素的添加或删除操作 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support": 0.845,
+          "support": 0.841,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "对于双向队列而言，头部和尾部都可以执行入队和出队操作[1][5]。",
+          "sentence": "对于双向队列而言，头部和尾部都可以执行入队和出队操作 [1]。",
           "cited": true,
           "indexes": [
-            1,
-            5
+            1
           ],
           "support": 0.759,
           "cos_ok": true,
@@ -260,12 +261,12 @@
           "ok": true
         },
         {
-          "sentence": "双向队列兼具栈与队列的逻辑，因此它可以实现这两者的所有应用场景，同时提供更高的自由度[4]。",
+          "sentence": "双向队列兼具栈与队列的逻辑，因此它可以实现这两者的所有应用场景，同时提供更高的自由度 [4]。",
           "cited": true,
           "indexes": [
             4
           ],
-          "support": 0.7,
+          "support": 0.698,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -291,34 +292,34 @@
           "ok": true
         },
         {
-          "sentence": "具体来说，选取数组最左端元素作为基准数，初始化两个指针 `i` 和 `j` 分别指向数组的两端[1]。",
+          "sentence": "具体流程是：选取数组最左端元素作为基准数，初始化两个指针 i 和 j 分别指向数组的两端[1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support": 0.647,
-          "cos_ok": false,
-          "disclaimer": false,
-          "ok": false
-        },
-        {
-          "sentence": "设置一个循环，在每轮中使用 `i`（`j`）分别寻找第一个比基准数大（小）的元素，然后交换这两个元素[1]。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support": 0.65,
+          "support": 0.659,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "循环执行上述步骤，直到 `i` 和 `j` 相遇时停止，最后将基准数交换至两个子数组的分界线[1]。",
+          "sentence": "设置一个循环，在每轮中使用 i（j）分别寻找第一个比基准数大（小）的元素，然后交换这两个元素[1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support": 0.571,
+          "support": 0.635,
+          "cos_ok": false,
+          "disclaimer": false,
+          "ok": false
+        },
+        {
+          "sentence": "循环执行上述步骤，直到 i 和 j 相遇时停止，最后将基准数交换至两个子数组的分界线[1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support": 0.57,
           "cos_ok": false,
           "disclaimer": false,
           "ok": false
@@ -333,23 +334,23 @@
       "n_sentences": 2,
       "sentences": [
         {
-          "sentence": "归并排序的时间复杂度为 O(n log n)[4]。",
+          "sentence": "归并排序的时间复杂度为 O(n \\log n)[4]。",
           "cited": true,
           "indexes": [
             4
           ],
-          "support": 0.696,
+          "support": 0.713,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "划分产生高度为 log n 的递归树，每层合并的总操作数量为 n，因此总体时间复杂度为 O(n log n)[4]。",
+          "sentence": "划分产生高度为 \\log n 的递归树，每层合并的总操作数量为 n，因此总体时间复杂度为 O(n \\log n)[4]。",
           "cited": true,
           "indexes": [
             4
           ],
-          "support": 0.716,
+          "support": 0.731,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -360,32 +361,38 @@
       "id": 7,
       "question": "冒泡排序可以怎么优化？",
       "rejected": false,
-      "n_citations": 1,
+      "n_citations": 2,
       "n_sentences": 3,
       "sentences": [
         {
-          "sentence": "可以增加一个标志位 `flag` 来监测某轮“冒泡”中是否执行了交换操作，如果某轮“冒泡”中没有执行任何交换操作，说明数",
+          "sentence": "冒泡排序可以通过添加一个标志位来实现提前返回，从而将最佳时间复杂度优化到 O(n) [1]。",
           "cited": true,
           "indexes": [
-            2
+            1
           ],
-          "support": 0.778,
+          "support": 0.809,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "经过优化，冒泡排序的最差时间复杂度和平均时间复杂度仍为 O(n^2)；",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "但当输入数组完全有序时，可达到最佳时间复杂度 O(n)[2]。",
+          "sentence": "具体来说，如果某轮“冒泡”中没有执行任何交换操作，说明数组已经完成排序，可直接返回结果，因此可以增加一个标志位 `fla",
           "cited": true,
           "indexes": [
             2
           ],
-          "support": 0.655,
+          "support": 0.773,
+          "cos_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "经过优化，冒泡排序的最差时间复杂度和平均时间复杂度仍为 O(n^2)，但当输入数组完全有序时，可达到最佳时间复杂度 O(",
+          "cited": true,
+          "indexes": [
+            2
+          ],
+          "support": 0.82,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -397,21 +404,15 @@
       "question": "堆排序的实现步骤是怎样的？",
       "rejected": false,
       "n_citations": 2,
-      "n_sentences": 6,
+      "n_sentences": 7,
       "sentences": [
         {
-          "sentence": "设数组的长度为 n，堆排序的流程如下[1]。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support": 0.718,
-          "cos_ok": true,
-          "disclaimer": false,
-          "ok": true
+          "sentence": "设数组的长度为 n，堆排序的流程如下。",
+          "cited": false,
+          "support": null
         },
         {
-          "sentence": "输入数组并建立大顶堆，完成后最大元素位于堆顶[1]。",
+          "sentence": "[1]输入数组并建立大顶堆，完成后最大元素位于堆顶。",
           "cited": true,
           "indexes": [
             1
@@ -422,48 +423,54 @@
           "ok": true
         },
         {
-          "sentence": "将堆顶元素（第一个元素）与堆底元素（最后一个元素）交换，完成交换后，堆的长度减 1，已排序元素数量加 1[1]。",
+          "sentence": "[1]将堆顶元素（第一个元素）与堆底元素（最后一个元素）交换，完成交换后堆的长度减 1，已排序元素数量加 1。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support": 0.765,
+          "support": 0.763,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "从堆顶元素开始，从顶到底执行堆化操作（sift down），完成堆化后，堆的性质得到修复[1]。",
+          "sentence": "[1]从堆顶元素开始，从顶到底执行堆化操作（sift down），完成堆化后堆的性质得到修复。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support": 0.695,
+          "support": 0.691,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "循环执行第 2 步和第 3 步，循环 n - 1 轮后，即可完成数组排序[1]。",
+          "sentence": "[1]循环执行第 2 步和第 3 步，循环 n - 1 轮后即可完成数组排序。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support": 0.716,
+          "support": 0.721,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "在代码实现中，由于堆的长度会随着提取最大元素而减小，因此需要给 sift_down() 函数添加一个长度参数 n，用于指",
+          "sentence": "[1]在代码实现中，由于堆的长度会随着提取最大元素而减小，因此需要给 sift_down() 函数添加一个长度参数 n，",
           "cited": true,
           "indexes": [
-            4
+            1
           ],
-          "support": 0.743,
-          "cos_ok": true,
+          "support": 0.612,
+          "cos_ok": false,
           "disclaimer": false,
-          "ok": true
+          "ok": false
+        },
+        {
+          "sentence": "[4]",
+          "cited": true,
+          "fragment": true,
+          "support": null
         }
       ]
     },
@@ -475,56 +482,56 @@
       "n_sentences": 5,
       "sentences": [
         {
-          "sentence": "计数排序通常应用于整数数组[2]。",
+          "sentence": "计数排序通常应用于整数数组 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support": 0.813,
+          "support": 0.804,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "计数排序只适用于非负整数[3]。",
+          "sentence": "计数排序只适用于非负整数 [3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support": 0.697,
+          "support": 0.693,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "若想将其用于其他类型的数据，需要确保这些数据可以转换为非负整数，并且在转换过程中不能改变各个元素之间的相对大小关系[3]",
+          "sentence": "若想将其用于其他类型的数据，需要确保这些数据可以转换为非负整数，并且在转换过程中不能改变各个元素之间的相对大小关系 [3",
           "cited": true,
           "indexes": [
             3
           ],
-          "support": 0.645,
+          "support": 0.647,
           "cos_ok": false,
           "disclaimer": false,
           "ok": false
         },
         {
-          "sentence": "计数排序适用于数据量大但数据范围较小的情况[1]。",
+          "sentence": "计数排序适用于数据量大但数据范围较小的情况 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support": 0.76,
+          "support": 0.761,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "计数排序适用于数据量大但数据范围有限的情况，并且要求数据能够转换为正整数[5]。",
+          "sentence": "计数排序适用于数据量大但数据范围有限的情况，并且要求数据能够转换为正整数 [5]。",
           "cited": true,
           "indexes": [
             5
           ],
-          "support": 0.696,
+          "support": 0.698,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -567,26 +574,37 @@
       "question": "哈希冲突有哪些解决方法？",
       "rejected": false,
       "n_citations": 1,
-      "n_sentences": 3,
+      "n_sentences": 4,
       "sentences": [
         {
-          "sentence": "哈希冲突的解决方法包括：每当遇到哈希冲突时，进行哈希表扩容，直至冲突消失为止[1]；",
+          "sentence": "哈希冲突的解决方法包括：每当遇到哈希冲突时进行哈希表扩容，直至冲突消失为止[1]；",
           "cited": true,
           "indexes": [
             1
           ],
-          "support": 0.789,
+          "support": 0.788,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "也可以改良哈希表数据结构，使得哈希表可以在出现哈希冲突时正常工作，仅在必要时才执行扩容操作[1]。",
+          "sentence": "改良哈希表数据结构，使哈希表可以在出现哈希冲突时正常工作[1]；",
           "cited": true,
           "indexes": [
             1
           ],
-          "support": 0.796,
+          "support": 0.763,
+          "cos_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "仅在必要时，即当哈希冲突比较严重时，才执行扩容操作[1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support": 0.652,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -612,23 +630,23 @@
       "n_sentences": 2,
       "sentences": [
         {
-          "sentence": "负载因子定义为哈希表的元素数量除以桶数量，用于衡量哈希冲突的严重程度，也常作为哈希表扩容的触发条件[n[1]]。",
+          "sentence": "负载因子定义为哈希表的元素数量除以桶数量，用于衡量哈希冲突的严重程度，也常作为哈希表扩容的触发条件[1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support": 0.788,
+          "support": 0.777,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "例如在 Java 中，当负载因子超过 0.75 时，系统会将哈希表扩容至原先的 2 倍[n[1]]。",
+          "sentence": "例如在 Java 中，当负载因子超过 0.75 时，系统会将哈希表扩容至原先的 2 倍[1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support": 0.814,
+          "support": 0.816,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -640,21 +658,15 @@
       "question": "二叉树的层序遍历是怎么实现的？",
       "rejected": false,
       "n_citations": 3,
-      "n_sentences": 4,
+      "n_sentences": 5,
       "sentences": [
         {
-          "sentence": "层序遍历从顶部到底部逐层遍历二叉树，并在每一层按照从左到右的顺序访问节点[1]。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support": 0.843,
-          "cos_ok": true,
-          "disclaimer": false,
-          "ok": true
+          "sentence": "层序遍历从顶部到底部逐层遍历二叉树，并在每一层按照从左到右的顺序访问节点。",
+          "cited": false,
+          "support": null
         },
         {
-          "sentence": "层序遍历本质上属于广度优先遍历，也称广度优先搜索，它体现了一种“一圈一圈向外扩展”的逐层遍历方式[1]。",
+          "sentence": "[1]层序遍历本质上属于广度优先遍历，也称广度优先搜索，它体现了一种“一圈一圈向外扩展”的逐层遍历方式。",
           "cited": true,
           "indexes": [
             1
@@ -665,7 +677,7 @@
           "ok": true
         },
         {
-          "sentence": "广度优先遍历通常借助“队列”来实现，队列遵循“先进先出”的规则，而广度优先遍历则遵循“逐层推进”的规则，两者背后的思想是",
+          "sentence": "[1]广度优先遍历通常借助“队列”来实现，队列遵循“先进先出”的规则，而广度优先遍历则遵循“逐层推进”的规则，两者背后的",
           "cited": true,
           "indexes": [
             1
@@ -676,16 +688,21 @@
           "ok": true
         },
         {
-          "sentence": "二叉树的层序遍历通常通过队列来实现[2][3]。",
+          "sentence": "[1]二叉树的层序遍历是一种广度优先搜索方法，通常通过队列来实现。",
           "cited": true,
           "indexes": [
-            2,
-            3
+            1
           ],
-          "support": 0.757,
+          "support": 0.867,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
+        },
+        {
+          "sentence": "[2][3]",
+          "cited": true,
+          "fragment": true,
+          "support": null
         }
       ]
     },
@@ -739,12 +756,12 @@
       "n_sentences": 5,
       "sentences": [
         {
-          "sentence": "广度优先遍历是一种由近及远的遍历方式，从某个节点出发，始终优先访问距离最近的顶点，并一层层向外扩张[2]。",
+          "sentence": "广度优先遍历是一种由近及远的遍历方式，从某个节点出发，始终优先访问距离最近的顶点，并一层层向外扩张 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support": 0.772,
+          "support": 0.776,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -755,41 +772,41 @@
           "indexes": [
             1
           ],
-          "support": 0.865,
+          "support": 0.864,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "深度优先遍历体现了一种“先走到尽头，再回溯继续”的遍历方式[1][3]。",
+          "sentence": "深度优先遍历体现了一种“先走到尽头，再回溯继续”的遍历方式 [1][3]。",
           "cited": true,
           "indexes": [
             1,
             3
           ],
-          "support": 0.798,
+          "support": 0.797,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "深度优先搜索通常基于递归实现[3]。",
+          "sentence": "深度优先搜索通常基于递归实现 [3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support": 0.79,
+          "support": 0.782,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "在深度优先遍历中，需要借助一个哈希集合 `visited` 来记录已被访问的顶点，以避免重复访问顶点[5]。",
+          "sentence": "在深度优先遍历中，需要借助一个哈希集合 `visited` 来记录已被访问的顶点，以避免重复访问顶点 [5]。",
           "cited": true,
           "indexes": [
             5
           ],
-          "support": 0.727,
+          "support": 0.726,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -801,18 +818,18 @@
       "question": "动态规划的解题步骤是什么？",
       "rejected": false,
       "n_citations": 1,
-      "n_sentences": 1,
+      "n_sentences": 2,
       "sentences": [
         {
           "sentence": "动态规划的解题流程会因问题的性质和难度而有所不同，但通常遵循以下步骤：描述决策，定义状态，建立 dp 表，推导状态转移方",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "[1]",
           "cited": true,
-          "indexes": [
-            1
-          ],
-          "support": 0.827,
-          "cos_ok": true,
-          "disclaimer": false,
-          "ok": true
+          "fragment": true,
+          "support": null
         }
       ]
     },
@@ -821,15 +838,15 @@
       "question": "0-1 背包问题的状态转移方程怎么推导？",
       "rejected": false,
       "n_citations": 2,
-      "n_sentences": 6,
+      "n_sentences": 7,
       "sentences": [
         {
-          "sentence": "对于每个物品来说，不放入背包，背包容量不变；",
+          "sentence": "0-1 背包问题中，对于每个物品来说，不放入背包，背包容量不变；",
           "cited": false,
           "support": null
         },
         {
-          "sentence": "放入背包，背包容量减小，由此可得状态定义：当前物品编号 i 和背包容量 c，记为 [i, c][4]。",
+          "sentence": "放入背包，背包容量减小，由此可得状态定义：当前物品编号 i 和背包容量 c，记为 [i, c] [4]。",
           "cited": true,
           "indexes": [
             4
@@ -840,12 +857,12 @@
           "ok": true
         },
         {
-          "sentence": "不放入物品 i 时，状态变化为 [i-1, c][5]。",
+          "sentence": "不放入物品 i 时，状态变化为 [i-1, c] [5]。",
           "cited": true,
           "indexes": [
             5
           ],
-          "support": 0.704,
+          "support": 0.705,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -856,7 +873,7 @@
           "indexes": [
             5
           ],
-          "support": 0.77,
+          "support": 0.772,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -867,18 +884,29 @@
           "indexes": [
             5
           ],
-          "support": 0.905,
+          "support": 0.802,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "需要注意的是，若当前物品重量 wgt[i - 1] 超出剩余背包容量 c，则只能选择不放入背包[5]。",
+          "sentence": "由此可推导出状态转移方程：dp[i, c] = max(dp[i-1, c], dp[i-1, c - wgt[i-1]",
           "cited": true,
           "indexes": [
             5
           ],
-          "support": 0.708,
+          "support": 0.746,
+          "cos_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "需要注意的是，若当前物品重量 wgt[i - 1] 超出剩余背包容量 c，则只能选择不放入背包 [5]。",
+          "cited": true,
+          "indexes": [
+            5
+          ],
+          "support": 0.707,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -890,7 +918,7 @@
       "question": "编辑距离是怎么计算出来的？",
       "rejected": false,
       "n_citations": 5,
-      "n_sentences": 11,
+      "n_sentences": 10,
       "sentences": [
         {
           "sentence": "编辑距离（Levenshtein 距离）指两个字符串之间互相转换的最少修改次数，通常用于在信息检索和自然语言处理中度量两",
@@ -928,28 +956,12 @@
           "ok": true
         },
         {
-          "sentence": "当 s[i-1] ≠ t[j-1] 时，具有三种决策：添加、删除、替换，它们都有相应的剩余子问题，据此找出最优子结构与构",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "而当 s[i-1] = t[j-1] 时，无须编辑当前字符[2]。",
+          "sentence": "当 s[i-1] ≠ t[j-1] 时，具有三种决策：添加、删除、替换，它们都有相应的剩余子问题，据此可以找出最优子结构",
           "cited": true,
           "indexes": [
             2
           ],
-          "support": 0.644,
-          "cos_ok": false,
-          "disclaimer": false,
-          "ok": false
-        },
-        {
-          "sentence": "对应的状态转移方程为 dp[i, j] = min(dp[i, j-1], dp[i-1, j], dp[i-1, j-",
-          "cited": true,
-          "indexes": [
-            5
-          ],
-          "support": 0.807,
+          "support": 0.677,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
@@ -966,25 +978,36 @@
           "ok": true
         },
         {
+          "sentence": "当 s[i-1] ≠ t[j-1] 时，对应的状态转移方程为 dp[i, j] = min(dp[i, j-1], dp",
+          "cited": true,
+          "indexes": [
+            5
+          ],
+          "support": 0.821,
+          "cos_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
           "sentence": "边界条件为：当两字符串都为空时，编辑步数为 0，即 dp[0, 0] = 0；",
           "cited": false,
           "support": null
         },
         {
-          "sentence": "当 s 为空但 t 不为空时，最少编辑步数等于 t 的长度，即首行 dp[0, j] = j；",
+          "sentence": "当 s 为空但 t 不为空时，首行 dp[0, j] = j；",
           "cited": false,
           "support": null
         },
         {
-          "sentence": "当 s 不为空但 t 为空时，最少编辑步数等于 s 的长度，即首列 dp[i, 0] = i[5]。",
+          "sentence": "当 s 不为空但 t 为空时，首列 dp[i, 0] = i[5]。",
           "cited": true,
           "indexes": [
             5
           ],
-          "support": 0.761,
-          "cos_ok": true,
+          "support": 0.622,
+          "cos_ok": false,
           "disclaimer": false,
-          "ok": true
+          "ok": false
         },
         {
           "sentence": "解 dp[i, j] 依赖左方、上方、左上方的解，因此通过两层循环正序遍历整个 dp 表即可[4][5]。",
@@ -1004,75 +1027,52 @@
       "id": 19,
       "question": "贪心算法需要满足什么条件才能保证最优解？",
       "rejected": false,
-      "n_citations": 3,
-      "n_sentences": 6,
+      "n_citations": 2,
+      "n_sentences": 4,
       "sentences": [
         {
-          "sentence": "贪心算法要保证找到最优解，需要关注问题的两个性质[n][1][3]。",
+          "sentence": "贪心算法要保证找到最优解，主要关注问题的两个性质：贪心选择性质和最优子结构 [1]。",
           "cited": true,
           "indexes": [
-            1,
-            3
+            1
           ],
-          "support": 0.791,
+          "support": 0.823,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "其一是贪心选择性质，即只有当局部最优选择始终可以导致全局最优解时，贪心算法才能保证得到最优解[n][1]。",
+          "sentence": "贪心选择性质指只有当局部最优选择始终可以导致全局最优解时，贪心算法才能保证得到最优解 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support": 0.788,
+          "support": 0.727,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "其二是最优子结构，即原问题的最优解包含子问题的最优解[n][1]。",
+          "sentence": "最优子结构指原问题的最优解包含子问题的最优解 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support": 0.591,
+          "support": 0.586,
           "cos_ok": false,
           "disclaimer": false,
           "ok": false
         },
         {
-          "sentence": "适合用贪心算法求解的问题具有这两大性质，其中贪心选择性质代表贪心策略的有效性[n][2]。",
+          "sentence": "适合用贪心算法求解的问题具有这两大性质，其中贪心选择性质代表贪心策略的有效性 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support": 0.803,
+          "support": 0.813,
           "cos_ok": true,
           "disclaimer": false,
           "ok": true
-        },
-        {
-          "sentence": "值得注意的是，一些问题的最优子结构并不明显，但仍然可使用贪心算法解决[n][1]。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support": 0.778,
-          "cos_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "虽然贪心选择性质的描述看上去比较简单，但实际上对于许多问题，证明贪心选择性质并非易事[n][1]。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support": 0.619,
-          "cos_ok": false,
-          "disclaimer": false,
-          "ok": false
         }
       ]
     },
@@ -1081,29 +1081,29 @@
       "question": "N 皇后问题有哪些约束条件？",
       "rejected": false,
       "n_citations": 2,
-      "n_sentences": 2,
+      "n_sentences": 3,
       "sentences": [
         {
-          "sentence": "N 皇后问题的约束条件有行约束、列约束、主对角线和次对角线约束[2]。",
+          "sentence": "N 皇后问题的约束条件有行约束、列约束、主对角线和次对角线约束。",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "[2] 多个皇后不能在同一行、同一列、同一条对角线上。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support": 0.678,
-          "cos_ok": true,
+          "support": 0.598,
+          "cos_ok": false,
           "disclaimer": false,
-          "ok": true
+          "ok": false
         },
         {
-          "sentence": "多个皇后不能在同一行、同一列、同一条对角线上[1]。",
+          "sentence": "[1]",
           "cited": true,
-          "indexes": [
-            1
-          ],
-          "support": 0.669,
-          "cos_ok": true,
-          "disclaimer": false,
-          "ok": true
+          "fragment": true,
+          "support": null
         }
       ]
     }

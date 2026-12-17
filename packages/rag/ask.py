@@ -19,6 +19,8 @@ REJECT_THRESHOLD = 0.35
 REJECT_REPLY = "知识库中没有找到可靠依据，该问题已转给导师处理。"
 
 _CITE_RE = re.compile(r"\[(\d+)\]")
+# 模型偶发把 Prompt 里的占位符写进回答：把 [n1] 当成 [1] 处理（实测 3/80 题出现过）
+_BAD_CITE_RE = re.compile(r"\[n(\d+)\]")
 
 
 def build_prompt(question: str, chunks: list[dict], scene: str) -> str:
@@ -30,7 +32,8 @@ def build_prompt(question: str, chunks: list[dict], scene: str) -> str:
         f"参考资料：\n{refs}\n\n"
         f"学生问题：{question}\n\n"
         "回答要求：\n"
-        "1. 每个句子末尾用 [n] 标注它依据的参考编号（n 是上面参考资料的行号），角标紧跟在句末标点前，不要单独成行；\n"
+        "1. 每个句子末尾用方括号标注它依据的参考资料编号，例如 [1] 或 [2][3]，编号就是上面参考资料的行号；"
+        "角标紧跟在句末标点前，不要单独成行，也不要在方括号里写字母 n；\n"
         "2. 只回答资料里有依据的内容，尽量沿用资料原文的术语和表述，简洁准确；\n"
         "3. 资料确实没有覆盖的内容，明确说“资料中没有这部分内容”。"
     )
@@ -38,6 +41,7 @@ def build_prompt(question: str, chunks: list[dict], scene: str) -> str:
 
 def parse_citations(raw: str, chunks: list[dict]) -> tuple[str, list[dict]]:
     """把带 [n] 标记的回答拆成正文 + citations 数组（去重、按出现顺序）。"""
+    raw = _BAD_CITE_RE.sub(r"[\1]", raw)
     cited_idx: list[int] = []
     for m in _CITE_RE.finditer(raw):
         idx = int(m.group(1))

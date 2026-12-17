@@ -43,6 +43,15 @@ def test_parse_citations_ignores_out_of_range():
     assert citations[0]["chunk_id"] == 101
 
 
+def test_parse_citations_normalizes_bad_n_placeholder():
+    """模型偶发写成 [n1]（占位符 n 没换成编号），要按 [1] 解析并改正正文。"""
+    raw = "列表可变[n1]，元组不可变[n2]。"
+    text, citations = parse_citations(raw, _chunks())
+    assert "[n1]" not in text and "[1]" in text
+    assert [c["index"] for c in citations] == [1, 2]
+    assert citations[0]["chunk_id"] == 101
+
+
 def test_answer_rejects_on_low_score(monkeypatch):
     """检索最高分低于阈值时拒答并转工单，不调 LLM。"""
     monkeypatch.setattr(
