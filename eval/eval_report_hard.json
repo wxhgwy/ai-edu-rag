@@ -4,13 +4,14 @@
   "reject": 4,
   "top_k": 5,
   "fusion_k": 10,
+  "course_filter": true,
   "methods": {
     "①纯向量": {
       "top5_hit_rate": 0.9444,
       "hits": 34,
       "total": 36,
-      "latency_mean_ms": 845.6,
-      "latency_p95_ms": 401.4,
+      "latency_mean_ms": 1000.3,
+      "latency_p95_ms": 426.0,
       "per_question": [
         {
           "id": "H01",
@@ -199,8 +200,8 @@
             "04_controlflow_10.md"
           ],
           "hit": true,
-          "rank": 2,
-          "top1": "array_and_linkedlist__list.md"
+          "rank": 1,
+          "top1": "04_controlflow_10.md"
         },
         {
           "id": "H19",
@@ -255,7 +256,7 @@
           ],
           "hit": false,
           "rank": null,
-          "top1": "array_and_linkedlist__summary.md"
+          "top1": "04_controlflow_04.md"
         },
         {
           "id": "H24",
@@ -400,11 +401,11 @@
       ]
     },
     "②纯BM25": {
-      "top5_hit_rate": 0.75,
-      "hits": 27,
+      "top5_hit_rate": 0.7778,
+      "hits": 28,
       "total": 36,
-      "latency_mean_ms": 50.2,
-      "latency_p95_ms": 12.5,
+      "latency_mean_ms": 49.7,
+      "latency_p95_ms": 14.1,
       "per_question": [
         {
           "id": "H01",
@@ -592,8 +593,8 @@
           "expected": [
             "04_controlflow_10.md"
           ],
-          "hit": false,
-          "rank": null,
+          "hit": true,
+          "rank": 5,
           "top1": "09_classes_04.md"
         },
         {
@@ -649,7 +650,7 @@
           ],
           "hit": false,
           "rank": null,
-          "top1": "array_and_linkedlist__exercises.md"
+          "top1": "05_datastructures_06.md"
         },
         {
           "id": "H24",
@@ -692,8 +693,8 @@
             "02-application-layer__039.md"
           ],
           "hit": true,
-          "rank": 2,
-          "top1": "computational_complexity__exercises.md"
+          "rank": 1,
+          "top1": "02-application-layer__039.md"
         },
         {
           "id": "H28",
@@ -789,16 +790,16 @@
           ],
           "hit": false,
           "rank": null,
-          "top1": "01_appetite_01.md"
+          "top1": "code__alembic_versions_1a31ce608336_add_cascade_delete_relationships.md"
         }
       ]
     },
     "③带权RRF": {
-      "top5_hit_rate": 0.9722,
-      "hits": 35,
+      "top5_hit_rate": 1.0,
+      "hits": 36,
       "total": 36,
-      "latency_mean_ms": 361.0,
-      "latency_p95_ms": 388.2,
+      "latency_mean_ms": 349.0,
+      "latency_p95_ms": 404.6,
       "per_question": [
         {
           "id": "H01",
@@ -987,8 +988,8 @@
             "04_controlflow_10.md"
           ],
           "hit": true,
-          "rank": 2,
-          "top1": "array_and_linkedlist__list.md"
+          "rank": 1,
+          "top1": "04_controlflow_10.md"
         },
         {
           "id": "H19",
@@ -1041,9 +1042,9 @@
             "09_classes_02.md",
             "09_classes_04.md"
           ],
-          "hit": false,
-          "rank": null,
-          "top1": "array_and_linkedlist__summary.md"
+          "hit": true,
+          "rank": 3,
+          "top1": "04_controlflow_04.md"
         },
         {
           "id": "H24",
@@ -1182,8 +1183,8 @@
             "docs__development.md"
           ],
           "hit": true,
-          "rank": 3,
-          "top1": "01_appetite_01.md"
+          "rank": 2,
+          "top1": "code__core_db.md"
         }
       ]
     },
@@ -1191,8 +1192,8 @@
       "top5_hit_rate": 0.9444,
       "hits": 34,
       "total": 36,
-      "latency_mean_ms": 6825.9,
-      "latency_p95_ms": 7610.1,
+      "latency_mean_ms": 7508.4,
+      "latency_p95_ms": 8151.5,
       "per_question": [
         {
           "id": "H01",
@@ -1437,7 +1438,7 @@
           ],
           "hit": true,
           "rank": 3,
-          "top1": "array_and_linkedlist__summary.md"
+          "top1": "05_datastructures_02.md"
         },
         {
           "id": "H24",
@@ -1480,8 +1481,8 @@
             "02-application-layer__039.md"
           ],
           "hit": true,
-          "rank": 3,
-          "top1": "computational_complexity__iteration_and_recursion.md"
+          "rank": 1,
+          "top1": "02-application-layer__039.md"
         },
         {
           "id": "H28",
@@ -1585,8 +1586,8 @@
       "top5_hit_rate": 0.9722,
       "hits": 35,
       "total": 36,
-      "latency_mean_ms": 671.6,
-      "latency_p95_ms": 791.8,
+      "latency_mean_ms": 678.0,
+      "latency_p95_ms": 794.2,
       "per_question": [
         {
           "id": "H01",
@@ -1775,8 +1776,8 @@
             "04_controlflow_10.md"
           ],
           "hit": true,
-          "rank": 2,
-          "top1": "array_and_linkedlist__list.md"
+          "rank": 1,
+          "top1": "04_controlflow_10.md"
         },
         {
           "id": "H19",
@@ -1970,8 +1971,8 @@
             "docs__development.md"
           ],
           "hit": true,
-          "rank": 3,
-          "top1": "01_appetite_01.md"
+          "rank": 2,
+          "top1": "code__core_db.md"
         }
       ]
     }
@@ -2038,17 +2039,17 @@
         },
         {
           "threshold": 0.35,
-          "accuracy": 0.925
+          "accuracy": 0.9
         },
         {
           "threshold": 0.4,
-          "accuracy": 0.925
+          "accuracy": 0.9
         }
       ]
     },
     "vector_cosine": {
       "pos_min": 0.5162,
-      "pos_median": 0.6611,
+      "pos_median": 0.6609,
       "neg_max": 0.5493,
       "neg_median": 0.472,
       "suggested_threshold": 0.533,
@@ -2081,7 +2082,7 @@
         },
         {
           "threshold": 0.63,
-          "accuracy": 0.75
+          "accuracy": 0.725
         },
         {
           "threshold": 0.68,
@@ -2274,9 +2275,9 @@
         "id": "H23",
         "question": "为什么把列表传进函数里改，外面的列表也跟着变了，而传整数不会？",
         "is_reject": false,
-        "top_score": 0.6381,
-        "vec_score": 0.6732,
-        "top_file": "array_and_linkedlist__summary.md"
+        "top_score": 0.53,
+        "vec_score": 0.6008,
+        "top_file": "05_datastructures_02.md"
       },
       {
         "id": "H24",
@@ -2306,9 +2307,9 @@
         "id": "H27",
         "question": "DNS 解析的完整过程是怎样的，递归和迭代分别指谁的行为？",
         "is_reject": false,
-        "top_score": 0.4246,
-        "vec_score": 0.6126,
-        "top_file": "computational_complexity__iteration_and_recursion.md"
+        "top_score": 0.3214,
+        "vec_score": 0.6296,
+        "top_file": "02-application-layer__039.md"
       },
       {
         "id": "H28",
@@ -2416,5 +2417,5 @@
       }
     ]
   },
-  "generated_at": "2026-12-12 21:27:48"
+  "generated_at": "2026-12-17 20:06:26"
 }

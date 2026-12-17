@@ -24,6 +24,16 @@ def test_parse_citations_binds_and_dedups():
     assert citations[0]["chunk_id"] == 101
     assert citations[1]["chunk_id"] == 102
     assert citations[0]["source_file"] == "a.md"
+    # 原始编号必须保留：正文里的 [2] 要能对上 index=2 的片段，不能按列表顺序猜
+    assert [c["index"] for c in citations] == [1, 2]
+
+
+def test_parse_citations_keeps_original_index_when_only_later_cited():
+    raw = "只引了第三条 [3]。"
+    _, citations = parse_citations(raw, _chunks() + [{"id": 103, "content": "c", "meta": {}}])
+    assert len(citations) == 1
+    assert citations[0]["index"] == 3
+    assert citations[0]["chunk_id"] == 103
 
 
 def test_parse_citations_ignores_out_of_range():

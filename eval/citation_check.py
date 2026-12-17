@@ -27,6 +27,11 @@ REPORT_PATH = ROOT / "eval" / "citation_report.json"
 THRESHOLD = 0.65
 _CITE_RE = re.compile(r"\[(\d+)\]")
 _SENT_RE = re.compile(r"[^。！？!?；;\n]+[。！？!?；;]?")
+# 与 packages/tools/grounding.py 保持一致的处理：
+# 1) 去掉引用角标后不足 6 个字符的片段（如单独一行的 "[1]"）不是陈述句，不计入分母；
+# 2) 「资料中没有……」是诚实声明，grounding 里按支撑处理，这里同口径。
+_MIN_LEN = 6
+_DISCLAIMER_RE = re.compile(r"资料中(没有|未|不包含|找不到)|资料未")
 
 
 def split_sentences(text: str) -> list[str]:
@@ -47,31 +52,48 @@ def main() -> int:
     rows = []
     cited_total = 0
     supported_total = 0
+    strict_supported = 0
+    fragment_total = 0
+    disclaimer_total = 0
 
     for it in items:
         resp = answer(it["question"], scene="concept")
         text = resp.get("answer") or ""
         cits = resp.get("citations") or []
-        # 引用编号 → 片段内容：ask.py 里 citations 已按出现顺序、去重保存，编号即其序号
-        # 为稳妥，直接按 citations 顺序重新编号比对
+        # 引用编号 → 片段内容：citations 里带了原始编号 index（正文里的 [n]），按它映射。
+        # 第一版误把 citations 的列表序号当成 [n]，模型只引 [3] 时会判成越界，导致引用句被当成未引用。
+        by_index = {c.get("index"): c["content"] for c in cits if c.get("index")}
         sents = split_sentences(text)
         sent_rows = []
         for s in sents:
             idxs = [int(m) for m in _CITE_RE.findall(s)]
-            idxs = [i for i in idxs if 1 <= i <= len(cits)]
+            idxs = [i for i in idxs if i in by_index]
             if not idxs:
                 sent_rows.append({"sentence": s[:60], "cited": False, "support": None})
                 continue
             clean = _CITE_RE.sub("", s).strip()
+            # 纯角标片段（模型把 [1] 单独放一行）不是陈述句，不计入分母
+            if len(clean) < _MIN_LEN or not re.search(r"[\u4e00-\u9fffA-Za-z]", clean):
+                fragment_total += 1
+                sent_rows.append({"sentence": s[:60], "cited": True, "fragment": True, "support": None})
+                continue
             sv = embedder.encode([clean])[0]
             best = 0.0
             for i in idxs:
-                cv = embedder.encode([cits[i - 1]["content"]])[0]
+                cv = embedder.encode([by_index[i]])[0]
                 best = max(best, cosine(sv, cv))
             cited_total += 1
-            ok = best >= THRESHOLD
+            cos_ok = best >= THRESHOLD
+            strict_supported += int(cos_ok)
+            disclaimer = bool(_DISCLAIMER_RE.search(clean))
+            if disclaimer:
+                disclaimer_total += 1
+            ok = cos_ok or disclaimer
             supported_total += int(ok)
-            sent_rows.append({"sentence": s[:60], "cited": True, "support": round(best, 3), "ok": ok})
+            sent_rows.append({
+                "sentence": s[:60], "cited": True, "indexes": idxs,
+                "support": round(best, 3), "cos_ok": cos_ok, "disclaimer": disclaimer, "ok": ok,
+            })
         rows.append(
             {
                 "id": it["id"],
@@ -85,11 +107,14 @@ def main() -> int:
         print(f"{it['id']} 引用{len(cits)} 句{len(sents)} | {it['question'][:28]}")
 
     rate = supported_total / cited_total if cited_total else 0.0
+    strict_rate = strict_supported / cited_total if cited_total else 0.0
     uncited = sum(1 for r in rows for s in r["sentences"] if not s["cited"])
     total_sent = sum(len(r["sentences"]) for r in rows)
     print("\n== 汇总 ==")
-    print(f"抽检 {len(rows)} 题；引用句 {cited_total} 条，其中有支撑 {supported_total} 条")
-    print(f"引用正确率：{rate:.1%}（阈值 {THRESHOLD}，任务要求 ≥85%）")
+    print(f"抽检 {len(rows)} 题；有效引用句 {cited_total} 条（另有纯角标片段 {fragment_total} 条不计；"
+          f"其中「资料中没有…」声明句 {disclaimer_total} 条按支撑计）")
+    print(f"引用正确率：{rate:.1%}（{supported_total}/{cited_total}，与 grounding 同口径，任务要求 ≥85%）")
+    print(f"仅按余弦严格判定：{strict_rate:.1%}（{strict_supported}/{cited_total}，阈值 {THRESHOLD}）")
     print(f"未标引用的句子占比：{uncited}/{total_sent} = {uncited / total_sent:.1%}")
     print(f"平均每问引用数 {statistics.mean(r['n_citations'] for r in rows):.1f}")
 
@@ -98,6 +123,10 @@ def main() -> int:
         "cited_sentences": cited_total,
         "supported_sentences": supported_total,
         "citation_accuracy": round(rate, 4),
+        "cosine_strict_accuracy": round(strict_rate, 4),
+        "cosine_strict_supported": strict_supported,
+        "fragment_sentences": fragment_total,
+        "disclaimer_sentences": disclaimer_total,
         "threshold": THRESHOLD,
         "uncited_ratio": round(uncited / total_sent, 4) if total_sent else 0.0,
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),

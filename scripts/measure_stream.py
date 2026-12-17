@@ -1,5 +1,8 @@
 """流式首字延迟实测：逐题记录「提问→第一个增量字符」的耗时。
 
+口径：正式计时前先做一次预热（加载 bge 模型、建立 API 连接、排除服务端首次冷启动），
+预热请求不计入结果；随后按评测集前 n 道有依据题顺序测量。
+
 用法：python -u scripts/measure_stream.py [题数，默认 10]
 输出：data/_stream_latency.json（不打进 git）并打印均值 / P50 / P95。
 """
@@ -28,6 +31,13 @@ def pct(values: list[float], p: float) -> float:
 def main() -> int:
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 10
     items = [x for x in json.load(open(SET_PATH, encoding="utf-8")) if not x.get("is_reject")][:n]
+
+    # 预热（不计时）：一次完整流式问答，覆盖 bge 模型加载、检索、API 建连与服务端首次冷启动
+    t_warm = time.perf_counter()
+    for _ev in answer_stream(items[0]["question"]):
+        pass
+    print(f"预热完成 {round((time.perf_counter() - t_warm) * 1000)}ms（不计入结果）")
+
     rows = []
     for it in items:
         t0 = time.perf_counter()

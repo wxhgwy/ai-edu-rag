@@ -18,10 +18,15 @@ class LLMClient:
     def __init__(self) -> None:
         settings = get_settings()
         self.model = settings.llm_model
+        self._extra_body = {"enable_thinking": False} if settings.llm_disable_thinking else None
         self._client = OpenAI(
             api_key=settings.dashscope_api_key,
             base_url=settings.llm_base_url,
         )
+
+    def _extra(self) -> dict:
+        """关闭思考模式的请求参数（不需要时返回空字典，不向接口传多余字段）。"""
+        return {"extra_body": self._extra_body} if self._extra_body else {}
 
     def chat(self, prompt: str, temperature: float = 0.1) -> str:
         """单轮问答，返回模型文本。"""
@@ -29,6 +34,7 @@ class LLMClient:
             model=self.model,
             messages=[{"role": "user", "content": prompt}],
             temperature=temperature,
+            **self._extra(),
         )
         return resp.choices[0].message.content or ""
 
@@ -39,6 +45,7 @@ class LLMClient:
             messages=[{"role": "user", "content": prompt}],
             temperature=temperature,
             stream=True,
+            **self._extra(),
         )
         for chunk in stream:
             if not chunk.choices:

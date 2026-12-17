@@ -30,8 +30,8 @@ def build_prompt(question: str, chunks: list[dict], scene: str) -> str:
         f"参考资料：\n{refs}\n\n"
         f"学生问题：{question}\n\n"
         "回答要求：\n"
-        "1. 每个句子末尾用 [n] 标注它依据的参考编号（n 是上面参考资料的行号）；\n"
-        "2. 只回答资料里有依据的内容，简洁准确；\n"
+        "1. 每个句子末尾用 [n] 标注它依据的参考编号（n 是上面参考资料的行号），角标紧跟在句末标点前，不要单独成行；\n"
+        "2. 只回答资料里有依据的内容，尽量沿用资料原文的术语和表述，简洁准确；\n"
         "3. 资料确实没有覆盖的内容，明确说“资料中没有这部分内容”。"
     )
 
@@ -47,6 +47,7 @@ def parse_citations(raw: str, chunks: list[dict]) -> tuple[str, list[dict]]:
     text = raw.strip()
     citations = [
         {
+            "index": i,
             "chunk_id": chunks[i - 1]["id"],
             "source_file": chunks[i - 1]["meta"].get("source_file", ""),
             "course": chunks[i - 1]["meta"].get("course", ""),

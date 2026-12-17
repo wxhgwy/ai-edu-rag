@@ -4,18 +4,21 @@
   "reject": 6,
   "top_k": 5,
   "fusion_k": 10,
+  "course_filter": true,
   "methods": {
     "①纯向量": {
       "top5_hit_rate": 0.9773,
       "hits": 43,
       "total": 44,
-      "latency_mean_ms": 918.3,
-      "latency_p95_ms": 403.4,
+      "latency_mean_ms": 854.8,
+      "latency_p95_ms": 378.2,
       "per_question": [
         {
           "id": 1,
           "question": "数组在头部插入元素的时间复杂度是多少？",
-          "expected": "array_and_linkedlist__array.md",
+          "expected": [
+            "array_and_linkedlist__array.md"
+          ],
           "hit": false,
           "rank": null,
           "top1": "sorting__insertion_sort.md"
@@ -23,7 +26,9 @@
         {
           "id": 2,
           "question": "链表相比数组有什么优点和缺点？",
-          "expected": "array_and_linkedlist__linked_list.md",
+          "expected": [
+            "array_and_linkedlist__linked_list.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "array_and_linkedlist__linked_list.md"
@@ -31,7 +36,9 @@
         {
           "id": 3,
           "question": "栈的特点是后进先出，它一般用在什么场景？",
-          "expected": "stack_and_queue__stack.md",
+          "expected": [
+            "stack_and_queue__stack.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "stack_and_queue__summary.md"
@@ -39,7 +46,9 @@
         {
           "id": 4,
           "question": "双端队列和普通队列有什么区别？",
-          "expected": "stack_and_queue__deque.md",
+          "expected": [
+            "stack_and_queue__deque.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "stack_and_queue__deque.md"
@@ -47,7 +56,9 @@
         {
           "id": 5,
           "question": "快速排序的分区过程是怎么做的？",
-          "expected": "sorting__quick_sort.md",
+          "expected": [
+            "sorting__quick_sort.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "sorting__quick_sort.md"
@@ -55,7 +66,9 @@
         {
           "id": 6,
           "question": "归并排序的时间复杂度是多少？",
-          "expected": "sorting__merge_sort.md",
+          "expected": [
+            "sorting__merge_sort.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "sorting__bucket_sort.md"
@@ -63,7 +76,9 @@
         {
           "id": 7,
           "question": "冒泡排序可以怎么优化？",
-          "expected": "sorting__bubble_sort.md",
+          "expected": [
+            "sorting__bubble_sort.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "sorting__summary.md"
@@ -71,7 +86,9 @@
         {
           "id": 8,
           "question": "堆排序的实现步骤是怎样的？",
-          "expected": "sorting__heap_sort.md",
+          "expected": [
+            "sorting__heap_sort.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "sorting__heap_sort.md"
@@ -79,7 +96,9 @@
         {
           "id": 9,
           "question": "计数排序适用于什么类型的数据？",
-          "expected": "sorting__counting_sort.md",
+          "expected": [
+            "sorting__counting_sort.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "sorting__counting_sort.md"
@@ -87,7 +106,9 @@
         {
           "id": 10,
           "question": "二分查找的前提条件是什么？",
-          "expected": "searching__binary_search.md",
+          "expected": [
+            "searching__binary_search.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "searching__binary_search.md"
@@ -95,7 +116,9 @@
         {
           "id": 11,
           "question": "哈希冲突有哪些解决方法？",
-          "expected": "hashing__hash_collision.md",
+          "expected": [
+            "hashing__hash_collision.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "hashing__hash_collision.md"
@@ -103,7 +126,9 @@
         {
           "id": 12,
           "question": "哈希表的负载因子和扩容是什么关系？",
-          "expected": "hashing__hash_map.md",
+          "expected": [
+            "hashing__hash_map.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "hashing__hash_map.md"
@@ -111,7 +136,9 @@
         {
           "id": 13,
           "question": "二叉树的层序遍历是怎么实现的？",
-          "expected": "tree__binary_tree_traversal.md",
+          "expected": [
+            "tree__binary_tree_traversal.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "tree__binary_tree_traversal.md"
@@ -119,7 +146,9 @@
         {
           "id": 14,
           "question": "AVL 树失衡后有哪几种旋转操作？",
-          "expected": "tree__avl_tree.md",
+          "expected": [
+            "tree__avl_tree.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "tree__avl_tree.md"
@@ -127,7 +156,9 @@
         {
           "id": 15,
           "question": "图的广度优先遍历和深度优先遍历有什么区别？",
-          "expected": "graph__graph_traversal.md",
+          "expected": [
+            "graph__graph_traversal.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "tree__binary_tree_traversal.md"
@@ -135,7 +166,9 @@
         {
           "id": 16,
           "question": "动态规划的解题步骤是什么？",
-          "expected": "dynamic_programming__dp_solution_pipeline.md",
+          "expected": [
+            "dynamic_programming__dp_solution_pipeline.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "dynamic_programming__dp_solution_pipeline.md"
@@ -143,7 +176,9 @@
         {
           "id": 17,
           "question": "0-1 背包问题的状态转移方程怎么推导？",
-          "expected": "dynamic_programming__knapsack_problem.md",
+          "expected": [
+            "dynamic_programming__knapsack_problem.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "dynamic_programming__unbounded_knapsack_problem.md"
@@ -151,7 +186,9 @@
         {
           "id": 18,
           "question": "编辑距离是怎么计算出来的？",
-          "expected": "dynamic_programming__edit_distance_problem.md",
+          "expected": [
+            "dynamic_programming__edit_distance_problem.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "dynamic_programming__edit_distance_problem.md"
@@ -159,7 +196,9 @@
         {
           "id": 19,
           "question": "贪心算法需要满足什么条件才能保证最优解？",
-          "expected": "greedy__greedy_algorithm.md",
+          "expected": [
+            "greedy__greedy_algorithm.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "greedy__greedy_algorithm.md"
@@ -167,7 +206,9 @@
         {
           "id": 20,
           "question": "N 皇后问题有哪些约束条件？",
-          "expected": "backtracking__n_queens_problem.md",
+          "expected": [
+            "backtracking__n_queens_problem.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "backtracking__n_queens_problem.md"
@@ -175,7 +216,9 @@
         {
           "id": 21,
           "question": "分治算法分为哪几个步骤？",
-          "expected": "divide_and_conquer__divide_and_conquer.md",
+          "expected": [
+            "divide_and_conquer__divide_and_conquer.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "divide_and_conquer__divide_and_conquer.md"
@@ -183,7 +226,9 @@
         {
           "id": 22,
           "question": "Top-K 问题怎么用堆来求解？",
-          "expected": "heap__top_k.md",
+          "expected": [
+            "heap__top_k.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "heap__top_k.md"
@@ -191,7 +236,9 @@
         {
           "id": 23,
           "question": "Python 列表有哪些常用方法？",
-          "expected": "05_datastructures_02.md",
+          "expected": [
+            "05_datastructures_02.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_02.md"
@@ -199,7 +246,9 @@
         {
           "id": 24,
           "question": "元组和列表有什么区别？",
-          "expected": "05_datastructures_04.md",
+          "expected": [
+            "05_datastructures_04.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_04.md"
@@ -207,7 +256,9 @@
         {
           "id": 25,
           "question": "Python 集合支持哪些运算？",
-          "expected": "05_datastructures_05.md",
+          "expected": [
+            "05_datastructures_05.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_05.md"
@@ -215,7 +266,9 @@
         {
           "id": 26,
           "question": "字典的键有什么要求？",
-          "expected": "05_datastructures_06.md",
+          "expected": [
+            "05_datastructures_06.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_06.md"
@@ -223,7 +276,9 @@
         {
           "id": 27,
           "question": "try、except、else、finally 分别在什么时候执行？",
-          "expected": "08_errors_04.md",
+          "expected": [
+            "08_errors_04.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "08_errors_08.md"
@@ -231,7 +286,9 @@
         {
           "id": 28,
           "question": "怎么自定义一个异常类？",
-          "expected": "08_errors_07.md",
+          "expected": [
+            "08_errors_07.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "08_errors_07.md"
@@ -239,7 +296,9 @@
         {
           "id": 29,
           "question": "Python 类的继承是怎么工作的？",
-          "expected": "09_classes_06.md",
+          "expected": [
+            "09_classes_06.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "09_classes_06.md"
@@ -247,7 +306,9 @@
         {
           "id": 30,
           "question": "生成器里的 yield 有什么作用？",
-          "expected": "09_classes_10.md",
+          "expected": [
+            "09_classes_10.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "09_classes_10.md"
@@ -255,7 +316,9 @@
         {
           "id": 31,
           "question": "Python 的 match 语句怎么用？",
-          "expected": "04_controlflow_08.md",
+          "expected": [
+            "04_controlflow_08.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "04_controlflow_08.md"
@@ -263,7 +326,9 @@
         {
           "id": 32,
           "question": "怎么创建 Python 虚拟环境？",
-          "expected": "12_venv_02.md",
+          "expected": [
+            "12_venv_02.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "12_venv_02.md"
@@ -271,7 +336,9 @@
         {
           "id": 33,
           "question": "为什么浮点数运算会出现精度误差？",
-          "expected": "15_floatingpoint_02.md",
+          "expected": [
+            "15_floatingpoint_02.md"
+          ],
           "hit": true,
           "rank": 4,
           "top1": "15_floatingpoint_01.md"
@@ -279,7 +346,9 @@
         {
           "id": 34,
           "question": "TCP 三次握手的过程是怎样的？",
-          "expected": "02-application-layer__048.md",
+          "expected": [
+            "02-application-layer__048.md"
+          ],
           "hit": true,
           "rank": 4,
           "top1": "06-link-layer-and-lans__120.md"
@@ -287,7 +356,9 @@
         {
           "id": 35,
           "question": "TCP 和 UDP 有什么区别？",
-          "expected": "02-application-layer__046.md",
+          "expected": [
+            "02-application-layer__046.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "02-application-layer__046.md"
@@ -295,7 +366,9 @@
         {
           "id": 36,
           "question": "TCP 的流量控制是怎么实现的？",
-          "expected": "03-transport-layer__062.md",
+          "expected": [
+            "03-transport-layer__062.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "03-transport-layer__062.md"
@@ -303,7 +376,9 @@
         {
           "id": 37,
           "question": "HTTP 常见的响应状态码有哪些？",
-          "expected": "02-application-layer__031.md",
+          "expected": [
+            "02-application-layer__031.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "02-application-layer__031.md"
@@ -311,7 +386,9 @@
         {
           "id": 38,
           "question": "Cookie 在 Web 中起什么作用？",
-          "expected": "02-application-layer__032.md",
+          "expected": [
+            "02-application-layer__032.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "02-application-layer__032.md"
@@ -319,7 +396,9 @@
         {
           "id": 39,
           "question": "DNS 是怎么工作的？",
-          "expected": "02-application-layer__038.md",
+          "expected": [
+            "02-application-layer__038.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "02-application-layer__038.md"
@@ -327,7 +406,9 @@
         {
           "id": 40,
           "question": "NAT 网络地址转换是做什么的？",
-          "expected": "04-network-layer__079.md",
+          "expected": [
+            "04-network-layer__079.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "04-network-layer__079.md"
@@ -335,7 +416,9 @@
         {
           "id": 41,
           "question": "FastAPI 里怎么定义一个依赖注入？",
-          "expected": "code__api_deps.md",
+          "expected": [
+            "code__api_deps.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__api_deps.md"
@@ -343,7 +426,9 @@
         {
           "id": 42,
           "question": "用户登录接口是怎么返回 JWT 令牌的？",
-          "expected": "code__api_routes_login.md",
+          "expected": [
+            "code__api_routes_login.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__api_routes_login.md"
@@ -351,7 +436,9 @@
         {
           "id": 43,
           "question": "后端的数据模型是怎么定义的？",
-          "expected": "code__models.md",
+          "expected": [
+            "code__models.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__models.md"
@@ -359,7 +446,9 @@
         {
           "id": 44,
           "question": "这个项目在本地怎么启动开发环境？",
-          "expected": "docs__development.md",
+          "expected": [
+            "docs__development.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "docs__deployment-docker-compose.md"
@@ -367,16 +456,18 @@
       ]
     },
     "②纯BM25": {
-      "top5_hit_rate": 0.7955,
-      "hits": 35,
+      "top5_hit_rate": 0.8182,
+      "hits": 36,
       "total": 44,
-      "latency_mean_ms": 59.4,
-      "latency_p95_ms": 8.1,
+      "latency_mean_ms": 39.5,
+      "latency_p95_ms": 8.7,
       "per_question": [
         {
           "id": 1,
           "question": "数组在头部插入元素的时间复杂度是多少？",
-          "expected": "array_and_linkedlist__array.md",
+          "expected": [
+            "array_and_linkedlist__array.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "array_and_linkedlist__exercises.md"
@@ -384,7 +475,9 @@
         {
           "id": 2,
           "question": "链表相比数组有什么优点和缺点？",
-          "expected": "array_and_linkedlist__linked_list.md",
+          "expected": [
+            "array_and_linkedlist__linked_list.md"
+          ],
           "hit": false,
           "rank": null,
           "top1": "array_and_linkedlist__exercises.md"
@@ -392,7 +485,9 @@
         {
           "id": 3,
           "question": "栈的特点是后进先出，它一般用在什么场景？",
-          "expected": "stack_and_queue__stack.md",
+          "expected": [
+            "stack_and_queue__stack.md"
+          ],
           "hit": false,
           "rank": null,
           "top1": "array_and_linkedlist__summary.md"
@@ -400,7 +495,9 @@
         {
           "id": 4,
           "question": "双端队列和普通队列有什么区别？",
-          "expected": "stack_and_queue__deque.md",
+          "expected": [
+            "stack_and_queue__deque.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "stack_and_queue__summary.md"
@@ -408,15 +505,19 @@
         {
           "id": 5,
           "question": "快速排序的分区过程是怎么做的？",
-          "expected": "sorting__quick_sort.md",
+          "expected": [
+            "sorting__quick_sort.md"
+          ],
           "hit": true,
-          "rank": 4,
+          "rank": 2,
           "top1": "sorting__summary.md"
         },
         {
           "id": 6,
           "question": "归并排序的时间复杂度是多少？",
-          "expected": "sorting__merge_sort.md",
+          "expected": [
+            "sorting__merge_sort.md"
+          ],
           "hit": false,
           "rank": null,
           "top1": "divide_and_conquer__divide_and_conquer.md"
@@ -424,15 +525,19 @@
         {
           "id": 7,
           "question": "冒泡排序可以怎么优化？",
-          "expected": "sorting__bubble_sort.md",
-          "hit": false,
-          "rank": null,
+          "expected": [
+            "sorting__bubble_sort.md"
+          ],
+          "hit": true,
+          "rank": 5,
           "top1": "sorting__summary.md"
         },
         {
           "id": 8,
           "question": "堆排序的实现步骤是怎样的？",
-          "expected": "sorting__heap_sort.md",
+          "expected": [
+            "sorting__heap_sort.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "array_and_linkedlist__exercises.md"
@@ -440,7 +545,9 @@
         {
           "id": 9,
           "question": "计数排序适用于什么类型的数据？",
-          "expected": "sorting__counting_sort.md",
+          "expected": [
+            "sorting__counting_sort.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "sorting__summary.md"
@@ -448,7 +555,9 @@
         {
           "id": 10,
           "question": "二分查找的前提条件是什么？",
-          "expected": "searching__binary_search.md",
+          "expected": [
+            "searching__binary_search.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "searching__exercises.md"
@@ -456,7 +565,9 @@
         {
           "id": 11,
           "question": "哈希冲突有哪些解决方法？",
-          "expected": "hashing__hash_collision.md",
+          "expected": [
+            "hashing__hash_collision.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "hashing__exercises.md"
@@ -464,7 +575,9 @@
         {
           "id": 12,
           "question": "哈希表的负载因子和扩容是什么关系？",
-          "expected": "hashing__hash_map.md",
+          "expected": [
+            "hashing__hash_map.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "hashing__hash_map.md"
@@ -472,7 +585,9 @@
         {
           "id": 13,
           "question": "二叉树的层序遍历是怎么实现的？",
-          "expected": "tree__binary_tree_traversal.md",
+          "expected": [
+            "tree__binary_tree_traversal.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "tree__binary_tree_traversal.md"
@@ -480,7 +595,9 @@
         {
           "id": 14,
           "question": "AVL 树失衡后有哪几种旋转操作？",
-          "expected": "tree__avl_tree.md",
+          "expected": [
+            "tree__avl_tree.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "tree__avl_tree.md"
@@ -488,7 +605,9 @@
         {
           "id": 15,
           "question": "图的广度优先遍历和深度优先遍历有什么区别？",
-          "expected": "graph__graph_traversal.md",
+          "expected": [
+            "graph__graph_traversal.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "graph__graph_traversal.md"
@@ -496,7 +615,9 @@
         {
           "id": 16,
           "question": "动态规划的解题步骤是什么？",
-          "expected": "dynamic_programming__dp_solution_pipeline.md",
+          "expected": [
+            "dynamic_programming__dp_solution_pipeline.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "dynamic_programming__dp_solution_pipeline.md"
@@ -504,7 +625,9 @@
         {
           "id": 17,
           "question": "0-1 背包问题的状态转移方程怎么推导？",
-          "expected": "dynamic_programming__knapsack_problem.md",
+          "expected": [
+            "dynamic_programming__knapsack_problem.md"
+          ],
           "hit": true,
           "rank": 5,
           "top1": "dynamic_programming__summary.md"
@@ -512,7 +635,9 @@
         {
           "id": 18,
           "question": "编辑距离是怎么计算出来的？",
-          "expected": "dynamic_programming__edit_distance_problem.md",
+          "expected": [
+            "dynamic_programming__edit_distance_problem.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "dynamic_programming__summary.md"
@@ -520,7 +645,9 @@
         {
           "id": 19,
           "question": "贪心算法需要满足什么条件才能保证最优解？",
-          "expected": "greedy__greedy_algorithm.md",
+          "expected": [
+            "greedy__greedy_algorithm.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "greedy__greedy_algorithm.md"
@@ -528,7 +655,9 @@
         {
           "id": 20,
           "question": "N 皇后问题有哪些约束条件？",
-          "expected": "backtracking__n_queens_problem.md",
+          "expected": [
+            "backtracking__n_queens_problem.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "backtracking__exercises.md"
@@ -536,7 +665,9 @@
         {
           "id": 21,
           "question": "分治算法分为哪几个步骤？",
-          "expected": "divide_and_conquer__divide_and_conquer.md",
+          "expected": [
+            "divide_and_conquer__divide_and_conquer.md"
+          ],
           "hit": true,
           "rank": 5,
           "top1": "divide_and_conquer__summary.md"
@@ -544,23 +675,29 @@
         {
           "id": 22,
           "question": "Top-K 问题怎么用堆来求解？",
-          "expected": "heap__top_k.md",
+          "expected": [
+            "heap__top_k.md"
+          ],
           "hit": false,
           "rank": null,
-          "top1": "07-security__126.md"
+          "top1": "dynamic_programming__dp_solution_pipeline.md"
         },
         {
           "id": 23,
           "question": "Python 列表有哪些常用方法？",
-          "expected": "05_datastructures_02.md",
+          "expected": [
+            "05_datastructures_02.md"
+          ],
           "hit": false,
           "rank": null,
-          "top1": "hashing__exercises.md"
+          "top1": "13_whatnow_01.md"
         },
         {
           "id": 24,
           "question": "元组和列表有什么区别？",
-          "expected": "05_datastructures_04.md",
+          "expected": [
+            "05_datastructures_04.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_04.md"
@@ -568,7 +705,9 @@
         {
           "id": 25,
           "question": "Python 集合支持哪些运算？",
-          "expected": "05_datastructures_05.md",
+          "expected": [
+            "05_datastructures_05.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_05.md"
@@ -576,7 +715,9 @@
         {
           "id": 26,
           "question": "字典的键有什么要求？",
-          "expected": "05_datastructures_06.md",
+          "expected": [
+            "05_datastructures_06.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_06.md"
@@ -584,7 +725,9 @@
         {
           "id": 27,
           "question": "try、except、else、finally 分别在什么时候执行？",
-          "expected": "08_errors_04.md",
+          "expected": [
+            "08_errors_04.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "08_errors_08.md"
@@ -592,7 +735,9 @@
         {
           "id": 28,
           "question": "怎么自定义一个异常类？",
-          "expected": "08_errors_07.md",
+          "expected": [
+            "08_errors_07.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "08_errors_07.md"
@@ -600,7 +745,9 @@
         {
           "id": 29,
           "question": "Python 类的继承是怎么工作的？",
-          "expected": "09_classes_06.md",
+          "expected": [
+            "09_classes_06.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "09_classes_06.md"
@@ -608,7 +755,9 @@
         {
           "id": 30,
           "question": "生成器里的 yield 有什么作用？",
-          "expected": "09_classes_10.md",
+          "expected": [
+            "09_classes_10.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "09_classes_10.md"
@@ -616,15 +765,19 @@
         {
           "id": 31,
           "question": "Python 的 match 语句怎么用？",
-          "expected": "04_controlflow_08.md",
+          "expected": [
+            "04_controlflow_08.md"
+          ],
           "hit": true,
-          "rank": 4,
+          "rank": 2,
           "top1": "04_controlflow_02.md"
         },
         {
           "id": 32,
           "question": "怎么创建 Python 虚拟环境？",
-          "expected": "12_venv_02.md",
+          "expected": [
+            "12_venv_02.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "12_venv_02.md"
@@ -632,7 +785,9 @@
         {
           "id": 33,
           "question": "为什么浮点数运算会出现精度误差？",
-          "expected": "15_floatingpoint_02.md",
+          "expected": [
+            "15_floatingpoint_02.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "15_floatingpoint_02.md"
@@ -640,7 +795,9 @@
         {
           "id": 34,
           "question": "TCP 三次握手的过程是怎样的？",
-          "expected": "02-application-layer__048.md",
+          "expected": [
+            "02-application-layer__048.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "06-link-layer-and-lans__120.md"
@@ -648,7 +805,9 @@
         {
           "id": 35,
           "question": "TCP 和 UDP 有什么区别？",
-          "expected": "02-application-layer__046.md",
+          "expected": [
+            "02-application-layer__046.md"
+          ],
           "hit": true,
           "rank": 4,
           "top1": "02-application-layer__026.md"
@@ -656,7 +815,9 @@
         {
           "id": 36,
           "question": "TCP 的流量控制是怎么实现的？",
-          "expected": "03-transport-layer__062.md",
+          "expected": [
+            "03-transport-layer__062.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "03-transport-layer__064.md"
@@ -664,7 +825,9 @@
         {
           "id": 37,
           "question": "HTTP 常见的响应状态码有哪些？",
-          "expected": "02-application-layer__031.md",
+          "expected": [
+            "02-application-layer__031.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "02-application-layer__031.md"
@@ -672,15 +835,19 @@
         {
           "id": 38,
           "question": "Cookie 在 Web 中起什么作用？",
-          "expected": "02-application-layer__032.md",
+          "expected": [
+            "02-application-layer__032.md"
+          ],
           "hit": false,
           "rank": null,
-          "top1": "backtracking__exercises.md"
+          "top1": "02-application-layer__039.md"
         },
         {
           "id": 39,
           "question": "DNS 是怎么工作的？",
-          "expected": "02-application-layer__038.md",
+          "expected": [
+            "02-application-layer__038.md"
+          ],
           "hit": false,
           "rank": null,
           "top1": "02-application-layer__039.md"
@@ -688,7 +855,9 @@
         {
           "id": 40,
           "question": "NAT 网络地址转换是做什么的？",
-          "expected": "04-network-layer__079.md",
+          "expected": [
+            "04-network-layer__079.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "04-network-layer__079.md"
@@ -696,7 +865,9 @@
         {
           "id": 41,
           "question": "FastAPI 里怎么定义一个依赖注入？",
-          "expected": "code__api_deps.md",
+          "expected": [
+            "code__api_deps.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__api_deps.md"
@@ -704,7 +875,9 @@
         {
           "id": 42,
           "question": "用户登录接口是怎么返回 JWT 令牌的？",
-          "expected": "code__api_routes_login.md",
+          "expected": [
+            "code__api_routes_login.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__api_routes_login.md"
@@ -712,18 +885,22 @@
         {
           "id": 43,
           "question": "后端的数据模型是怎么定义的？",
-          "expected": "code__models.md",
+          "expected": [
+            "code__models.md"
+          ],
           "hit": true,
-          "rank": 3,
-          "top1": "02-application-layer__023.md"
+          "rank": 1,
+          "top1": "code__models.md"
         },
         {
           "id": 44,
           "question": "这个项目在本地怎么启动开发环境？",
-          "expected": "docs__development.md",
+          "expected": [
+            "docs__development.md"
+          ],
           "hit": false,
           "rank": null,
-          "top1": "appendix__installation.md"
+          "top1": "code__alembic_env.md"
         }
       ]
     },
@@ -731,13 +908,15 @@
       "top5_hit_rate": 1.0,
       "hits": 44,
       "total": 44,
-      "latency_mean_ms": 349.8,
-      "latency_p95_ms": 409.9,
+      "latency_mean_ms": 336.5,
+      "latency_p95_ms": 399.7,
       "per_question": [
         {
           "id": 1,
           "question": "数组在头部插入元素的时间复杂度是多少？",
-          "expected": "array_and_linkedlist__array.md",
+          "expected": [
+            "array_and_linkedlist__array.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "sorting__insertion_sort.md"
@@ -745,15 +924,19 @@
         {
           "id": 2,
           "question": "链表相比数组有什么优点和缺点？",
-          "expected": "array_and_linkedlist__linked_list.md",
+          "expected": [
+            "array_and_linkedlist__linked_list.md"
+          ],
           "hit": true,
-          "rank": 1,
-          "top1": "array_and_linkedlist__linked_list.md"
+          "rank": 2,
+          "top1": "array_and_linkedlist__ram_and_cache.md"
         },
         {
           "id": 3,
           "question": "栈的特点是后进先出，它一般用在什么场景？",
-          "expected": "stack_and_queue__stack.md",
+          "expected": [
+            "stack_and_queue__stack.md"
+          ],
           "hit": true,
           "rank": 5,
           "top1": "stack_and_queue__summary.md"
@@ -761,7 +944,9 @@
         {
           "id": 4,
           "question": "双端队列和普通队列有什么区别？",
-          "expected": "stack_and_queue__deque.md",
+          "expected": [
+            "stack_and_queue__deque.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "stack_and_queue__deque.md"
@@ -769,7 +954,9 @@
         {
           "id": 5,
           "question": "快速排序的分区过程是怎么做的？",
-          "expected": "sorting__quick_sort.md",
+          "expected": [
+            "sorting__quick_sort.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "sorting__quick_sort.md"
@@ -777,7 +964,9 @@
         {
           "id": 6,
           "question": "归并排序的时间复杂度是多少？",
-          "expected": "sorting__merge_sort.md",
+          "expected": [
+            "sorting__merge_sort.md"
+          ],
           "hit": true,
           "rank": 4,
           "top1": "computational_complexity__time_complexity.md"
@@ -785,7 +974,9 @@
         {
           "id": 7,
           "question": "冒泡排序可以怎么优化？",
-          "expected": "sorting__bubble_sort.md",
+          "expected": [
+            "sorting__bubble_sort.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "sorting__summary.md"
@@ -793,7 +984,9 @@
         {
           "id": 8,
           "question": "堆排序的实现步骤是怎样的？",
-          "expected": "sorting__heap_sort.md",
+          "expected": [
+            "sorting__heap_sort.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "sorting__heap_sort.md"
@@ -801,7 +994,9 @@
         {
           "id": 9,
           "question": "计数排序适用于什么类型的数据？",
-          "expected": "sorting__counting_sort.md",
+          "expected": [
+            "sorting__counting_sort.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "sorting__counting_sort.md"
@@ -809,7 +1004,9 @@
         {
           "id": 10,
           "question": "二分查找的前提条件是什么？",
-          "expected": "searching__binary_search.md",
+          "expected": [
+            "searching__binary_search.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "searching__binary_search.md"
@@ -817,7 +1014,9 @@
         {
           "id": 11,
           "question": "哈希冲突有哪些解决方法？",
-          "expected": "hashing__hash_collision.md",
+          "expected": [
+            "hashing__hash_collision.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "hashing__hash_collision.md"
@@ -825,7 +1024,9 @@
         {
           "id": 12,
           "question": "哈希表的负载因子和扩容是什么关系？",
-          "expected": "hashing__hash_map.md",
+          "expected": [
+            "hashing__hash_map.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "hashing__hash_map.md"
@@ -833,7 +1034,9 @@
         {
           "id": 13,
           "question": "二叉树的层序遍历是怎么实现的？",
-          "expected": "tree__binary_tree_traversal.md",
+          "expected": [
+            "tree__binary_tree_traversal.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "tree__binary_tree_traversal.md"
@@ -841,7 +1044,9 @@
         {
           "id": 14,
           "question": "AVL 树失衡后有哪几种旋转操作？",
-          "expected": "tree__avl_tree.md",
+          "expected": [
+            "tree__avl_tree.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "tree__avl_tree.md"
@@ -849,7 +1054,9 @@
         {
           "id": 15,
           "question": "图的广度优先遍历和深度优先遍历有什么区别？",
-          "expected": "graph__graph_traversal.md",
+          "expected": [
+            "graph__graph_traversal.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "tree__binary_tree_traversal.md"
@@ -857,7 +1064,9 @@
         {
           "id": 16,
           "question": "动态规划的解题步骤是什么？",
-          "expected": "dynamic_programming__dp_solution_pipeline.md",
+          "expected": [
+            "dynamic_programming__dp_solution_pipeline.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "dynamic_programming__dp_solution_pipeline.md"
@@ -865,7 +1074,9 @@
         {
           "id": 17,
           "question": "0-1 背包问题的状态转移方程怎么推导？",
-          "expected": "dynamic_programming__knapsack_problem.md",
+          "expected": [
+            "dynamic_programming__knapsack_problem.md"
+          ],
           "hit": true,
           "rank": 4,
           "top1": "dynamic_programming__unbounded_knapsack_problem.md"
@@ -873,7 +1084,9 @@
         {
           "id": 18,
           "question": "编辑距离是怎么计算出来的？",
-          "expected": "dynamic_programming__edit_distance_problem.md",
+          "expected": [
+            "dynamic_programming__edit_distance_problem.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "dynamic_programming__edit_distance_problem.md"
@@ -881,7 +1094,9 @@
         {
           "id": 19,
           "question": "贪心算法需要满足什么条件才能保证最优解？",
-          "expected": "greedy__greedy_algorithm.md",
+          "expected": [
+            "greedy__greedy_algorithm.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "greedy__greedy_algorithm.md"
@@ -889,7 +1104,9 @@
         {
           "id": 20,
           "question": "N 皇后问题有哪些约束条件？",
-          "expected": "backtracking__n_queens_problem.md",
+          "expected": [
+            "backtracking__n_queens_problem.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "backtracking__n_queens_problem.md"
@@ -897,7 +1114,9 @@
         {
           "id": 21,
           "question": "分治算法分为哪几个步骤？",
-          "expected": "divide_and_conquer__divide_and_conquer.md",
+          "expected": [
+            "divide_and_conquer__divide_and_conquer.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "divide_and_conquer__summary.md"
@@ -905,23 +1124,29 @@
         {
           "id": 22,
           "question": "Top-K 问题怎么用堆来求解？",
-          "expected": "heap__top_k.md",
+          "expected": [
+            "heap__top_k.md"
+          ],
           "hit": true,
-          "rank": 2,
-          "top1": "heap__summary.md"
+          "rank": 1,
+          "top1": "heap__top_k.md"
         },
         {
           "id": 23,
           "question": "Python 列表有哪些常用方法？",
-          "expected": "05_datastructures_02.md",
+          "expected": [
+            "05_datastructures_02.md"
+          ],
           "hit": true,
-          "rank": 2,
-          "top1": "array_and_linkedlist__list.md"
+          "rank": 1,
+          "top1": "05_datastructures_02.md"
         },
         {
           "id": 24,
           "question": "元组和列表有什么区别？",
-          "expected": "05_datastructures_04.md",
+          "expected": [
+            "05_datastructures_04.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_04.md"
@@ -929,7 +1154,9 @@
         {
           "id": 25,
           "question": "Python 集合支持哪些运算？",
-          "expected": "05_datastructures_05.md",
+          "expected": [
+            "05_datastructures_05.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_05.md"
@@ -937,7 +1164,9 @@
         {
           "id": 26,
           "question": "字典的键有什么要求？",
-          "expected": "05_datastructures_06.md",
+          "expected": [
+            "05_datastructures_06.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_06.md"
@@ -945,7 +1174,9 @@
         {
           "id": 27,
           "question": "try、except、else、finally 分别在什么时候执行？",
-          "expected": "08_errors_04.md",
+          "expected": [
+            "08_errors_04.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "08_errors_08.md"
@@ -953,7 +1184,9 @@
         {
           "id": 28,
           "question": "怎么自定义一个异常类？",
-          "expected": "08_errors_07.md",
+          "expected": [
+            "08_errors_07.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "08_errors_07.md"
@@ -961,7 +1194,9 @@
         {
           "id": 29,
           "question": "Python 类的继承是怎么工作的？",
-          "expected": "09_classes_06.md",
+          "expected": [
+            "09_classes_06.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "09_classes_06.md"
@@ -969,7 +1204,9 @@
         {
           "id": 30,
           "question": "生成器里的 yield 有什么作用？",
-          "expected": "09_classes_10.md",
+          "expected": [
+            "09_classes_10.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "09_classes_10.md"
@@ -977,7 +1214,9 @@
         {
           "id": 31,
           "question": "Python 的 match 语句怎么用？",
-          "expected": "04_controlflow_08.md",
+          "expected": [
+            "04_controlflow_08.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "04_controlflow_08.md"
@@ -985,7 +1224,9 @@
         {
           "id": 32,
           "question": "怎么创建 Python 虚拟环境？",
-          "expected": "12_venv_02.md",
+          "expected": [
+            "12_venv_02.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "12_venv_02.md"
@@ -993,7 +1234,9 @@
         {
           "id": 33,
           "question": "为什么浮点数运算会出现精度误差？",
-          "expected": "15_floatingpoint_02.md",
+          "expected": [
+            "15_floatingpoint_02.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "15_floatingpoint_01.md"
@@ -1001,7 +1244,9 @@
         {
           "id": 34,
           "question": "TCP 三次握手的过程是怎样的？",
-          "expected": "02-application-layer__048.md",
+          "expected": [
+            "02-application-layer__048.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "06-link-layer-and-lans__120.md"
@@ -1009,7 +1254,9 @@
         {
           "id": 35,
           "question": "TCP 和 UDP 有什么区别？",
-          "expected": "02-application-layer__046.md",
+          "expected": [
+            "02-application-layer__046.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "02-application-layer__026.md"
@@ -1017,7 +1264,9 @@
         {
           "id": 36,
           "question": "TCP 的流量控制是怎么实现的？",
-          "expected": "03-transport-layer__062.md",
+          "expected": [
+            "03-transport-layer__062.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "03-transport-layer__062.md"
@@ -1025,7 +1274,9 @@
         {
           "id": 37,
           "question": "HTTP 常见的响应状态码有哪些？",
-          "expected": "02-application-layer__031.md",
+          "expected": [
+            "02-application-layer__031.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "02-application-layer__031.md"
@@ -1033,7 +1284,9 @@
         {
           "id": 38,
           "question": "Cookie 在 Web 中起什么作用？",
-          "expected": "02-application-layer__032.md",
+          "expected": [
+            "02-application-layer__032.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "02-application-layer__033.md"
@@ -1041,7 +1294,9 @@
         {
           "id": 39,
           "question": "DNS 是怎么工作的？",
-          "expected": "02-application-layer__038.md",
+          "expected": [
+            "02-application-layer__038.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "02-application-layer__039.md"
@@ -1049,7 +1304,9 @@
         {
           "id": 40,
           "question": "NAT 网络地址转换是做什么的？",
-          "expected": "04-network-layer__079.md",
+          "expected": [
+            "04-network-layer__079.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "04-network-layer__079.md"
@@ -1057,7 +1314,9 @@
         {
           "id": 41,
           "question": "FastAPI 里怎么定义一个依赖注入？",
-          "expected": "code__api_deps.md",
+          "expected": [
+            "code__api_deps.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__api_deps.md"
@@ -1065,7 +1324,9 @@
         {
           "id": 42,
           "question": "用户登录接口是怎么返回 JWT 令牌的？",
-          "expected": "code__api_routes_login.md",
+          "expected": [
+            "code__api_routes_login.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__api_routes_login.md"
@@ -1073,7 +1334,9 @@
         {
           "id": 43,
           "question": "后端的数据模型是怎么定义的？",
-          "expected": "code__models.md",
+          "expected": [
+            "code__models.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__models.md"
@@ -1081,10 +1344,12 @@
         {
           "id": 44,
           "question": "这个项目在本地怎么启动开发环境？",
-          "expected": "docs__development.md",
+          "expected": [
+            "docs__development.md"
+          ],
           "hit": true,
-          "rank": 5,
-          "top1": "appendix__installation.md"
+          "rank": 2,
+          "top1": "docs__deployment-docker-compose.md"
         }
       ]
     },
@@ -1092,13 +1357,15 @@
       "top5_hit_rate": 0.9545,
       "hits": 42,
       "total": 44,
-      "latency_mean_ms": 6871.5,
-      "latency_p95_ms": 7988.5,
+      "latency_mean_ms": 6892.2,
+      "latency_p95_ms": 8414.6,
       "per_question": [
         {
           "id": 1,
           "question": "数组在头部插入元素的时间复杂度是多少？",
-          "expected": "array_and_linkedlist__array.md",
+          "expected": [
+            "array_and_linkedlist__array.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "sorting__insertion_sort.md"
@@ -1106,7 +1373,9 @@
         {
           "id": 2,
           "question": "链表相比数组有什么优点和缺点？",
-          "expected": "array_and_linkedlist__linked_list.md",
+          "expected": [
+            "array_and_linkedlist__linked_list.md"
+          ],
           "hit": true,
           "rank": 4,
           "top1": "array_and_linkedlist__ram_and_cache.md"
@@ -1114,7 +1383,9 @@
         {
           "id": 3,
           "question": "栈的特点是后进先出，它一般用在什么场景？",
-          "expected": "stack_and_queue__stack.md",
+          "expected": [
+            "stack_and_queue__stack.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "stack_and_queue__stack.md"
@@ -1122,7 +1393,9 @@
         {
           "id": 4,
           "question": "双端队列和普通队列有什么区别？",
-          "expected": "stack_and_queue__deque.md",
+          "expected": [
+            "stack_and_queue__deque.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "stack_and_queue__deque.md"
@@ -1130,7 +1403,9 @@
         {
           "id": 5,
           "question": "快速排序的分区过程是怎么做的？",
-          "expected": "sorting__quick_sort.md",
+          "expected": [
+            "sorting__quick_sort.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "sorting__quick_sort.md"
@@ -1138,7 +1413,9 @@
         {
           "id": 6,
           "question": "归并排序的时间复杂度是多少？",
-          "expected": "sorting__merge_sort.md",
+          "expected": [
+            "sorting__merge_sort.md"
+          ],
           "hit": false,
           "rank": null,
           "top1": "divide_and_conquer__divide_and_conquer.md"
@@ -1146,7 +1423,9 @@
         {
           "id": 7,
           "question": "冒泡排序可以怎么优化？",
-          "expected": "sorting__bubble_sort.md",
+          "expected": [
+            "sorting__bubble_sort.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "sorting__summary.md"
@@ -1154,7 +1433,9 @@
         {
           "id": 8,
           "question": "堆排序的实现步骤是怎样的？",
-          "expected": "sorting__heap_sort.md",
+          "expected": [
+            "sorting__heap_sort.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "heap__heap.md"
@@ -1162,7 +1443,9 @@
         {
           "id": 9,
           "question": "计数排序适用于什么类型的数据？",
-          "expected": "sorting__counting_sort.md",
+          "expected": [
+            "sorting__counting_sort.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "sorting__counting_sort.md"
@@ -1170,7 +1453,9 @@
         {
           "id": 10,
           "question": "二分查找的前提条件是什么？",
-          "expected": "searching__binary_search.md",
+          "expected": [
+            "searching__binary_search.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "searching__binary_search_insertion.md"
@@ -1178,7 +1463,9 @@
         {
           "id": 11,
           "question": "哈希冲突有哪些解决方法？",
-          "expected": "hashing__hash_collision.md",
+          "expected": [
+            "hashing__hash_collision.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "hashing__hash_collision.md"
@@ -1186,7 +1473,9 @@
         {
           "id": 12,
           "question": "哈希表的负载因子和扩容是什么关系？",
-          "expected": "hashing__hash_map.md",
+          "expected": [
+            "hashing__hash_map.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "hashing__hash_map.md"
@@ -1194,7 +1483,9 @@
         {
           "id": 13,
           "question": "二叉树的层序遍历是怎么实现的？",
-          "expected": "tree__binary_tree_traversal.md",
+          "expected": [
+            "tree__binary_tree_traversal.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "tree__binary_tree_traversal.md"
@@ -1202,7 +1493,9 @@
         {
           "id": 14,
           "question": "AVL 树失衡后有哪几种旋转操作？",
-          "expected": "tree__avl_tree.md",
+          "expected": [
+            "tree__avl_tree.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "tree__avl_tree.md"
@@ -1210,7 +1503,9 @@
         {
           "id": 15,
           "question": "图的广度优先遍历和深度优先遍历有什么区别？",
-          "expected": "graph__graph_traversal.md",
+          "expected": [
+            "graph__graph_traversal.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "graph__graph_traversal.md"
@@ -1218,7 +1513,9 @@
         {
           "id": 16,
           "question": "动态规划的解题步骤是什么？",
-          "expected": "dynamic_programming__dp_solution_pipeline.md",
+          "expected": [
+            "dynamic_programming__dp_solution_pipeline.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "dynamic_programming__dp_solution_pipeline.md"
@@ -1226,7 +1523,9 @@
         {
           "id": 17,
           "question": "0-1 背包问题的状态转移方程怎么推导？",
-          "expected": "dynamic_programming__knapsack_problem.md",
+          "expected": [
+            "dynamic_programming__knapsack_problem.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "dynamic_programming__unbounded_knapsack_problem.md"
@@ -1234,7 +1533,9 @@
         {
           "id": 18,
           "question": "编辑距离是怎么计算出来的？",
-          "expected": "dynamic_programming__edit_distance_problem.md",
+          "expected": [
+            "dynamic_programming__edit_distance_problem.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "dynamic_programming__edit_distance_problem.md"
@@ -1242,7 +1543,9 @@
         {
           "id": 19,
           "question": "贪心算法需要满足什么条件才能保证最优解？",
-          "expected": "greedy__greedy_algorithm.md",
+          "expected": [
+            "greedy__greedy_algorithm.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "greedy__greedy_algorithm.md"
@@ -1250,7 +1553,9 @@
         {
           "id": 20,
           "question": "N 皇后问题有哪些约束条件？",
-          "expected": "backtracking__n_queens_problem.md",
+          "expected": [
+            "backtracking__n_queens_problem.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "backtracking__n_queens_problem.md"
@@ -1258,7 +1563,9 @@
         {
           "id": 21,
           "question": "分治算法分为哪几个步骤？",
-          "expected": "divide_and_conquer__divide_and_conquer.md",
+          "expected": [
+            "divide_and_conquer__divide_and_conquer.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "divide_and_conquer__divide_and_conquer.md"
@@ -1266,7 +1573,9 @@
         {
           "id": 22,
           "question": "Top-K 问题怎么用堆来求解？",
-          "expected": "heap__top_k.md",
+          "expected": [
+            "heap__top_k.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "heap__top_k.md"
@@ -1274,15 +1583,19 @@
         {
           "id": 23,
           "question": "Python 列表有哪些常用方法？",
-          "expected": "05_datastructures_02.md",
+          "expected": [
+            "05_datastructures_02.md"
+          ],
           "hit": true,
-          "rank": 4,
-          "top1": "array_and_linkedlist__list.md"
+          "rank": 3,
+          "top1": "03_introduction_02.md"
         },
         {
           "id": 24,
           "question": "元组和列表有什么区别？",
-          "expected": "05_datastructures_04.md",
+          "expected": [
+            "05_datastructures_04.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_04.md"
@@ -1290,7 +1603,9 @@
         {
           "id": 25,
           "question": "Python 集合支持哪些运算？",
-          "expected": "05_datastructures_05.md",
+          "expected": [
+            "05_datastructures_05.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_05.md"
@@ -1298,7 +1613,9 @@
         {
           "id": 26,
           "question": "字典的键有什么要求？",
-          "expected": "05_datastructures_06.md",
+          "expected": [
+            "05_datastructures_06.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_06.md"
@@ -1306,7 +1623,9 @@
         {
           "id": 27,
           "question": "try、except、else、finally 分别在什么时候执行？",
-          "expected": "08_errors_04.md",
+          "expected": [
+            "08_errors_04.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "08_errors_08.md"
@@ -1314,7 +1633,9 @@
         {
           "id": 28,
           "question": "怎么自定义一个异常类？",
-          "expected": "08_errors_07.md",
+          "expected": [
+            "08_errors_07.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "08_errors_07.md"
@@ -1322,7 +1643,9 @@
         {
           "id": 29,
           "question": "Python 类的继承是怎么工作的？",
-          "expected": "09_classes_06.md",
+          "expected": [
+            "09_classes_06.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "09_classes_06.md"
@@ -1330,7 +1653,9 @@
         {
           "id": 30,
           "question": "生成器里的 yield 有什么作用？",
-          "expected": "09_classes_10.md",
+          "expected": [
+            "09_classes_10.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "09_classes_10.md"
@@ -1338,7 +1663,9 @@
         {
           "id": 31,
           "question": "Python 的 match 语句怎么用？",
-          "expected": "04_controlflow_08.md",
+          "expected": [
+            "04_controlflow_08.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "04_controlflow_08.md"
@@ -1346,7 +1673,9 @@
         {
           "id": 32,
           "question": "怎么创建 Python 虚拟环境？",
-          "expected": "12_venv_02.md",
+          "expected": [
+            "12_venv_02.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "12_venv_02.md"
@@ -1354,7 +1683,9 @@
         {
           "id": 33,
           "question": "为什么浮点数运算会出现精度误差？",
-          "expected": "15_floatingpoint_02.md",
+          "expected": [
+            "15_floatingpoint_02.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "15_floatingpoint_01.md"
@@ -1362,7 +1693,9 @@
         {
           "id": 34,
           "question": "TCP 三次握手的过程是怎样的？",
-          "expected": "02-application-layer__048.md",
+          "expected": [
+            "02-application-layer__048.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "02-application-layer__048.md"
@@ -1370,7 +1703,9 @@
         {
           "id": 35,
           "question": "TCP 和 UDP 有什么区别？",
-          "expected": "02-application-layer__046.md",
+          "expected": [
+            "02-application-layer__046.md"
+          ],
           "hit": false,
           "rank": null,
           "top1": "02-application-layer__026.md"
@@ -1378,7 +1713,9 @@
         {
           "id": 36,
           "question": "TCP 的流量控制是怎么实现的？",
-          "expected": "03-transport-layer__062.md",
+          "expected": [
+            "03-transport-layer__062.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "03-transport-layer__062.md"
@@ -1386,7 +1723,9 @@
         {
           "id": 37,
           "question": "HTTP 常见的响应状态码有哪些？",
-          "expected": "02-application-layer__031.md",
+          "expected": [
+            "02-application-layer__031.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "02-application-layer__031.md"
@@ -1394,7 +1733,9 @@
         {
           "id": 38,
           "question": "Cookie 在 Web 中起什么作用？",
-          "expected": "02-application-layer__032.md",
+          "expected": [
+            "02-application-layer__032.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "02-application-layer__032.md"
@@ -1402,7 +1743,9 @@
         {
           "id": 39,
           "question": "DNS 是怎么工作的？",
-          "expected": "02-application-layer__038.md",
+          "expected": [
+            "02-application-layer__038.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "02-application-layer__039.md"
@@ -1410,7 +1753,9 @@
         {
           "id": 40,
           "question": "NAT 网络地址转换是做什么的？",
-          "expected": "04-network-layer__079.md",
+          "expected": [
+            "04-network-layer__079.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "04-network-layer__079.md"
@@ -1418,7 +1763,9 @@
         {
           "id": 41,
           "question": "FastAPI 里怎么定义一个依赖注入？",
-          "expected": "code__api_deps.md",
+          "expected": [
+            "code__api_deps.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__api_deps.md"
@@ -1426,7 +1773,9 @@
         {
           "id": 42,
           "question": "用户登录接口是怎么返回 JWT 令牌的？",
-          "expected": "code__api_routes_login.md",
+          "expected": [
+            "code__api_routes_login.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__api_routes_login.md"
@@ -1434,7 +1783,9 @@
         {
           "id": 43,
           "question": "后端的数据模型是怎么定义的？",
-          "expected": "code__models.md",
+          "expected": [
+            "code__models.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__models.md"
@@ -1442,10 +1793,12 @@
         {
           "id": 44,
           "question": "这个项目在本地怎么启动开发环境？",
-          "expected": "docs__development.md",
+          "expected": [
+            "docs__development.md"
+          ],
           "hit": true,
-          "rank": 2,
-          "top1": "preface__suggestions.md"
+          "rank": 1,
+          "top1": "docs__development.md"
         }
       ]
     },
@@ -1453,13 +1806,15 @@
       "top5_hit_rate": 1.0,
       "hits": 44,
       "total": 44,
-      "latency_mean_ms": 631.7,
-      "latency_p95_ms": 800.4,
+      "latency_mean_ms": 634.3,
+      "latency_p95_ms": 862.8,
       "per_question": [
         {
           "id": 1,
           "question": "数组在头部插入元素的时间复杂度是多少？",
-          "expected": "array_and_linkedlist__array.md",
+          "expected": [
+            "array_and_linkedlist__array.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "computational_complexity__time_complexity.md"
@@ -1467,7 +1822,9 @@
         {
           "id": 2,
           "question": "链表相比数组有什么优点和缺点？",
-          "expected": "array_and_linkedlist__linked_list.md",
+          "expected": [
+            "array_and_linkedlist__linked_list.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "array_and_linkedlist__linked_list.md"
@@ -1475,7 +1832,9 @@
         {
           "id": 3,
           "question": "栈的特点是后进先出，它一般用在什么场景？",
-          "expected": "stack_and_queue__stack.md",
+          "expected": [
+            "stack_and_queue__stack.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "stack_and_queue__summary.md"
@@ -1483,7 +1842,9 @@
         {
           "id": 4,
           "question": "双端队列和普通队列有什么区别？",
-          "expected": "stack_and_queue__deque.md",
+          "expected": [
+            "stack_and_queue__deque.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "stack_and_queue__deque.md"
@@ -1491,7 +1852,9 @@
         {
           "id": 5,
           "question": "快速排序的分区过程是怎么做的？",
-          "expected": "sorting__quick_sort.md",
+          "expected": [
+            "sorting__quick_sort.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "sorting__quick_sort.md"
@@ -1499,7 +1862,9 @@
         {
           "id": 6,
           "question": "归并排序的时间复杂度是多少？",
-          "expected": "sorting__merge_sort.md",
+          "expected": [
+            "sorting__merge_sort.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "computational_complexity__time_complexity.md"
@@ -1507,7 +1872,9 @@
         {
           "id": 7,
           "question": "冒泡排序可以怎么优化？",
-          "expected": "sorting__bubble_sort.md",
+          "expected": [
+            "sorting__bubble_sort.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "sorting__bubble_sort.md"
@@ -1515,7 +1882,9 @@
         {
           "id": 8,
           "question": "堆排序的实现步骤是怎样的？",
-          "expected": "sorting__heap_sort.md",
+          "expected": [
+            "sorting__heap_sort.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "sorting__heap_sort.md"
@@ -1523,7 +1892,9 @@
         {
           "id": 9,
           "question": "计数排序适用于什么类型的数据？",
-          "expected": "sorting__counting_sort.md",
+          "expected": [
+            "sorting__counting_sort.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "sorting__counting_sort.md"
@@ -1531,7 +1902,9 @@
         {
           "id": 10,
           "question": "二分查找的前提条件是什么？",
-          "expected": "searching__binary_search.md",
+          "expected": [
+            "searching__binary_search.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "searching__binary_search.md"
@@ -1539,7 +1912,9 @@
         {
           "id": 11,
           "question": "哈希冲突有哪些解决方法？",
-          "expected": "hashing__hash_collision.md",
+          "expected": [
+            "hashing__hash_collision.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "hashing__hash_collision.md"
@@ -1547,7 +1922,9 @@
         {
           "id": 12,
           "question": "哈希表的负载因子和扩容是什么关系？",
-          "expected": "hashing__hash_map.md",
+          "expected": [
+            "hashing__hash_map.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "hashing__hash_map.md"
@@ -1555,7 +1932,9 @@
         {
           "id": 13,
           "question": "二叉树的层序遍历是怎么实现的？",
-          "expected": "tree__binary_tree_traversal.md",
+          "expected": [
+            "tree__binary_tree_traversal.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "tree__binary_tree_traversal.md"
@@ -1563,7 +1942,9 @@
         {
           "id": 14,
           "question": "AVL 树失衡后有哪几种旋转操作？",
-          "expected": "tree__avl_tree.md",
+          "expected": [
+            "tree__avl_tree.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "tree__avl_tree.md"
@@ -1571,7 +1952,9 @@
         {
           "id": 15,
           "question": "图的广度优先遍历和深度优先遍历有什么区别？",
-          "expected": "graph__graph_traversal.md",
+          "expected": [
+            "graph__graph_traversal.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "tree__binary_tree_traversal.md"
@@ -1579,7 +1962,9 @@
         {
           "id": 16,
           "question": "动态规划的解题步骤是什么？",
-          "expected": "dynamic_programming__dp_solution_pipeline.md",
+          "expected": [
+            "dynamic_programming__dp_solution_pipeline.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "dynamic_programming__dp_solution_pipeline.md"
@@ -1587,7 +1972,9 @@
         {
           "id": 17,
           "question": "0-1 背包问题的状态转移方程怎么推导？",
-          "expected": "dynamic_programming__knapsack_problem.md",
+          "expected": [
+            "dynamic_programming__knapsack_problem.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "dynamic_programming__unbounded_knapsack_problem.md"
@@ -1595,7 +1982,9 @@
         {
           "id": 18,
           "question": "编辑距离是怎么计算出来的？",
-          "expected": "dynamic_programming__edit_distance_problem.md",
+          "expected": [
+            "dynamic_programming__edit_distance_problem.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "dynamic_programming__edit_distance_problem.md"
@@ -1603,7 +1992,9 @@
         {
           "id": 19,
           "question": "贪心算法需要满足什么条件才能保证最优解？",
-          "expected": "greedy__greedy_algorithm.md",
+          "expected": [
+            "greedy__greedy_algorithm.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "greedy__greedy_algorithm.md"
@@ -1611,7 +2002,9 @@
         {
           "id": 20,
           "question": "N 皇后问题有哪些约束条件？",
-          "expected": "backtracking__n_queens_problem.md",
+          "expected": [
+            "backtracking__n_queens_problem.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "backtracking__n_queens_problem.md"
@@ -1619,7 +2012,9 @@
         {
           "id": 21,
           "question": "分治算法分为哪几个步骤？",
-          "expected": "divide_and_conquer__divide_and_conquer.md",
+          "expected": [
+            "divide_and_conquer__divide_and_conquer.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "divide_and_conquer__divide_and_conquer.md"
@@ -1627,7 +2022,9 @@
         {
           "id": 22,
           "question": "Top-K 问题怎么用堆来求解？",
-          "expected": "heap__top_k.md",
+          "expected": [
+            "heap__top_k.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "heap__top_k.md"
@@ -1635,15 +2032,19 @@
         {
           "id": 23,
           "question": "Python 列表有哪些常用方法？",
-          "expected": "05_datastructures_02.md",
+          "expected": [
+            "05_datastructures_02.md"
+          ],
           "hit": true,
-          "rank": 2,
-          "top1": "array_and_linkedlist__list.md"
+          "rank": 1,
+          "top1": "05_datastructures_02.md"
         },
         {
           "id": 24,
           "question": "元组和列表有什么区别？",
-          "expected": "05_datastructures_04.md",
+          "expected": [
+            "05_datastructures_04.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_04.md"
@@ -1651,7 +2052,9 @@
         {
           "id": 25,
           "question": "Python 集合支持哪些运算？",
-          "expected": "05_datastructures_05.md",
+          "expected": [
+            "05_datastructures_05.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_05.md"
@@ -1659,7 +2062,9 @@
         {
           "id": 26,
           "question": "字典的键有什么要求？",
-          "expected": "05_datastructures_06.md",
+          "expected": [
+            "05_datastructures_06.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "05_datastructures_06.md"
@@ -1667,7 +2072,9 @@
         {
           "id": 27,
           "question": "try、except、else、finally 分别在什么时候执行？",
-          "expected": "08_errors_04.md",
+          "expected": [
+            "08_errors_04.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "08_errors_08.md"
@@ -1675,7 +2082,9 @@
         {
           "id": 28,
           "question": "怎么自定义一个异常类？",
-          "expected": "08_errors_07.md",
+          "expected": [
+            "08_errors_07.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "08_errors_07.md"
@@ -1683,7 +2092,9 @@
         {
           "id": 29,
           "question": "Python 类的继承是怎么工作的？",
-          "expected": "09_classes_06.md",
+          "expected": [
+            "09_classes_06.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "09_classes_06.md"
@@ -1691,7 +2102,9 @@
         {
           "id": 30,
           "question": "生成器里的 yield 有什么作用？",
-          "expected": "09_classes_10.md",
+          "expected": [
+            "09_classes_10.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "09_classes_10.md"
@@ -1699,7 +2112,9 @@
         {
           "id": 31,
           "question": "Python 的 match 语句怎么用？",
-          "expected": "04_controlflow_08.md",
+          "expected": [
+            "04_controlflow_08.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "04_controlflow_08.md"
@@ -1707,7 +2122,9 @@
         {
           "id": 32,
           "question": "怎么创建 Python 虚拟环境？",
-          "expected": "12_venv_02.md",
+          "expected": [
+            "12_venv_02.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "12_venv_02.md"
@@ -1715,7 +2132,9 @@
         {
           "id": 33,
           "question": "为什么浮点数运算会出现精度误差？",
-          "expected": "15_floatingpoint_02.md",
+          "expected": [
+            "15_floatingpoint_02.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "15_floatingpoint_01.md"
@@ -1723,7 +2142,9 @@
         {
           "id": 34,
           "question": "TCP 三次握手的过程是怎样的？",
-          "expected": "02-application-layer__048.md",
+          "expected": [
+            "02-application-layer__048.md"
+          ],
           "hit": true,
           "rank": 3,
           "top1": "03-transport-layer__063.md"
@@ -1731,7 +2152,9 @@
         {
           "id": 35,
           "question": "TCP 和 UDP 有什么区别？",
-          "expected": "02-application-layer__046.md",
+          "expected": [
+            "02-application-layer__046.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "02-application-layer__046.md"
@@ -1739,7 +2162,9 @@
         {
           "id": 36,
           "question": "TCP 的流量控制是怎么实现的？",
-          "expected": "03-transport-layer__062.md",
+          "expected": [
+            "03-transport-layer__062.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "03-transport-layer__062.md"
@@ -1747,7 +2172,9 @@
         {
           "id": 37,
           "question": "HTTP 常见的响应状态码有哪些？",
-          "expected": "02-application-layer__031.md",
+          "expected": [
+            "02-application-layer__031.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "02-application-layer__031.md"
@@ -1755,7 +2182,9 @@
         {
           "id": 38,
           "question": "Cookie 在 Web 中起什么作用？",
-          "expected": "02-application-layer__032.md",
+          "expected": [
+            "02-application-layer__032.md"
+          ],
           "hit": true,
           "rank": 2,
           "top1": "02-application-layer__033.md"
@@ -1763,7 +2192,9 @@
         {
           "id": 39,
           "question": "DNS 是怎么工作的？",
-          "expected": "02-application-layer__038.md",
+          "expected": [
+            "02-application-layer__038.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "02-application-layer__038.md"
@@ -1771,7 +2202,9 @@
         {
           "id": 40,
           "question": "NAT 网络地址转换是做什么的？",
-          "expected": "04-network-layer__079.md",
+          "expected": [
+            "04-network-layer__079.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "04-network-layer__079.md"
@@ -1779,7 +2212,9 @@
         {
           "id": 41,
           "question": "FastAPI 里怎么定义一个依赖注入？",
-          "expected": "code__api_deps.md",
+          "expected": [
+            "code__api_deps.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__api_deps.md"
@@ -1787,7 +2222,9 @@
         {
           "id": 42,
           "question": "用户登录接口是怎么返回 JWT 令牌的？",
-          "expected": "code__api_routes_login.md",
+          "expected": [
+            "code__api_routes_login.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__api_routes_login.md"
@@ -1795,7 +2232,9 @@
         {
           "id": 43,
           "question": "后端的数据模型是怎么定义的？",
-          "expected": "code__models.md",
+          "expected": [
+            "code__models.md"
+          ],
           "hit": true,
           "rank": 1,
           "top1": "code__models.md"
@@ -1803,10 +2242,12 @@
         {
           "id": 44,
           "question": "这个项目在本地怎么启动开发环境？",
-          "expected": "docs__development.md",
+          "expected": [
+            "docs__development.md"
+          ],
           "hit": true,
-          "rank": 5,
-          "top1": "appendix__installation.md"
+          "rank": 2,
+          "top1": "docs__deployment-docker-compose.md"
         }
       ]
     }
@@ -1883,7 +2324,7 @@
     },
     "vector_cosine": {
       "pos_min": 0.5866,
-      "pos_median": 0.7015,
+      "pos_median": 0.6992,
       "neg_max": 0.5446,
       "neg_median": 0.488,
       "suggested_threshold": 0.566,
@@ -1916,7 +2357,7 @@
         },
         {
           "threshold": 0.67,
-          "accuracy": 0.72
+          "accuracy": 0.7
         },
         {
           "threshold": 0.72,
@@ -2109,9 +2550,9 @@
         "id": 23,
         "question": "Python 列表有哪些常用方法？",
         "is_reject": false,
-        "top_score": 0.9475,
-        "vec_score": 0.7012,
-        "top_file": "array_and_linkedlist__list.md"
+        "top_score": 0.9471,
+        "vec_score": 0.6452,
+        "top_file": "03_introduction_02.md"
       },
       {
         "id": 24,
@@ -2277,9 +2718,9 @@
         "id": 44,
         "question": "这个项目在本地怎么启动开发环境？",
         "is_reject": false,
-        "top_score": 0.2765,
-        "vec_score": 0.638,
-        "top_file": "preface__suggestions.md"
+        "top_score": 0.2267,
+        "vec_score": 0.648,
+        "top_file": "docs__development.md"
       },
       {
         "id": 45,
@@ -2331,5 +2772,5 @@
       }
     ]
   },
-  "generated_at": "2026-12-12 20:51:08"
+  "generated_at": "2026-12-17 19:59:58"
 }
