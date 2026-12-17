@@ -1,11 +1,13 @@
-"""Gradio 界面：学生端问答 + 导师端工单处理。
+"""Gradio 界面：学生端问答 + 导师端工单处理 + 知识库管理。
 
 启动（项目根目录下）：
     venv\\Scripts\\python -m app.gradio_app
 默认地址：http://127.0.0.1:7860
 
-- 学生端：选场景（概念答疑 / 作业求解）→ 流式显示回答 → 右侧显示引用出处、状态提示、本会话 token 用量。
+- 学生端：选场景（概念答疑 / 作业求解）→ 流式显示回答 → 右侧显示引用出处、状态提示、本会话 token 用量；
+  回答下方可点赞/点踩，记录写入 data/feedback.jsonl。
 - 导师端：查看工单队列（可按状态过滤）→ 选中工单 → 填写回答 → 提交 → 一键回灌知识库。
+- 知识库管理：查看文档清单与统计、按文档删除、重建 BM25 索引，以及查看学生反馈。
 - 界面只做展示与转发，检索、护栏、拒答、回灌全部复用 packages.rag 里已有的函数。
 """
 import gradio as gr
@@ -17,10 +19,14 @@ from packages.common.database import SessionLocal
 from packages.llm.usage import estimate_cost, get_ledger
 from packages.rag.ask import answer_stream
 from packages.rag.backfill import backfill_ticket
+from packages.rag.feedback import feedback_stats, list_feedback, save_feedback
+from packages.rag.kb_admin import delete_document, kb_stats, list_documents, rebuild_index
 from packages.rag.models import Ticket
 
 SCENE_LABEL = {"概念答疑": "concept", "作业求解": "homework"}
 TICKET_COLUMNS = ["ID", "状态", "场景", "创建时间", "问题", "回答（前 40 字）"]
+KB_COLUMNS = ["课程", "来源文件", "文本块数", "哈希（前 12 位）", "文档版本"]
+FB_COLUMNS = ["时间", "评价", "场景", "问题", "回答（前 40 字）"]
 
 
 def _usage_md() -> str:
@@ -90,6 +96,27 @@ def ask_ui(question: str, scene_label: str, hint_level: int):
         extra = f"🔎 以下句子在资料中支撑度偏低，请自行判断：{picked}"
         status_md = f"{status_md}\n\n{extra}" if status_md else extra
     yield text, refs_md, status_md, _usage_md()
+
+
+# ---------------------- 学生端反馈 ----------------------
+def _save_feedback_ui(question: str, answer_text: str, scene_label: str, vote: str) -> str:
+    if not (answer_text or "").strip():
+        return "还没有可评价的回答。"
+    if not (question or "").strip():
+        return "缺少问题内容，无法记录反馈。"
+    rec = save_feedback(question, answer_text, vote, scene=SCENE_LABEL.get(scene_label, "concept"))
+    label = "👍 有帮助" if vote == "up" else "👎 没帮助"
+    return f"已记录反馈（{label}，编号 #{rec['id']}）。"
+
+
+def feedback_up(question: str, answer_text: str, scene_label: str) -> str:
+    """学生点击「👍 有帮助」。"""
+    return _save_feedback_ui(question, answer_text, scene_label, "up")
+
+
+def feedback_down(question: str, answer_text: str, scene_label: str) -> str:
+    """学生点击「👎 没帮助」。"""
+    return _save_feedback_ui(question, answer_text, scene_label, "down")
 
 
 # ---------------------- 导师端 ----------------------
@@ -162,6 +189,65 @@ def do_backfill(choice: str | None) -> str:
         return f"回灌失败：{exc}"
 
 
+# ---------------------- 知识库管理 ----------------------
+def _kb_snapshot():
+    """知识库现状 + 文档清单 + 下拉选项。"""
+    stats = kb_stats()
+    docs = list_documents()
+    stats_md = (
+        f"**知识库现状**：{stats['documents']} 份文档｜{stats['chunks']} 个文本块｜"
+        f"课程：{'、'.join(stats['courses']) or '（空）'}"
+    )
+    rows = [[d["course"], d["source_file"], d["chunks"], d["hash"], d["doc_version"]] for d in docs]
+    choices = [f"{d['source_file']}｜{d['course']}" for d in docs]
+    return stats_md, pd.DataFrame(rows, columns=KB_COLUMNS), gr.update(choices=choices, value=None)
+
+
+def refresh_kb():
+    """刷新知识库概览与文档清单。"""
+    return _kb_snapshot()
+
+
+def delete_kb_doc(choice: str | None, confirmed: bool):
+    """删除所选文档的全部分块并重建 BM25 索引。"""
+    if not choice:
+        return "请先选择要删除的文档。", *_kb_snapshot()
+    if not confirmed:
+        return "请先勾选「确认删除所选文档的全部分块」。", *_kb_snapshot()
+    source_file = choice.split("｜")[0]
+    try:
+        res = delete_document(source_file)
+        msg = f"已删除 `{source_file}` 的 {res['chunks_deleted']} 个文本块，BM25 索引已重建（{res['bm25_chunks']} 块）。"
+    except ValueError as exc:
+        msg = f"删除失败：{exc}"
+    stats_md, df, upd = _kb_snapshot()
+    return msg, stats_md, df, upd
+
+
+def reindex_kb():
+    """重建 BM25 索引。"""
+    res = rebuild_index()
+    stats_md, df, upd = _kb_snapshot()
+    return f"BM25 索引已重建，共 {res['bm25_chunks']} 个文本块。", stats_md, df, upd
+
+
+def refresh_feedback():
+    """学生反馈统计与最近 50 条。"""
+    st = feedback_stats()
+    rows = [
+        [
+            r.get("time", ""),
+            "👍" if r.get("vote") == "up" else "👎",
+            r.get("scene", ""),
+            r.get("question", ""),
+            (r.get("answer", "") or "").replace("\n", " ")[:40],
+        ]
+        for r in list_feedback(limit=50)
+    ]
+    md = f"**学生反馈**：共 {st['total']} 条｜👍 {st['up']}｜👎 {st['down']}"
+    return md, pd.DataFrame(rows, columns=FB_COLUMNS)
+
+
 def build_ui() -> gr.Blocks:
     with gr.Blocks(title="AI_EDU 教学智能体 · 课程知识库问答") as demo:
         gr.Markdown("### AI_EDU 教学智能体 · 课程与项目知识库问答")
@@ -182,6 +268,12 @@ def build_ui() -> gr.Blocks:
                     inputs=[question, scene, hint],
                     outputs=[answer_md, refs_md, status_md, usage_md],
                 )
+                with gr.Row():
+                    up_btn = gr.Button("👍 有帮助")
+                    down_btn = gr.Button("👎 没帮助")
+                feedback_md = gr.Markdown()
+                up_btn.click(feedback_up, inputs=[question, answer_md, scene], outputs=[feedback_md])
+                down_btn.click(feedback_down, inputs=[question, answer_md, scene], outputs=[feedback_md])
 
             with gr.Tab("导师端"):
                 with gr.Row():
@@ -206,6 +298,44 @@ def build_ui() -> gr.Blocks:
                 submit_btn.click(submit_answer, inputs=[ticket_pick, answer_box], outputs=[result_md])
                 backfill_btn.click(do_backfill, inputs=[ticket_pick], outputs=[result_md])
                 demo.load(refresh_tickets, inputs=[status_filter], outputs=[ticket_pick, ticket_df, detail_md])
+
+            with gr.Tab("知识库管理"):
+                kb_stats_md = gr.Markdown("点击「刷新清单」查看知识库现状。")
+                kb_df = gr.Dataframe(
+                    value=pd.DataFrame([], columns=KB_COLUMNS),
+                    headers=KB_COLUMNS,
+                    interactive=False,
+                    label="文档清单（按来源文件聚合）",
+                )
+                kb_pick = gr.Dropdown(choices=[], label="选择要删除的文档（来源文件｜课程）")
+                with gr.Row():
+                    kb_refresh_btn = gr.Button("刷新清单")
+                    confirm_del = gr.Checkbox(label="确认删除所选文档的全部分块", value=False)
+                    kb_del_btn = gr.Button("删除所选文档", variant="stop")
+                    kb_reindex_btn = gr.Button("重建 BM25 索引")
+                kb_msg_md = gr.Markdown()
+                gr.Markdown("---")
+                fb_stats_md = gr.Markdown("点击「刷新反馈」查看学生点赞/点踩记录。")
+                fb_df = gr.Dataframe(
+                    value=pd.DataFrame([], columns=FB_COLUMNS),
+                    headers=FB_COLUMNS,
+                    interactive=False,
+                    label="学生反馈（最近 50 条）",
+                )
+                fb_refresh_btn = gr.Button("刷新反馈")
+
+                kb_refresh_btn.click(refresh_kb, inputs=[], outputs=[kb_stats_md, kb_df, kb_pick])
+                kb_del_btn.click(
+                    delete_kb_doc,
+                    inputs=[kb_pick, confirm_del],
+                    outputs=[kb_msg_md, kb_stats_md, kb_df, kb_pick],
+                )
+                kb_reindex_btn.click(
+                    reindex_kb,
+                    inputs=[],
+                    outputs=[kb_msg_md, kb_stats_md, kb_df, kb_pick],
+                )
+                fb_refresh_btn.click(refresh_feedback, inputs=[], outputs=[fb_stats_md, fb_df])
     return demo
 
 

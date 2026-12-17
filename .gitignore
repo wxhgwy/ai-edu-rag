@@ -25,6 +25,9 @@ models/
 data/*
 !data/.gitkeep
 
+# 评测生成中间文件（候选池，不入库）
+eval/eval_extra_candidates.json
+
 # 编辑器与日志
 .vscode/
 .idea/

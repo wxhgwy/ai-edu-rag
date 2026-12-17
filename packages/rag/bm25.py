@@ -31,6 +31,11 @@ class Bm25Retriever:
         corpus = [list(jieba.cut(t)) for t in self._texts]
         self._bm25 = BM25Okapi(corpus) if corpus else None
 
+    @property
+    def size(self) -> int:
+        """当前索引中的文本块数量。"""
+        return len(self._ids)
+
     def search(
         self,
         query: str,
