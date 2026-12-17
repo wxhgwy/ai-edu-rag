@@ -52,7 +52,7 @@ ai-edu-rag/
 | RRF + 重排（可选） | 97.6%（166/170） | 7569ms | 8975ms |
 | RRF + 图谱约束 | 97.6%（166/170） | 742ms | 900ms |
 
-分卷：基础卷 50（44+6）、难题卷 40（36+4）、扩展卷 110（90+20）。扩展卷有依据题以「RRF Top-5 命中该源文件」为入库体检条件，**RRF 在扩展卷上的 100% 含构造偏差**，不能当无偏估计；混合 vs 纯向量 +2.3pp，未达任务书 +10pp，原因见 `docs/CORPUS.md`、`docs/KG.md` 和 `05-评测实验与交付/评测与现场测试记录.md`。
+分卷：基础卷 50（44+6）、难题卷 40（36+4）、扩展卷 110（90+20）。扩展卷有依据题以「RRF Top-5 命中该源文件」为入库体检条件，**RRF 在扩展卷上的 100% 含构造偏差**，不宜作为无偏估计；混合 vs 纯向量 +2.4pp（170 题多命中 4 题），未达任务书 +10pp，原因见 `docs/CORPUS.md`、`docs/KG.md` 和 `05-评测实验与交付/评测与现场测试记录.md`。
 
 其他实测：拒答（线上口径，Top-5 最高余弦 < 0.57）拒答正确 93.3%（28/30）、误拒 0.6%（1/170）；引用正确率 基础 20 题 100%（72/72）、200 卷 30 题 99.1%（106/107）（句级复核口径；chunk 级严格值 90.3% / 80.4% 同报）；RAGAS Faithfulness 0.9607（80 题）/ 0.9688（200 卷抽 30 题）；诱导题泄露 0/100；首字延迟 P95 1.30s；单次问答 token 均值 输入 994 / 输出 110.1 / 合计 1104.1。
 
@@ -65,7 +65,7 @@ ai-edu-rag/
 | 数据结构与算法 | krahets/hello-algo（CC BY-NC-SA 4.0） | 99 |
 | Python 程序设计 | Python 官方中文教程（PSF License 2.0） | 87 |
 | 计算机网络 | cworld1/cn-learning（GPL 3.0 + CC BY-NC-SA 4.0） | 126 |
-| 产业项目 | fastapi/full-stack-fastapi-template（MIT） | 27 |
+| 产业项目 | fastapi/full-stack-fastapi-template（MIT） | 26 |
 
 语料原文不入仓库，按 `scripts/build_corpus.py`、`scripts/fetch_python_tutorial.py` 本地构建后可复现。
 
