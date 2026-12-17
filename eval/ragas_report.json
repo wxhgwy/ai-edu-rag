@@ -1,0 +1,738 @@
+{
+  "metric": "ragas.metrics.Faithfulness",
+  "ragas_version": "0.4.3",
+  "judge_model": "deepseek-v4.1-flash",
+  "n_samples": 77,
+  "skipped": [
+    23,
+    30,
+    "H17"
+  ],
+  "nan_ids": [],
+  "mean_faithfulness": 0.9567,
+  "pass_0_80": true,
+  "n_below_0_8": 6,
+  "generated_at": "2026-12-17 21:48:55",
+  "per_question": [
+    {
+      "id": 1,
+      "set": "eval_set.json",
+      "question": "数组在头部插入元素的时间复杂度是多少？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "资料中没有直接说明“数组在头部插入元素的时间复杂度”这一表述。资料中提到，如果想在数组中间插入一个元素，则需要将该元素之后的所有元素都向后移动一位，之后再把元素",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 2,
+      "set": "eval_set.json",
+      "question": "链表相比数组有什么优点和缺点？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "链表相比数组的优点：链表可灵活扩展[2]；链表通过更改引用（指针）实现高效的节点插入与删除，且可以灵活调整长度[4]；链表在内存使用上更加灵活[4]。链表相比数",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 3,
+      "set": "eval_set.json",
+      "question": "栈的特点是后进先出，它一般用在什么场景？",
+      "rejected": false,
+      "n_contexts": 4,
+      "answer_head": "栈是一种遵循先入后出逻辑的线性数据结构[5]。浏览器的前进后退功能本质上是“栈”的体现，当用户访问一个新页面时，该页面会被添加到栈顶；当用户点击后退按钮时，该页",
+      "faithfulness": 0.9
+    },
+    {
+      "id": 4,
+      "set": "eval_set.json",
+      "question": "双端队列和普通队列有什么区别？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "普通队列仅能删除头部元素或在尾部添加元素[2]。双向队列允许在头部和尾部执行元素的添加或删除操作[2]。对于双向队列而言，头部和尾部都可以执行入队和出队操作，即",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 5,
+      "set": "eval_set.json",
+      "question": "快速排序的分区过程是怎么做的？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "快速排序的核心操作是“哨兵划分”，其目标是选择数组中的某个元素作为“基准数”，将所有小于基准数的元素移到其左侧，而大于基准数的元素移到其右侧[1]。具体来说，选",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 6,
+      "set": "eval_set.json",
+      "question": "归并排序的时间复杂度是多少？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "归并排序的时间复杂度为 O(n log n)[4]。划分产生高度为 log n 的递归树，每层合并的总操作数量为 n，因此总体时间复杂度为 O(n log n)",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 7,
+      "set": "eval_set.json",
+      "question": "冒泡排序可以怎么优化？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "冒泡排序可以通过添加一个标志位来实现提前返回，从而将最佳时间复杂度优化到 O(n)[1]。具体来说，如果某轮“冒泡”中没有执行任何交换操作，说明数组已经完成排序",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 8,
+      "set": "eval_set.json",
+      "question": "堆排序的实现步骤是怎样的？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "堆排序的算法流程如下：设数组的长度为 n，输入数组并建立大顶堆，完成后最大元素位于堆顶[1]。将堆顶元素（第一个元素）与堆底元素（最后一个元素）交换，完成交换后",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 9,
+      "set": "eval_set.json",
+      "question": "计数排序适用于什么类型的数据？",
+      "rejected": false,
+      "n_contexts": 4,
+      "answer_head": "计数排序通常应用于整数数组[2]。计数排序只适用于非负整数[3]。若想将其用于其他类型的数据，需要确保这些数据可以转换为非负整数，并且在转换过程中不能改变各个元",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 10,
+      "set": "eval_set.json",
+      "question": "二分查找的前提条件是什么？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "二分查找仅适用于有序数据[1]。二分查找仅适用于数组[1]。",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 11,
+      "set": "eval_set.json",
+      "question": "哈希冲突有哪些解决方法？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "为了解决哈希冲突，可以采用以下策略：改良哈希表数据结构，使得哈希表可以在出现哈希冲突时正常工作[1]；仅在必要时，即当哈希冲突比较严重时，才执行扩容操作[1]。",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 12,
+      "set": "eval_set.json",
+      "question": "哈希表的负载因子和扩容是什么关系？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "负载因子定义为哈希表的元素数量除以桶数量，用于衡量哈希冲突的严重程度，也常作为哈希表扩容的触发条件[1]。例如在 Java 中，当负载因子超过 0.75 时，系",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 13,
+      "set": "eval_set.json",
+      "question": "二叉树的层序遍历是怎么实现的？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "层序遍历从顶部到底部逐层遍历二叉树，并在每一层按照从左到右的顺序访问节点[1]。层序遍历本质上属于广度优先遍历，也称广度优先搜索，它体现了一种“一圈一圈向外扩展",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 14,
+      "set": "eval_set.json",
+      "question": "AVL 树失衡后有哪几种旋转操作？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "根据节点失衡情况的不同，旋转操作分为四种：右旋、左旋、先右旋后左旋、先左旋后右旋[3]。失衡节点的平衡因子 > 1（左偏树）且子节点平衡因子 ≥ 0 时采用右旋",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 15,
+      "set": "eval_set.json",
+      "question": "图的广度优先遍历和深度优先遍历有什么区别？",
+      "rejected": false,
+      "n_contexts": 4,
+      "answer_head": "广度优先遍历是一种由近及远的遍历方式，从某个节点出发，始终优先访问距离最近的顶点，并一层层向外扩张[2]。广度优先遍历通常借助“队列”来实现，队列遵循“先进先出",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 16,
+      "set": "eval_set.json",
+      "question": "动态规划的解题步骤是什么？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "动态规划的解题流程会因问题的性质和难度而有所不同，但通常遵循以下步骤：描述决策，定义状态，建立 dp 表，推导状态转移方程，确定边界条件等[1]。",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 17,
+      "set": "eval_set.json",
+      "question": "0-1 背包问题的状态转移方程怎么推导？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "对于每个物品来说，不放入背包，背包容量不变；放入背包，背包容量减小，由此可得状态定义：当前物品编号 i 和背包容量 c，记为 [i, c][4]。不放入物品 i",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 18,
+      "set": "eval_set.json",
+      "question": "编辑距离是怎么计算出来的？",
+      "rejected": false,
+      "n_contexts": 5,
+      "answer_head": "编辑距离（Levenshtein 距离）指两个字符串之间互相转换的最少修改次数，通常用于在信息检索和自然语言处理中度量两个序列的相似度[1]。其定义为从一个字符",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 19,
+      "set": "eval_set.json",
+      "question": "贪心算法需要满足什么条件才能保证最优解？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "贪心算法要保证找到最优解，需要关注问题的两个性质：贪心选择性质和最优子结构[1][2]。贪心选择性质指只有当局部最优选择始终可以导致全局最优解时，贪心算法才能保",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 20,
+      "set": "eval_set.json",
+      "question": "N 皇后问题有哪些约束条件？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "N 皇后问题的约束条件有行约束、列约束、主对角线和次对角线约束[2]。多个皇后不能在同一行、同一列、同一条对角线上[1]。",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 21,
+      "set": "eval_set.json",
+      "question": "分治算法分为哪几个步骤？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "分治通常基于递归实现，包括“分”和“治”两个步骤[2]。分（划分阶段）：递归地将原问题分解为两个或多个子问题，直至到达最小子问题时终止[2]。治（合并阶段）：从",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 22,
+      "set": "eval_set.json",
+      "question": "Top-K 问题怎么用堆来求解？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "可以基于堆更加高效地解决 Top-k 问题，流程如下[3]。1. 初始化一个小顶堆，其堆顶元素最小[3]。2. 先将数组的前 k 个元素依次入堆[3]。3. 从",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 23,
+      "set": "eval_set.json",
+      "question": "Python 列表有哪些常用方法？",
+      "rejected": false,
+      "n_contexts": 0,
+      "answer_head": "list.append(value,/) 在列表末尾添加一项[n1]；list.extend(iterable,/) 通过添加来自 iterable 的所有项来",
+      "faithfulness": null
+    },
+    {
+      "id": 24,
+      "set": "eval_set.json",
+      "question": "元组和列表有什么区别？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "元组是 immutable（不可变的），一般可包含异质元素序列，通过解包或索引访问（如果是 namedtuples，可以属性访问）[2]。列表是 mutable",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 25,
+      "set": "eval_set.json",
+      "question": "Python 集合支持哪些运算？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "集合对象支持合集、交集、差集和对称差集等数学运算[1]。基本用法包括成员检测和消除重复元素[1]。",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 26,
+      "set": "eval_set.json",
+      "question": "字典的键有什么要求？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "字典是以键来索引的，键可以是任何不可变类型；字符串和数字总是可以作为键[1]。元组在其仅包含字符串、数字或元组时也可以作为键；如果一个元组直接或间接地包含了任何",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 27,
+      "set": "eval_set.json",
+      "question": "try、except、else、finally 分别在什么时候执行？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "首先，执行 try 子句（try 和 except 关键字之间的（多行）语句）[2]。如果没有触发异常，则跳过 except 子句，try 语句执行完毕[2]。",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 28,
+      "set": "eval_set.json",
+      "question": "怎么自定义一个异常类？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "程序可以通过创建新的异常类命名自己的异常[1]。不论是以直接还是间接的方式，异常都应从 Exception 类派生[1]。异常类可以被定义成能做其他类所能做的任",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 29,
+      "set": "eval_set.json",
+      "question": "Python 类的继承是怎么工作的？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "派生类定义的语法为 `class DerivedClassName(BaseClassName):`，名称 BaseClassName 必须定义于可从包含所派生",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 30,
+      "set": "eval_set.json",
+      "question": "生成器里的 yield 有什么作用？",
+      "rejected": false,
+      "n_contexts": 0,
+      "answer_head": "生成器在要返回数据时会使用 yield 语句[n1]。每次在生成器上调用 next() 时，它会从上次离开的位置恢复执行，并记住上次执行语句时的所有数据值[n1",
+      "faithfulness": null
+    },
+    {
+      "id": 31,
+      "set": "eval_set.json",
+      "question": "Python 的 match 语句怎么用？",
+      "rejected": false,
+      "n_contexts": 4,
+      "answer_head": "match 语句接受一个表达式并把它的值与一个或多个 case 块给出的一系列模式进行比较[1]。只有第一个匹配的模式会被执行，并且它还可以提取值的组成部分（序",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 32,
+      "set": "eval_set.json",
+      "question": "怎么创建 Python 虚拟环境？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "创建虚拟环境用于创建和管理虚拟环境的模块是 venv[1]。venv 将安装运行命令所使用的 Python 版本（即 --version 选项所报告的版本）[1",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 33,
+      "set": "eval_set.json",
+      "question": "为什么浮点数运算会出现精度误差？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "浮点数在计算机硬件中是以基数为 2 (二进制) 的小数来表示的[3]。大多数的十进制小数都不能精确地表示为二进制小数，这导致在大多数情况下，你输入的十进制浮点数",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 34,
+      "set": "eval_set.json",
+      "question": "TCP 三次握手的过程是怎样的？",
+      "rejected": false,
+      "n_contexts": 4,
+      "answer_head": "TCP 是面向连接的协议，在收发数据前必须和对方建立可靠的连接，一个 TCP 连接必须要经过三次“对话”才能建立起来[4]。第一次握手：client 标志位 S",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 35,
+      "set": "eval_set.json",
+      "question": "TCP 和 UDP 有什么区别？",
+      "rejected": false,
+      "n_contexts": 4,
+      "answer_head": "TCP 是面向连接的协议，在收发数据前必须和对方建立可靠的连接，一个 TCP 连接必须要经过三次“对话”才能建立起来[1]。UDP 是一个非连接的协议，传输数据",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 36,
+      "set": "eval_set.json",
+      "question": "TCP 的流量控制是怎么实现的？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "TCP 提供一种机制可以让「发送方」根据「接收方」的实际接收能力控制发送的数据量，这就是所谓的流量控制[1]。流量控制是接收端告诉发送端该发多少，解决发送方和接",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 37,
+      "set": "eval_set.json",
+      "question": "HTTP 常见的响应状态码有哪些？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "HTTP 响应状态码用来表明特定 HTTP 请求是否成功完成，响应被归为五大类[1]。资料中列出了“常见的相应状态码”表格，但未给出具体状态码内容[2][5]。",
+      "faithfulness": 0.6
+    },
+    {
+      "id": 38,
+      "set": "eval_set.json",
+      "question": "Cookie 在 Web 中起什么作用？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "许多 Web 站点使用 cookies[3]。Cookies 可用于授权、购物车（也代指其他需要存储的东西）以及推荐[3]。",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 39,
+      "set": "eval_set.json",
+      "question": "DNS 是怎么工作的？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "DNS 是因特网上作为域名和 IP 地址互相映射的一个分布式数据库，能够使用户更方便地访问互联网，而不用去记住能够被机器直接读取的 IP 数串[3]。通过主机名",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 40,
+      "set": "eval_set.json",
+      "question": "NAT 网络地址转换是做什么的？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "NAT 是一种地址转换技术，它可以将 IP 数据报文头中的 IP 地址转换为另一个 IP 地址，并通过转换端口号达到地址重用的目的[1]。NAT 作为一种缓解 ",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 41,
+      "set": "eval_set.json",
+      "question": "FastAPI 里怎么定义一个依赖注入？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "资料中没有直接说明“FastAPI 里怎么定义一个依赖注入”的具体方法。资料仅提到 api/deps.py 模块的职责是接口依赖注入：当前登录用户、数据库会话、",
+      "faithfulness": 0.8571428571428571
+    },
+    {
+      "id": 42,
+      "set": "eval_set.json",
+      "question": "用户登录接口是怎么返回 JWT 令牌的？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "登录接口位于 FastAPI 后端项目的 backend/app/api/routes/login.py，职责是登录接口，返回 JWT 访问令牌[1]。该模块从",
+      "faithfulness": 0.75
+    },
+    {
+      "id": 43,
+      "set": "eval_set.json",
+      "question": "后端的数据模型是怎么定义的？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "后端的数据模型定义在 backend/app/models.py 模块中，该模块职责是 SQLModel 数据模型与表结构定义[1]。模块中定义了 get_da",
+      "faithfulness": 1.0
+    },
+    {
+      "id": 44,
+      "set": "eval_set.json",
+      "question": "这个项目在本地怎么启动开发环境？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "本地开发时，用 Docker Compose 运行 PostgreSQL 和 Mailpit，并在本地运行 FastAPI 和 Vite 开发服务器[2]。先启",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H01",
+      "set": "eval_hard.json",
+      "question": "数组和链表到底怎么选？如果主要操作是在中间插入，哪个更合适？",
+      "rejected": false,
+      "n_contexts": 4,
+      "answer_head": "实际应用中选择哪种数据结构，应根据具体需求来决定[1][4]。数组支持随机访问、占用内存较少；但插入和删除元素效率低，且初始化后长度不可变[2]。链表通过更改引",
+      "faithfulness": 0.9285714285714286
+    },
+    {
+      "id": "H02",
+      "set": "eval_hard.json",
+      "question": "栈用数组实现和用链表实现，各有什么问题？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "基于数组实现的栈，如果入栈时超出数组容量，会触发扩容机制，导致该次入栈操作的时间复杂度变为 O(n)[2]；在初始化列表时，系统会为列表分配“初始容量”，该容量",
+      "faithfulness": 0.9166666666666666
+    },
+    {
+      "id": "H03",
+      "set": "eval_hard.json",
+      "question": "用两个栈实现一个队列，思路是什么？",
+      "rejected": false,
+      "n_contexts": 5,
+      "answer_head": "资料中没有“用两个栈实现一个队列”的思路相关内容[1][2][3][4][5]。资料中只提到撤销（undo）和反撤销（redo）使用两个栈，栈 A 用于撤销，栈",
+      "faithfulness": 0.75
+    },
+    {
+      "id": "H04",
+      "set": "eval_hard.json",
+      "question": "哈希表什么时候该扩容，负载因子大了会怎样？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "负载因子定义为哈希表的元素数量除以桶数量，用于衡量哈希冲突的严重程度，也常作为哈希表扩容的触发条件[1]。例如在 Java 中，当负载因子超过 0.75 时，系",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H05",
+      "set": "eval_hard.json",
+      "question": "哈希冲突的链式地址法和开放寻址法，哪个更省内存、哪个查询更快？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "链式地址将单个元素转换为链表，链表包含节点指针，它相比数组更加耗费内存空间[3]。开放寻址不引入额外的数据结构，而是通过“多次探测”来处理哈希冲突[2]。资料中",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H06",
+      "set": "eval_hard.json",
+      "question": "只给前序遍历和中序遍历的结果，能不能唯一还原一棵二叉树？为什么？",
+      "rejected": false,
+      "n_contexts": 5,
+      "answer_head": "资料中没有直接说明“只给前序遍历和中序遍历的结果能否唯一还原一棵二叉树”这一结论，也没有给出相关原因。[1][2][3][4][5]",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H07",
+      "set": "eval_hard.json",
+      "question": "堆排序具体是怎么排的，为什么要先建堆？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "堆排序是一种基于堆数据结构实现的高效排序算法[1]。实际中通常使用的实现方式是：输入数组并建立大顶堆，完成后最大元素位于堆顶[1]。然后将堆顶元素（第一个元素）",
+      "faithfulness": 0.8461538461538461
+    },
+    {
+      "id": "H08",
+      "set": "eval_hard.json",
+      "question": "快速排序什么情况下会退化，退化后复杂度变成多少？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "快速排序在某些输入下的时间效率可能降低，例如输入数组是完全倒序的，由于选择最左端元素作为基准数，哨兵划分完成后基准数被交换至数组最右端，导致左子数组长度为 n ",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H09",
+      "set": "eval_hard.json",
+      "question": "归并排序和快速排序都是分治，为什么一个稳定一个不稳定？",
+      "rejected": false,
+      "n_contexts": 5,
+      "answer_head": "资料中没有直接解释“归并排序和快速排序为什么一个稳定一个不稳定”的内容[1][2][3][4][5]。资料中仅提到：稳定排序在完成排序后，相等元素在数组中的相对",
+      "faithfulness": 0.625
+    },
+    {
+      "id": "H10",
+      "set": "eval_hard.json",
+      "question": "计数排序为什么只能处理整数，它和桶排序的区别在哪？",
+      "rejected": false,
+      "n_contexts": 4,
+      "answer_head": "计数排序通过统计数据出现的次数来实现排序，适用于数据量大但数据范围有限的情况，并且要求数据能够转换为正整数[1]；计数排序通常应用于整数数组[3]；对于包含负数",
+      "faithfulness": 0.9375
+    },
+    {
+      "id": "H11",
+      "set": "eval_hard.json",
+      "question": "二分查找为什么必须先有序？数据乱序还能不能用？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "二分查找依赖数据的有序性，通过循环逐步缩减一半搜索区间来进行查找，它要求输入数据有序[1]。二分查找仅适用于有序数据，若输入数据无序，为了使用二分查找而专门进行",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H12",
+      "set": "eval_hard.json",
+      "question": "动态规划和分治法的根本区别是什么？为什么背包问题不能直接用分治？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "动态规划也对问题进行递归分解，但与分治算法的主要区别是，动态规划中的子问题是相互依赖的，在分解过程中会出现许多重叠子问题[1]。分治算法递归地将原问题划分为多个",
+      "faithfulness": 0.875
+    },
+    {
+      "id": "H13",
+      "set": "eval_hard.json",
+      "question": "回溯和深度优先遍历是什么关系？N 皇后问题为什么要剪枝？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "回溯算法本质是穷举法，通过对解空间进行深度优先遍历来寻找符合条件的解[3]。回溯算法的搜索过程包括尝试与回退两个部分，它通过深度优先搜索来尝试各种选择，当遇到不",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H14",
+      "set": "eval_hard.json",
+      "question": "图的广度优先为什么要用队列，深度优先为什么要用栈或递归？",
+      "rejected": false,
+      "n_contexts": 4,
+      "answer_head": "广度优先遍历通常借助“队列”来实现，队列遵循“先进先出”的规则，而广度优先遍历则遵循“逐层推进”的规则，两者背后的思想是一致的[1]；图的广度优先遍历是一种由近",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H15",
+      "set": "eval_hard.json",
+      "question": "AVL 树失衡分哪几种情况，分别怎么旋转？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "AVL 树中平衡因子绝对值 > 1 的节点称为“失衡节点”[4]。根据节点失衡情况的不同，旋转操作分为四种：右旋、左旋、先右旋后左旋、先左旋后右旋[4]。失衡节",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H16",
+      "set": "eval_hard.json",
+      "question": "O(n log n) 这个量级是怎么来的，快速排序平均为什么是它？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "线性对数阶常出现于嵌套循环中，两层循环的时间复杂度分别为 O(log n) 和 O(n)[3]。二叉树的每一层的操作总数都为 n，树共有 log_2 n + 1",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H17",
+      "set": "eval_hard.json",
+      "question": "列表推导式和用 for 循环 append，写法上有什么区别，各自适合什么场景？",
+      "rejected": false,
+      "n_contexts": 0,
+      "answer_head": "列表推导式更简洁、易读[n1]。列表推导式的方括号内包含一个表达式，后面为一个 for 子句，然后是零个或多个 for 或 if 子句，结果是由表达式依据 fo",
+      "faithfulness": null
+    },
+    {
+      "id": "H18",
+      "set": "eval_hard.json",
+      "question": "函数默认参数写成空列表会踩什么坑？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "默认值只计算一次[1][4]。默认值为列表、字典或类实例等可变对象时，会产生与该规则不同的结果[1]。例如，下面的函数会累积后续调用时传递的参数[1]。不想在后",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H19",
+      "set": "eval_hard.json",
+      "question": "with 语句为什么能保证文件一定被关闭？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "with 语句的优点是，子句体结束后，文件会正确关闭，即便触发异常也可以[1]。语句执行完毕后，即使在处理行时遇到问题，都会关闭文件 f[3]。",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H20",
+      "set": "eval_hard.json",
+      "question": "在 except 里 raise 之后，finally 还会不会执行？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "如果执行 try 子句期间触发了某个异常，则某个 except 子句应处理该异常；如果该异常没有 except 子句处理，在 finally 子句执行后会被重新",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H21",
+      "set": "eval_hard.json",
+      "question": "生成器和迭代器差在哪，yield 到底把什么暂停了？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "生成器是一个用于创建迭代器的简单而强大的工具[1]。生成器的写法类似于标准的函数，但当它们要返回数据时会使用 yield 语句[1]。每次在生成器上调用 nex",
+      "faithfulness": 0.9090909090909091
+    },
+    {
+      "id": "H22",
+      "set": "eval_hard.json",
+      "question": "多继承里 super() 到底调用的是哪个父类的方法？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "方法解析顺序会动态改变以支持对 super() 的协同调用[2]。动态调整顺序是有必要的，因为所有多重继承的情况都会显示出一个或更多的菱形关联（即至少有一个上级",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H23",
+      "set": "eval_hard.json",
+      "question": "为什么把列表传进函数里改，外面的列表也跟着变了，而传整数不会？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "资料中没有直接解释“列表传进函数里改，外面的列表也跟着变，而传整数不会”这一现象的内容。资料中只提到：在调用函数时会将实际参数（实参）引入到被调用函数的局部符号",
+      "faithfulness": 0.6
+    },
+    {
+      "id": "H24",
+      "set": "eval_hard.json",
+      "question": "虚拟环境到底解决了什么问题，不建会怎样？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "虚拟环境解决的是应用程序需求相冲突的问题：一个 Python 安装可能无法满足每个应用程序的要求，如果应用程序 A 需要特定模块的 1.0 版本但应用程序 B ",
+      "faithfulness": 0.9333333333333333
+    },
+    {
+      "id": "H25",
+      "set": "eval_hard.json",
+      "question": "三次握手为什么不能两次，四次挥手为什么不能三次？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "资料中没有关于“三次握手为什么不能两次”这一原因的内容。资料中没有关于“四次挥手为什么不能三次”这一原因的内容。资料中仅说明：断开连接（四次挥手）包括第一次挥手",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H26",
+      "set": "eval_hard.json",
+      "question": "TCP 的流量控制和拥塞控制是不是一回事？各自解决什么问题？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "TCP 的流量控制和拥塞控制不是一回事[1]。流量控制是接收端告诉发送端该发多少，解决发送方和接收方速率不匹配的问题，通过滑动窗口或者其他措施限制发送端的速率[",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H27",
+      "set": "eval_hard.json",
+      "question": "DNS 解析的完整过程是怎样的，递归和迭代分别指谁的行为？",
+      "rejected": false,
+      "n_contexts": 4,
+      "answer_head": "当存根解析器获取来自某个应用程序的请求时，其首先检查自己的缓存，以便查看是否有此记录；如果没有，则将本地网络外部的 DNS 查询（设置了递归标记）发送到 Int",
+      "faithfulness": 0.9444444444444444
+    },
+    {
+      "id": "H28",
+      "set": "eval_hard.json",
+      "question": "既然有 MAC 地址，为什么还要 IP 地址？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "MAC 地址用于使帧从一个网卡传递到与其物理连接的另一个网卡（在同一个物理网络中）[1]。IP 地址包含网络层地址，前 n-1 跳用于使数据报到达目的 IP 子",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H29",
+      "set": "eval_hard.json",
+      "question": "交换机是怎么知道该把帧转发到哪个端口的？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "交换机对到来的帧检查帧头，根据目标 MAC 地址进行选择性转发[1]。每个交换机都有一个交换表 switch table，每个表项都包含了主机的 MAC 地址、",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H30",
+      "set": "eval_hard.json",
+      "question": "NAT 为什么能让多台机器共用一个公网 IP，它改写了报文里的什么？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "NAT 可以将 IP 数据报文头中的 IP 地址转换为另一个 IP 地址，并通过转换端口号达到地址重用的目的[1]。设备会将收到的 IP 数据报文头中的 IP ",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H31",
+      "set": "eval_hard.json",
+      "question": "ARP 是干什么用的，为什么不能直接用 IP 地址发帧？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "ARP 用于在不知道一台主机的 IP 地址与物理地址的映射关系时，获取该映射关系[1]。在以太网工作环境中，当主机需要向一个 IP 地址发送数据时，它需要将目标",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H32",
+      "set": "eval_hard.json",
+      "question": "TCP 和 UDP 都工作在传输层，为什么视频通话更偏好 UDP？",
+      "rejected": false,
+      "n_contexts": 3,
+      "answer_head": "TCP 提供可靠的数据传输，而 UDP 则提供无连接、不可靠和基于报文的传输[1]。UDP 是一个非连接的协议，传输数据之前源端和终端不建立连接，当它想传送时就",
+      "faithfulness": 0.8333333333333334
+    },
+    {
+      "id": "H33",
+      "set": "eval_hard.json",
+      "question": "FastAPI 里 Depends 是怎么把数据库会话注入到路由函数里的？用完谁来关？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "资料中没有这部分内容，无法说明 Depends 注入数据库会话的具体机制以及由谁关闭会话。参考资料仅显示 api/deps.py 的职责包括“接口依赖注入：当前",
+      "faithfulness": 0.8571428571428571
+    },
+    {
+      "id": "H34",
+      "set": "eval_hard.json",
+      "question": "登录接口发出去的 JWT 后面是怎么校验的，过期了会怎样？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "资料中没有关于登录接口发出的 JWT 后续如何校验的说明。资料中没有这部分内容。资料中只提到 verify_password_reset_token 会通过 j",
+      "faithfulness": 0.6
+    },
+    {
+      "id": "H35",
+      "set": "eval_hard.json",
+      "question": "这个项目里 JWT 的签名密钥和令牌过期时间是在哪儿配置的？",
+      "rejected": false,
+      "n_contexts": 2,
+      "answer_head": "JWT 的签名密钥使用 settings.SECRET_KEY[4]。令牌过期时间通过 expires_delta 参数传入，由 datetime.now(UT",
+      "faithfulness": 1.0
+    },
+    {
+      "id": "H36",
+      "set": "eval_hard.json",
+      "question": "这个项目本地开发要起哪些服务，少起一个数据库会怎么样？",
+      "rejected": false,
+      "n_contexts": 1,
+      "answer_head": "本地开发要用 Docker Compose 启动 PostgreSQL 和 Mailpit，并本地运行 FastAPI 和 Vite 开发服务器[2]。启动支持",
+      "faithfulness": 1.0
+    }
+  ]
+}
