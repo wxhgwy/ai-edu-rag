@@ -15,13 +15,13 @@ ai-edu-rag/
 ├── packages/
 │   ├── common/           # 配置读取、数据库引擎与会话
 │   ├── llm/              # 统一大模型调用层（OpenAI 兼容）+ token 用量账本
-│   ├── rag/              # 解析、切分、入库、混合检索、问答、护栏、工单、反馈、知识库管理
+│   ├── rag/              # 解析、切分、入库、混合检索、问答、护栏、工单、反馈、知识库管理、引用原文定位
 │   ├── tools/            # 落地性检查：标出低支撑句子
 │   └── agents/           # 追问引擎、教学流程
 ├── scripts/              # 建库、建语料、入库、延迟/成本打点等脚本
 ├── resources/kg/kg.json  # 轻量课程知识图谱（概念 + 前置知识点）
 ├── eval/                 # 评测集、五组消融、拒答/引用/RAGAS/诱导题脚本与报告
-├── tests/                # 单元 / 接口 / 检索测试（79 项，核心包覆盖率 84%）
+├── tests/                # 单元 / 接口 / 检索测试（84 项，核心包覆盖率 84%）
 └── data/                 # 本地课程语料与日志（不入库）
 ```
 
@@ -41,6 +41,7 @@ ai-edu-rag/
 - [x] Gradio 学生端 / 导师端界面
 - [x] 学生端点赞/点踩反馈（`POST /feedback`、`GET /feedback`，记录追加写入 `data/feedback.jsonl`，导师端可查看最近 50 条与点赞/点踩计数）
 - [x] 导师端知识库管理（`GET /kb/stats`、`GET /kb/documents`、`DELETE /kb/documents?source_file=`、`POST /kb/reindex`：文档清单与统计、按文档删除分块并重建 BM25 索引）
+- [x] 引用原文定位（`GET /kb/source?chunk_id=`：学生端点击引用编号在新标签页打开原始 Markdown 并高亮对应文本块；语料无页码，定位到来源文件与文本块）
 
 ## 实测结果（200 条检索评测集：170 条有出处 + 30 条拒答）
 

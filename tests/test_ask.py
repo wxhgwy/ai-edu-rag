@@ -90,3 +90,23 @@ def test_answer_stream_emits_meta_delta_done(monkeypatch):
     assert kinds[0] == "meta"
     assert "delta" in kinds and kinds[-1] == "done"
     assert events[-1]["answer"].startswith("快速排序")
+
+
+def test_answer_stream_homework_accepts_hint_level(monkeypatch):
+    """流式作业场景：接收 hint_level，不返回引用，提示语走作业提示词。"""
+    chunk = {"id": 1, "content": "二分查找每次折半。", "meta": {"source_file": "search.md", "course": "算法"}}
+    monkeypatch.setattr(ask_mod, "hybrid_search", lambda *a, **k: [{**chunk, "score": 0.9, "vec_score": 0.9}])
+    seen = {}
+
+    class _LLM:
+        @staticmethod
+        def chat_stream(prompt):
+            seen["prompt"] = prompt
+            return iter(["先从中间元素开始比较。"])
+
+    monkeypatch.setattr(ask_mod, "get_llm_client", lambda: _LLM())
+    events = list(ask_mod.answer_stream("用 Python 写一个二分查找", scene="homework", hint_level=2))
+    assert events[0]["citations"] == []
+    assert events[-1]["type"] == "done"
+    assert events[-1]["citations"] == []
+    assert "关键概念" in seen["prompt"]

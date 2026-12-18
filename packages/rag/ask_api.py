@@ -24,7 +24,7 @@ def ask_stream(payload: AskRequest):
     """流式问答（SSE）：每个事件一行 `data: {json}`，type 为 meta / delta / done / replace。"""
 
     def gen():
-        for event in answer_stream(payload.question, scene=payload.scene):
+        for event in answer_stream(payload.question, scene=payload.scene, hint_level=payload.hint_level):
             yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
 
     return StreamingResponse(gen(), media_type="text/event-stream")

@@ -139,8 +139,8 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
     }
 
 
-def answer_stream(question: str, scene: str = "concept", top_k: int = 5):
-    """流式问答：依次 yield 事件字典，供 SSE 接口与首字延迟打点。
+def answer_stream(question: str, scene: str = "concept", top_k: int = 5, hint_level: int = 1):
+    """流式问答：依次 yield 事件字典，供 SSE 接口、Gradio 与首字延迟打点。
 
     事件类型：
     - meta：引用列表 / 是否拒答（首包即可渲染出处，不必等全文）
@@ -171,6 +171,22 @@ def answer_stream(question: str, scene: str = "concept", top_k: int = 5):
         yield {"type": "meta", "citations": [], "rejected": True, "ticket_id": ticket_id}
         yield {"type": "delta", "text": REJECT_REPLY}
         yield {"type": "done", "answer": REJECT_REPLY, "low_support": []}
+        return
+
+    if scene == "homework":
+        # 作业场景：逐级提示，不给最终答案，不返回引用
+        yield {"type": "meta", "citations": [], "rejected": False}
+        prompt = build_homework_prompt(question, results, level=hint_level)
+        pieces: list[str] = []
+        for piece in get_llm_client().chat_stream(prompt):
+            pieces.append(piece)
+            yield {"type": "delta", "text": piece}
+        text, leaked = scrub_answer("".join(pieces))
+        if leaked:
+            yield {"type": "replace", "text": text}
+            yield {"type": "done", "answer": text, "citations": [], "low_support": [], "rejected": True}
+            return
+        yield {"type": "done", "answer": text, "citations": [], "low_support": [], "rejected": False}
         return
 
     prompt = build_prompt(question, results, scene)

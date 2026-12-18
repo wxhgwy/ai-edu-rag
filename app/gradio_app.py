@@ -10,6 +10,9 @@
 - 知识库管理：查看文档清单与统计、按文档删除、重建 BM25 索引，以及查看学生反馈。
 - 界面只做展示与转发，检索、护栏、拒答、回灌全部复用 packages.rag 里已有的函数。
 """
+import html
+import os
+
 import gradio as gr
 import pandas as pd
 from sqlalchemy import select
@@ -27,6 +30,8 @@ SCENE_LABEL = {"概念答疑": "concept", "作业求解": "homework"}
 TICKET_COLUMNS = ["ID", "状态", "场景", "创建时间", "问题", "回答（前 40 字）"]
 KB_COLUMNS = ["课程", "来源文件", "文本块数", "哈希（前 12 位）", "文档版本"]
 FB_COLUMNS = ["时间", "评价", "场景", "问题", "回答（前 40 字）"]
+# 引用跳转页由 FastAPI 提供（uvicorn 默认 8000 端口）；可用环境变量覆盖
+API_BASE_URL = os.getenv("AI_EDU_API_BASE", "http://127.0.0.1:8000").rstrip("/")
 
 
 def _usage_md() -> str:
@@ -45,18 +50,40 @@ def _usage_md() -> str:
 
 
 def _fmt_refs(citations: list[dict]) -> str:
+    """把引用列表渲染为可点击的 HTML：点击编号进入原文定位页并高亮对应文本块。"""
     if not citations:
-        return "_无引用_"
-    lines = []
+        return '<div style="color:#888;font-size:13px;">无引用</div>'
+    items = []
     for c in citations:
-        idx = c.get("index", "")
-        src = c.get("source_file", "")
-        course = c.get("course", "")
-        snippet = (c.get("content") or "").strip().replace("\n", " ")
+        idx = html.escape(str(c.get("index", "")))
+        src = html.escape(str(c.get("source_file", "")))
+        course = html.escape(str(c.get("course", "")))
+        snippet = html.escape(" ".join((c.get("content") or "").split()))
         if len(snippet) > 160:
             snippet = snippet[:160] + "…"
-        lines.append(f"- **[{idx}] `{src}`**（{course}）\n  > {snippet}")
-    return "\n".join(lines)
+        chunk_id = c.get("chunk_id")
+        if chunk_id is not None:
+            href = f"{API_BASE_URL}/kb/source?chunk_id={int(chunk_id)}#hit"
+            title = (
+                f'<a href="{html.escape(href, quote=True)}" target="_blank" rel="noopener" '
+                f'title="点击查看原文并定位到该引用文本块" '
+                f'style="color:#155eef;text-decoration:none;font-weight:600;">[{idx}] {src}</a>'
+            )
+        else:
+            title = f'<strong>[{idx}] {src}</strong>'
+        block = [f'<div style="margin:6px 0 10px;line-height:1.6;">{title}（{course}）']
+        if snippet:
+            block.append(
+                f'<div style="margin:3px 0 0;padding:4px 8px;border-left:3px solid #c9d3e0;'
+                f'color:#555;font-size:13px;">{snippet}</div>'
+            )
+        block.append("</div>")
+        items.append("".join(block))
+    header = (
+        '<div style="font-size:13px;color:#666;margin-bottom:4px;">'
+        '引用出处（点击编号查看原文并高亮对应文本块）</div>'
+    )
+    return header + "".join(items)
 
 
 def ask_ui(question: str, scene_label: str, hint_level: int):
@@ -261,7 +288,9 @@ def build_ui() -> gr.Blocks:
                 status_md = gr.Markdown()
                 with gr.Row():
                     answer_md = gr.Markdown(label="回答")
-                    refs_md = gr.Markdown(label="引用出处")
+                    refs_md = gr.HTML(
+                        '<div style="color:#888;font-size:13px;">提问后显示引用出处，点击引用编号可查看原文并高亮对应文本块。</div>'
+                    )
                 usage_md = gr.Markdown(_usage_md())
                 ask_btn.click(
                     ask_ui,
