@@ -4,6 +4,63 @@
 
 本项目为本科毕业设计，模块化组织在 `packages/` 下，便于后续并入 AI_EDU 主仓。
 
+## 快速开始（先看这里）
+
+要求：Windows、Python 3.11、PostgreSQL 16 + pgvector。作者本机的虚拟环境在 `ai-edu-rag` 上一级目录（`..\venv`），`start.bat` 已按这个路径写好。
+
+### 方式一：双击启动（本机推荐）
+
+先确认 PostgreSQL 服务是运行状态（PowerShell：`Get-Service postgresql-x64-16` 为 `Running`），然后双击仓库根目录的 `start.bat`。脚本会：
+
+1. 打开“后端 8000”窗口，启动 `uvicorn app.main:app`；
+2. 打开“界面 7860”窗口，启动 `python -m app.gradio_app`；
+3. 自动打开浏览器访问 `http://127.0.0.1:7860`。
+
+两个命令行窗口要保持打开。接口文档在 `http://127.0.0.1:8000/docs`，健康检查在 `http://127.0.0.1:8000/health`。如果 PostgreSQL 没启动，用管理员 PowerShell 执行：
+
+```powershell
+Start-Service postgresql-x64-16
+```
+
+### 方式二：手动启动（两个 PowerShell 窗口）
+
+**窗口 A（后端）**
+
+```powershell
+cd "D:\23524\毕业设计\豆包学习计划\ai-edu-rag"
+& "D:\23524\毕业设计\豆包学习计划\venv\Scripts\python.exe" -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+**窗口 B（界面）**
+
+```powershell
+cd "D:\23524\毕业设计\豆包学习计划\ai-edu-rag"
+& "D:\23524\毕业设计\豆包学习计划\venv\Scripts\python.exe" -m app.gradio_app
+```
+
+等窗口出现 `Application startup complete` 和 `Running on local URL` 后再打开 `http://127.0.0.1:7860`。第一次提问可能有 30 到 40 秒冷启动，演示前先问一句“什么是栈？”预热。
+
+### 首次配置（新克隆仓库时）
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env      # 填入自己的 API Key 与数据库密码
+.\venv\Scripts\python.exe scripts\init_db.py
+```
+
+### 复现评测
+
+```powershell
+.\venv\Scripts\python.exe eval\evaluate.py eval\eval_200.json                 # 五组消融（约 30 分钟）
+.\venv\Scripts\python.exe eval\rejection_check.py eval\eval_200.json          # 拒答实测（线上同口径）
+.\venv\Scripts\python.exe eval\citation_check.py 30 --set=eval\eval_200.json  # 引用抽检（句级复核）
+.\venv\Scripts\python.exe eval\ragas_eval.py 30 --set=eval\eval_200.json      # RAGAS 忠实度抽样
+.\venv\Scripts\python.exe eval\leakage_test.py                                # 100 条诱导题
+.\venv\Scripts\python.exe scripts\cost_report.py 20                           # token 用量 / 成本
+```
+
 ## 目录结构
 
 ```
@@ -22,6 +79,7 @@ ai-edu-rag/
 ├── resources/kg/kg.json  # 轻量课程知识图谱（概念 + 前置知识点）
 ├── eval/                 # 评测集、五组消融、拒答/引用/RAGAS/诱导题脚本与报告
 ├── tests/                # 单元 / 接口 / 检索测试（84 项，核心包覆盖率 84%）
+├── start.bat             # 本机一键启动：后端 8000 + 界面 7860
 └── data/                 # 本地课程语料与日志（不入库）
 ```
 
@@ -69,32 +127,6 @@ ai-edu-rag/
 | 产业项目 | fastapi/full-stack-fastapi-template（MIT） | 26 |
 
 语料原文不入仓库，按 `scripts/build_corpus.py`、`scripts/fetch_python_tutorial.py` 本地构建后可复现。
-
-## 本地运行
-
-要求 Python 3.11、PostgreSQL 16 + pgvector。
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-
-copy .env.example .env      # 填入自己的 API Key 与数据库密码
-venv\Scripts\python scripts\init_db.py
-venv\Scripts\python -m uvicorn app.main:app --reload     # 接口文档 http://127.0.0.1:8000/docs
-venv\Scripts\python -m app.gradio_app                    # 界面 http://127.0.0.1:7860
-```
-
-复现评测：
-
-```bash
-venv\Scripts\python eval\evaluate.py eval\eval_200.json                 # 五组消融（约 30 分钟）
-venv\Scripts\python eval\rejection_check.py eval\eval_200.json          # 拒答实测（线上同口径）
-venv\Scripts\python eval\citation_check.py 30 --set=eval\eval_200.json  # 引用抽检（句级复核）
-venv\Scripts\python eval\ragas_eval.py 30 --set=eval\eval_200.json      # RAGAS 忠实度抽样
-venv\Scripts\python eval\leakage_test.py                                # 100 条诱导题
-venv\Scripts\python scripts\cost_report.py 20                           # token 用量 / 成本
-```
 
 ## AI 辅助使用说明
 
