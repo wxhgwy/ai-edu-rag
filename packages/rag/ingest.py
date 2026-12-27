@@ -1,6 +1,7 @@
 """入库流水线：解析 → 切分 → 向量化 → 写入 pgvector，支持增量更新。
 
 - 增量：按文件路径 + SHA256 哈希比对，未变化跳过；变化则删除旧 chunk 重算。
+- 换模型：chunk 记录 embed_model / embed_version，与当前模型不一致时即使文件未变也会重算。
 - 可重复执行：脚本从空库到有数据、以及数据已存在时都能安全运行。
 """
 import hashlib
@@ -30,26 +31,31 @@ def file_sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def _existing_hash(db, path_str: str) -> str | None:
-    meta = db.scalar(
+def _existing_meta(db, path_str: str) -> dict | None:
+    return db.scalar(
         select(Chunk.meta)
         .where(Chunk.meta["path"].astext == path_str)
         .order_by(Chunk.id.desc())
         .limit(1)
     )
-    return meta.get("hash") if meta else None
 
 
 def ingest_file(
     path: str | Path, course: str, force: bool = False, extra_meta: dict | None = None
 ) -> tuple[int, bool]:
-    """入库单个文件，返回 (chunk 数, 是否更新)。未变化时返回 (0, False)。"""
+    """入库单个文件，返回 (chunk 数, 是否更新)。未变化且向量模型未变时返回 (0, False)。"""
     path = Path(path).resolve()      # 统一绝对路径，避免相对/绝对混用导致重复入库
     path_str = str(path)
     digest = file_sha256(path)
 
     with SessionLocal() as db:
-        if not force and _existing_hash(db, path_str) == digest:
+        old = _existing_meta(db, path_str) or {}
+        same_content = old.get("hash") == digest
+        same_model = (
+            old.get("embed_model") == EMBED_MODEL_NAME
+            and old.get("embed_version") == EMBED_MODEL_VERSION
+        )
+        if not force and same_content and same_model:
             return 0, False
         db.execute(delete(Chunk).where(Chunk.meta["path"].astext == path_str))
         db.commit()
@@ -84,7 +90,7 @@ def ingest_file(
 
 
 def ingest_directory(
-    directory: str | Path, course: str, extra_meta: dict | None = None
+    directory: str | Path, course: str, extra_meta: dict | None = None, force: bool = False
 ) -> dict:
     """入库目录下全部支持的文件，返回 {文件名: (chunk 数, 是否更新)}。"""
     directory = Path(directory)
@@ -95,7 +101,7 @@ def ingest_directory(
         if p.suffix.lower() not in SUPPORTED_SUFFIXES:
             continue
         try:
-            result[p.name] = ingest_file(p, course, extra_meta=extra_meta)
+            result[p.name] = ingest_file(p, course, force=force, extra_meta=extra_meta)
         except Exception as exc:  # noqa: BLE001  单文件失败不中断整批
             result[p.name] = (f"ERROR: {exc}", False)
     return result

@@ -68,6 +68,7 @@ Copy-Item .env.example .env      # 填入自己的 API Key 与数据库密码
 ```powershell
 .\check.bat                                         # 等价于 make check：pytest + 核心包覆盖率（102 项，85%）
 .\venv\Scripts\python.exe scripts\backfill_meta.py  # 回填 chunks.meta 的 page 与 kp_code（不重算向量）
+.\venv\Scripts\python.exe scripts\ingest_corpus.py --force  # 强制全量重算向量（更换向量模型或版本后使用）
 .\venv\Scripts\python.exe scripts\build_answer_keys.py  # 生成 eval/eval_answer_keys.json（200 题答案要点）
 ```
 
@@ -109,7 +110,7 @@ ai-edu-rag/
 - [x] Gradio 学生端 / 导师端界面
 - [x] 学生端点赞/点踩反馈（`POST /feedback`、`GET /feedback`，记录追加写入 `data/feedback.jsonl`，导师端可查看最近 50 条与点赞/点踩计数）
 - [x] 导师端知识库管理（`GET /kb/stats`、`GET /kb/documents`、`DELETE /kb/documents?source_file=`、`POST /kb/reindex`：文档清单与统计、按文档删除分块并重建 BM25 索引）
-- [x] 入库元数据补齐 `page`（页码/幻灯片页）与 `kp_code`（按课程知识图谱映射的知识点代码）；向量记录模型名与版本（`embed_model=bge-m3`、`embed_version=master`）
+- [x] 入库元数据补齐 `page`（页码/幻灯片页）与 `kp_code`（按课程知识图谱映射的知识点代码）；向量记录模型名与版本（`embed_model=bge-m3`、`embed_version=master`），模型或版本变化时入库自动重算，也可用 `scripts/ingest_corpus.py --force` 全量重算
 - [x] 考试时段开关持久化（`data/exam_windows.json`、`GET/PUT /guard/exam`、`POST /guard/exam/clear`）与导师端界面设置/清除入口
 - [x] 评测集答案要点与标准出处参考（`eval/eval_answer_keys.json`：200 题，170 有依据 + 30 拒答）
 - [x] 工程检查入口 `Makefile` 与 `check.bat`（pytest + `--cov=packages`）

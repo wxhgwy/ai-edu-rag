@@ -1,7 +1,7 @@
 """批量入库 data/raw 下各课程文档，带来源/协议/版本元数据。
 
-用法：python scripts/ingest_corpus.py [课程名]
-不传参数则入库 CORPUS 中全部已配置课程。
+用法：python scripts/ingest_corpus.py [课程名 ...] [--force]
+不传课程名则入库 CORPUS 中全部已配置课程；--force 强制全部重算（如更换向量模型后）。
 """
 import sys
 from pathlib import Path
@@ -39,13 +39,13 @@ CORPUS: dict[str, dict] = {
 }
 
 
-def run(course: str) -> None:
+def run(course: str, force: bool = False) -> None:
     meta = CORPUS[course]
     d = RAW / course
     if not d.exists():
         print(f"跳过（目录不存在）：{d}")
         return
-    result = ingest_directory(d, course, extra_meta=meta)
+    result = ingest_directory(d, course, extra_meta=meta, force=force)
     docs = len(result)
     chunks = 0
     updated = 0
@@ -61,9 +61,11 @@ def run(course: str) -> None:
 
 
 if __name__ == "__main__":
-    targets = sys.argv[1:] or list(CORPUS)
+    args = sys.argv[1:]
+    force = "--force" in args
+    targets = [a for a in args if a != "--force"] or list(CORPUS)
     for t in targets:
         if t not in CORPUS:
             print(f"未配置课程：{t}")
             continue
-        run(t)
+        run(t, force=force)

@@ -5,7 +5,7 @@
 """
 from pathlib import Path
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, text
 
 from packages.common.database import SessionLocal
 from packages.rag.ingest import ingest_file
@@ -52,6 +52,27 @@ def test_reingest_same_file_no_duplicate():
         assert updated2 is False
         assert n2 == 0
         assert _chunk_count(f) == count1, "未改动文件重复入库，产生重复 chunk"
+
+        # 文件未变但向量模型版本变了，必须重算而不是跳过
+        with SessionLocal() as db:
+            db.execute(
+                text(
+                    "update chunks set meta = jsonb_set(meta, '{embed_model}', '\"old-model\"') "
+                    "where meta->>'path' = :p"
+                ),
+                {"p": str(f.resolve())},
+            )
+            db.commit()
+        n3, updated3 = ingest_file(f, COURSE)
+        assert updated3 is True
+        assert n3 == count1
+        with SessionLocal() as db:
+            models = db.execute(
+                text("select distinct meta->>'embed_model' from chunks where meta->>'path' = :p"),
+                {"p": str(f.resolve())},
+            ).scalars().all()
+        assert models != ["old-model"]
+        assert _chunk_count(f) == count1
     finally:
         _cleanup(f)
         if f.exists():
