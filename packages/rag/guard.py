@@ -5,7 +5,9 @@
 """
 from datetime import datetime
 
-# 考试时段配置表：[(开始时间, 结束时间)]，由导师端后续维护；空表示无考试
+from packages.rag.exam_store import active_now
+
+# 进程内考试时段配置表：[(开始时间, 结束时间)]，用于测试/临时覆盖；持久化配置见 exam_store.py
 EXAM_WINDOWS: list[tuple[datetime, datetime]] = []
 
 
@@ -16,9 +18,14 @@ def set_exam_windows(windows: list[tuple[datetime, datetime]]) -> None:
 
 
 def is_exam_time(now: datetime | None = None) -> bool:
-    """判断当前是否处于考试时段。"""
+    """判断当前是否处于考试时段：进程内配置或持久化配置（导师端设置）任一命中即关闭。"""
     now = now or datetime.now()
-    return any(start <= now <= end for start, end in EXAM_WINDOWS)
+    if any(start <= now <= end for start, end in EXAM_WINDOWS):
+        return True
+    try:
+        return active_now(now)
+    except OSError:
+        return False
 
 
 def build_homework_prompt(question: str, chunks: list[dict], level: int = 1) -> str:

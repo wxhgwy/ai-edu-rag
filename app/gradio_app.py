@@ -12,6 +12,7 @@
 """
 import html
 import os
+from datetime import datetime, timedelta
 
 import gradio as gr
 import pandas as pd
@@ -22,7 +23,9 @@ from packages.common.database import SessionLocal
 from packages.llm.usage import estimate_cost, get_ledger
 from packages.rag.ask import answer_stream
 from packages.rag.backfill import backfill_ticket
+from packages.rag.exam_store import load_windows, save_windows
 from packages.rag.feedback import feedback_stats, list_feedback, save_feedback
+from packages.rag.guard import is_exam_time, set_exam_windows
 from packages.rag.kb_admin import delete_document, kb_stats, list_documents, rebuild_index
 from packages.rag.models import Ticket
 
@@ -104,6 +107,8 @@ def ask_ui(question: str, scene_label: str, hint_level: int):
                     status_md = f"⚠️ 知识库中没有可靠依据，已自动转为导师工单 **#{ev['ticket_id']}**。"
                 else:
                     status_md = "⚠️ 该问题已被护栏拦截（考试期间关闭 / 诱导请求 / 越界）。"
+            elif ev.get("clarify"):
+                status_md = "ℹ️ 问题信息不足，先向你确认一下。"
             else:
                 cites = [{**c, "index": i + 1} for i, c in enumerate(ev.get("citations") or [])]
                 refs_md = _fmt_refs(cites)
@@ -216,6 +221,43 @@ def do_backfill(choice: str | None) -> str:
         return f"回灌失败：{exc}"
 
 
+# ---------------------- 考试时段开关（教学护栏） ----------------------
+def _parse_local_dt(text: str) -> datetime:
+    text = (text or "").strip()
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M"):
+        try:
+            return datetime.strptime(text, fmt)
+        except ValueError:
+            continue
+    return datetime.fromisoformat(text)
+
+
+def exam_snapshot_md() -> str:
+    """显示当前考试开关状态与已配置时段。"""
+    wins = load_windows()
+    state = "**已关闭问答（考试时段）**" if is_exam_time() else "开放中"
+    rows = "；".join(f"{s.strftime('%m-%d %H:%M')} 至 {e.strftime('%m-%d %H:%M')}" for s, e in wins) or "（未设置）"
+    return f"当前状态：{state}\n\n考试时段：{rows}"
+
+
+def set_exam_ui(start_text: str, end_text: str) -> str:
+    """导师端设置一个考试时段并持久化，立即生效。"""
+    try:
+        start, end = _parse_local_dt(start_text), _parse_local_dt(end_text)
+        saved = save_windows([(start, end)])
+        set_exam_windows([(_parse_local_dt(w["start"]), _parse_local_dt(w["end"])) for w in saved])
+    except Exception as exc:  # noqa: BLE001 界面直接提示错误
+        return f"设置失败：{exc}"
+    return f"已设置考试时段：{saved[0]['start']} 至 {saved[0]['end']}，考试期间学生端问答将关闭。"
+
+
+def clear_exam_ui() -> str:
+    """清除考试时段，恢复问答。"""
+    save_windows([])
+    set_exam_windows([])
+    return "已清除考试时段，问答恢复开放。"
+
+
 # ---------------------- 知识库管理 ----------------------
 def _kb_snapshot():
     """知识库现状 + 文档清单 + 下拉选项。"""
@@ -283,7 +325,7 @@ def build_ui() -> gr.Blocks:
                 with gr.Row():
                     scene = gr.Radio(list(SCENE_LABEL), value="概念答疑", label="场景")
                     hint = gr.Slider(1, 3, value=1, step=1, label="作业提示等级（仅作业求解）")
-                question = gr.Textbox(label="你的问题", lines=2, placeholder="例如：三次握手为什么需要三次？")
+                question = gr.Textbox(label="你的问题", lines=2, placeholder="例如：TCP 三次握手的过程是怎样的？")
                 ask_btn = gr.Button("提问", variant="primary")
                 status_md = gr.Markdown()
                 with gr.Row():
@@ -326,7 +368,32 @@ def build_ui() -> gr.Blocks:
                 ticket_pick.change(show_ticket, inputs=[ticket_pick], outputs=[detail_md])
                 submit_btn.click(submit_answer, inputs=[ticket_pick, answer_box], outputs=[result_md])
                 backfill_btn.click(do_backfill, inputs=[ticket_pick], outputs=[result_md])
+
+                gr.Markdown("---")
+                gr.Markdown("### 考试时段开关（教学护栏）")
+                exam_status_md = gr.Markdown(exam_snapshot_md())
+                _now = datetime.now()
+                with gr.Row():
+                    exam_start = gr.Textbox(
+                        label="开始时间（YYYY-MM-DD HH:MM）",
+                        value=_now.strftime("%Y-%m-%d %H:%M"),
+                    )
+                    exam_end = gr.Textbox(
+                        label="结束时间（YYYY-MM-DD HH:MM）",
+                        value=(_now + timedelta(hours=2)).strftime("%Y-%m-%d %H:%M"),
+                    )
+                with gr.Row():
+                    exam_set_btn = gr.Button("设置考试时段（对考生关闭问答）", variant="stop")
+                    exam_clear_btn = gr.Button("清除考试时段（恢复开放）")
+                exam_msg_md = gr.Markdown()
+                exam_set_btn.click(set_exam_ui, inputs=[exam_start, exam_end], outputs=[exam_msg_md]).then(
+                    exam_snapshot_md, outputs=[exam_status_md]
+                )
+                exam_clear_btn.click(clear_exam_ui, outputs=[exam_msg_md]).then(
+                    exam_snapshot_md, outputs=[exam_status_md]
+                )
                 demo.load(refresh_tickets, inputs=[status_filter], outputs=[ticket_pick, ticket_df, detail_md])
+                demo.load(exam_snapshot_md, outputs=[exam_status_md])
 
             with gr.Tab("知识库管理"):
                 kb_stats_md = gr.Markdown("点击「刷新清单」查看知识库现状。")

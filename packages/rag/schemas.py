@@ -55,3 +55,4 @@ class AskResponse(BaseModel):
     rejected: bool
     ticket_id: int | None = None
     low_support: list[str] = Field(default_factory=list, description="低支撑句子，界面可标黄提示")
+    clarify: bool = Field(default=False, description="是否为信息不足时的澄清追问")

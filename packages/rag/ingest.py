@@ -15,8 +15,9 @@ from packages.rag.embed import (
     EMBED_MODEL_VERSION,
     get_embedder,
 )
+from packages.rag.kg_meta import concepts_for_chunk
 from packages.rag.models import Chunk
-from packages.rag.parser import parse_file
+from packages.rag.parser import SUPPORTED_SUFFIXES, parse_file_pages
 
 RAW_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "raw"
 
@@ -53,19 +54,23 @@ def ingest_file(
         db.execute(delete(Chunk).where(Chunk.meta["path"].astext == path_str))
         db.commit()
 
-    text = parse_file(path)
-    chunk_texts = split_text(text)
-    if not chunk_texts:
+    entries: list[tuple[int, str]] = []
+    for page_no, page_text in parse_file_pages(path):
+        for content in split_text(page_text):
+            entries.append((page_no, content))
+    if not entries:
         return 0, False
 
-    vecs = get_embedder().encode(chunk_texts)
+    vecs = get_embedder().encode([content for _, content in entries])
 
     with SessionLocal() as db:
-        for content, vec in zip(chunk_texts, vecs):
+        for (page_no, content), vec in zip(entries, vecs):
             meta = {
                 "path": path_str,
                 "source_file": path.name,
                 "course": course,
+                "page": page_no,
+                "kp_code": concepts_for_chunk(path.name, content),
                 "hash": digest,
                 "embed_model": EMBED_MODEL_NAME,
                 "embed_version": EMBED_MODEL_VERSION,
@@ -75,7 +80,7 @@ def ingest_file(
             db.add(Chunk(content=content, meta=meta, embedding=vec))
         db.commit()
 
-    return len(chunk_texts), True
+    return len(entries), True
 
 
 def ingest_directory(
@@ -87,7 +92,7 @@ def ingest_directory(
     for p in sorted(directory.iterdir()):
         if not p.is_file():
             continue
-        if p.suffix.lower() not in {".pdf", ".docx", ".md", ".txt", ".py", ".rst"}:
+        if p.suffix.lower() not in SUPPORTED_SUFFIXES:
             continue
         try:
             result[p.name] = ingest_file(p, course, extra_meta=extra_meta)

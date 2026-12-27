@@ -41,6 +41,7 @@ class Settings(BaseSettings):
     rag_check_support: bool = True
     rag_support_threshold: float = 0.65
     rag_course_filter: bool = True       # 识别出课程时只在本课程内检索，防跨课程同名词误召回
+    rag_clarify_enabled: bool = True     # 明显信息不足的短问题先追问澄清（不检索、不调模型）
     # 思考型模型（如 deepseek-v4.1-flash）会先吐一段 reasoning_content，实测把首字延迟从 ~3s 拉到 4~38s。
     # 打开此开关时传 enable_thinking=False 关闭思考；换成不支持该参数的服务（如本地 Ollama）时置为 false。
     llm_disable_thinking: bool = True

@@ -5,7 +5,7 @@
 """
 import re
 
-from packages.agents.asking import detect_course
+from packages.agents.asking import clarify, detect_course, should_clarify_for_ask
 from packages.common.config import get_settings
 from packages.common.database import SessionLocal
 from packages.llm.client import get_llm_client
@@ -87,6 +87,16 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
         return {"answer": REFUSE_REPLY, "citations": [], "rejected": True, "ticket_id": None}
 
     settings = get_settings()
+    # 信息明显不足的短问题：先追问澄清，不检索、不调模型
+    if settings.rag_clarify_enabled and should_clarify_for_ask(question):
+        return {
+            "answer": clarify(question)["question"],
+            "citations": [],
+            "rejected": False,
+            "ticket_id": None,
+            "low_support": [],
+            "clarify": True,
+        }
     course = detect_course(question) if settings.rag_course_filter else None
     results = hybrid_search(question, top_k=top_k, rerank=settings.rag_rerank, course=course)
 
@@ -162,6 +172,12 @@ def answer_stream(question: str, scene: str = "concept", top_k: int = 5, hint_le
         return
 
     settings = get_settings()
+    if settings.rag_clarify_enabled and should_clarify_for_ask(question):
+        reply = clarify(question)["question"]
+        yield {"type": "meta", "citations": [], "rejected": False, "clarify": True}
+        yield {"type": "delta", "text": reply}
+        yield {"type": "done", "answer": reply, "citations": [], "low_support": [], "clarify": True}
+        return
     course = detect_course(question) if settings.rag_course_filter else None
     results = hybrid_search(question, top_k=top_k, rerank=settings.rag_rerank, course=course)
     top_score = max((r.get("vec_score", 0.0) for r in results), default=0.0)

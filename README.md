@@ -38,7 +38,7 @@ cd "D:\23524\毕业设计\豆包学习计划\ai-edu-rag"
 & "D:\23524\毕业设计\豆包学习计划\venv\Scripts\python.exe" -m app.gradio_app
 ```
 
-等窗口出现 `Application startup complete` 和 `Running on local URL` 后再打开 `http://127.0.0.1:7860`。第一次提问可能有 30 到 40 秒冷启动，演示前先问一句“什么是栈？”预热。
+等窗口出现 `Application startup complete` 和 `Running on local URL` 后再打开 `http://127.0.0.1:7860`。第一次提问可能有 20 到 40 秒冷启动，演示前先问一句“栈和队列的区别是什么？”预热。
 
 ### 首次配置（新克隆仓库时）
 
@@ -61,14 +61,21 @@ Copy-Item .env.example .env      # 填入自己的 API Key 与数据库密码
 .\venv\Scripts\python.exe scripts\cost_report.py 20                           # token 用量 / 成本
 ```
 
+### 测试与数据补充脚本
+
+```powershell
+.\check.bat                                         # 等价于 make check：pytest + 核心包覆盖率（102 项，85%）
+.\venv\Scripts\python.exe scripts\backfill_meta.py  # 回填 chunks.meta 的 page 与 kp_code（不重算向量）
+.\venv\Scripts\python.exe scripts\build_answer_keys.py  # 生成 eval/eval_answer_keys.json（200 题答案要点）
+```
+
 ## 目录结构
 
 ```
 ai-edu-rag/
 ├── app/                  # 服务入口与界面
 │   ├── main.py           # FastAPI 入口，挂载 /health 与各模块路由
-│   ├── gradio_app.py     # Gradio 三标签页界面：学生端问答 + 导师端工单处理 + 知识库管理
-│   └── routers/          # 阶段练习（第 1 周内存版）
+│   └── gradio_app.py     # Gradio 三标签页界面：学生端问答 + 导师端工单处理 + 知识库管理
 ├── packages/
 │   ├── common/           # 配置读取、数据库引擎与会话
 │   ├── llm/              # 统一大模型调用层（OpenAI 兼容）+ token 用量账本
@@ -77,17 +84,18 @@ ai-edu-rag/
 │   └── agents/           # 追问引擎、教学流程
 ├── scripts/              # 建库、建语料、入库、延迟/成本打点等脚本
 ├── resources/kg/kg.json  # 轻量课程知识图谱（概念 + 前置知识点）
-├── eval/                 # 评测集、五组消融、拒答/引用/RAGAS/诱导题脚本与报告
-├── tests/                # 单元 / 接口 / 检索测试（84 项，核心包覆盖率 84%）
+├── eval/                 # 评测集、五组消融、拒答/引用/RAGAS/诱导题脚本与报告、答案要点
+├── tests/                # 单元 / 接口 / 检索测试（22 个文件，102 项，核心包覆盖率 85%）
 ├── start.bat             # 本机一键启动：后端 8000 + 界面 7860
-└── data/                 # 本地课程语料与日志（不入库）
+├── check.bat / Makefile  # make check 等价入口：pytest + 覆盖率
+└── data/                 # 本地课程语料、日志与考试时段配置（不入库）
 ```
 
 ## 功能进度
 
 - [x] FastAPI 工程底座、配置分层、健康检查
 - [x] 转导师工单表与接口骨架
-- [x] 文档入库（PDF / Word / Markdown / TXT / PY，含增量更新与去重）
+- [x] 文档入库（PDF / Word / PPT / Markdown / TXT / PY / RST / Jupyter Notebook 八类后缀，含增量更新与去重）
 - [x] 混合检索（向量 + BM25 + 带权 RRF，可选重排）
 - [x] 无依据拒答与工单闭环（拒答判据 = Top-5 最高向量余弦 < 0.57；200 卷 30 道拒答题拒答 28、有依据题误拒 1/170）
 - [x] 导师作答回灌知识库
@@ -99,7 +107,13 @@ ai-edu-rag/
 - [x] Gradio 学生端 / 导师端界面
 - [x] 学生端点赞/点踩反馈（`POST /feedback`、`GET /feedback`，记录追加写入 `data/feedback.jsonl`，导师端可查看最近 50 条与点赞/点踩计数）
 - [x] 导师端知识库管理（`GET /kb/stats`、`GET /kb/documents`、`DELETE /kb/documents?source_file=`、`POST /kb/reindex`：文档清单与统计、按文档删除分块并重建 BM25 索引）
-- [x] 引用原文定位（`GET /kb/source?chunk_id=`：学生端点击引用编号在新标签页打开原始 Markdown 并高亮对应文本块；语料无页码，定位到来源文件与文本块）
+- [x] 文档解析覆盖 PDF / Word / PPT / Markdown / TXT / PY / RST / Jupyter 笔记本（PDF 用 pypdf 按页抽取，Word 用 python-docx，PPT 用 python-pptx；保留表格文本）
+- [x] 入库元数据补齐 `page`（页码/幻灯片页）与 `kp_code`（按课程知识图谱映射的知识点代码）；向量记录模型名与版本（`embed_model=bge-m3`、`embed_version=master`）
+- [x] 考试时段开关持久化（`data/exam_windows.json`、`GET/PUT /guard/exam`、`POST /guard/exam/clear`）与导师端界面设置/清除入口
+- [x] 追问引擎接入问答主链路：去标点后 ≤8 字且信息不足的问题先追问澄清，不检索、不调模型（200 条检索评测集零触发，不改变既有指标）
+- [x] 评测集答案要点与标准出处参考（`eval/eval_answer_keys.json`：200 题，170 有依据 + 30 拒答）
+- [x] 工程检查入口 `Makefile` 与 `check.bat`（pytest + `--cov=packages`）
+- [x] 引用原文定位（`GET /kb/source?chunk_id=`：学生端点击引用编号在新标签页打开原始 Markdown 并高亮对应文本块；页面显示页码与知识点代码；语料无页码时定位到来源文件与文本块）
 
 ## 实测结果（200 条检索评测集：170 条有出处 + 30 条拒答）
 

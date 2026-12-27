@@ -114,3 +114,18 @@ def clarify(question: str) -> dict:
     missing = detect_missing(question)
     reply = build_clarifying_question(question, missing)
     return {"need_clarify": bool(reply), "question": reply, "missing": missing}
+
+
+_ASK_PUNCT = re.compile(r"[\s，。？！、,.?!;:：\"'“”‘’（）()【】\[\]]+")
+
+
+def should_clarify_for_ask(question: str, max_len: int = 8) -> bool:
+    """问答主链路的保守追问判据：去掉空白标点后不超过 8 字且缺少关键信息才先澄清。
+
+    评测集中的完整问题最短为 10 字，此规则不改变现有检索与拒答指标；
+    只拦截“时间复杂度”“帮我看看”“这个报错怎么办”这类明显信息不足的短问题。
+    """
+    clean = _ASK_PUNCT.sub("", question or "")
+    if not clean or len(clean) > max_len:
+        return False
+    return clarify(question)["need_clarify"]

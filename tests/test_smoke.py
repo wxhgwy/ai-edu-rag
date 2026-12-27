@@ -10,4 +10,7 @@ def test_core_routes_registered() -> None:
     paths = set(app.openapi()["paths"])
     assert "/health" in paths
     assert "/tickets" in paths
-    assert "/practice/hello" in paths
+    assert "/ask" in paths
+    assert "/kb/stats" in paths
+    assert "/guard/exam" in paths
+    assert "/practice/hello" not in paths

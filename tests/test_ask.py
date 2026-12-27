@@ -59,7 +59,8 @@ def test_answer_rejects_on_low_score(monkeypatch):
         lambda q, top_k=5, rerank=True, course=None: [{"id": 1, "content": "x", "meta": {}, "score": 0.1}],
     )
     monkeypatch.setattr(ask_mod, "_create_ticket", lambda q, s: 123)
-    r = ask_mod.answer("知识库外的问题", scene="concept")
+    # 用超过 8 字的完整问题，避免先命中信息不足追问分支
+    r = ask_mod.answer("请告诉我一个知识库之外问题的答案", scene="concept")
     assert r["rejected"] is True
     assert r["ticket_id"] == 123
     assert "没有找到" in r["answer"]

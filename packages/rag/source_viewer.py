@@ -100,7 +100,12 @@ def render_source_view(chunk_id: int, raw_dir: Path | None = None) -> str:
     source_file = meta.get("source_file", "") or "未命名来源"
     course = meta.get("course", "") or "未分类"
     path_str = meta.get("path", "") or ""
-    header_meta = f"课程：{course} ｜ 来源文件：{source_file} ｜ 文本块 #{chunk_id}"
+    page = meta.get("page")
+    kp = meta.get("kp_code") or []
+    header_meta = (
+        f"课程：{course} ｜ 来源文件：{source_file} ｜ 页码：{page if page is not None else '—'} ｜ "
+        f"知识点：{', '.join(kp) if kp else '—'} ｜ 文本块 #{chunk_id}"
+    )
     base_note = "语料为 Markdown 文档，无固定页码；高亮处为该引用对应的原文文本块。"
 
     if path_str.startswith("ticket://"):

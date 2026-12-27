@@ -13,7 +13,7 @@
 | 计算机网络 | [cworld1/cn-learning](https://github.com/cworld1/cn-learning) | GPL 3.0 + CC BY-NC-SA 4.0 | 按 TCP/IP 分层组织的完整课程笔记，中英对照，覆盖应用层到链路层 |
 | 产业项目（Web 后端） | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) | MIT | 官方全栈后端模板，含路由、依赖注入、数据库会话、JWT 鉴权、Alembic 迁移，对应「代码仓库基础文档与注释导入」要求 |
 
-**使用范围说明**：本课题为本科毕业设计，非商业用途，仅本地部署演示与小范围同学试用，符合 CC BY-NC-SA 的非商业条款。语料不外发、不再分发。
+**使用范围说明**：本课题为本科毕业设计，非商业用途，仅本地部署演示与流程演练，符合 CC BY-NC-SA 的非商业条款。语料不外发、不再分发。
 
 > 任务书中的产业项目名为「DAC-3D」（导师内部项目，无公开资料）。本模块以公开后端项目替代其「产业项目」指标，答辩时按此口径说明，未纳入导师项目内容。
 
@@ -59,13 +59,17 @@ python scripts/ingest_corpus.py
 | `path` | 源文件绝对路径（统一 `resolve()`，避免相对/绝对混用导致重复入库） |
 | `source_file` | 文件名 |
 | `course` | 课程 / 项目归属 |
+| `page` | 页码或幻灯片页（现有 Markdown 语料统一记为 1；PDF/PPTX 按页抽取） |
+| `kp_code` | 按 `resources/kg/kg.json` 概念与文件规则映射的知识点代码列表（至多 2 个，未命中为空） |
 | `hash` | 文件 SHA256，增量更新比对依据 |
 | `source` | 来源仓库或站点 |
 | `license` | 许可证 |
 | `doc_version` | 资料版本（分支或文档版本号） |
 | `embed_model` / `embed_version` | 向量模型名与版本，换模型可全量重算 |
 
-实测统计见 [评测与现场测试记录](../../05-评测实验与交付/评测与现场测试记录.md)，本节数字随每次重建更新。
+实测统计见 `05-评测实验与交付/评测与现场测试记录.md`（项目交付目录，不在本仓库），评测明细见 `eval/*.json`，本节数字随每次重建更新。
+
+新入库的文档由 `packages/rag/ingest.py` 自动写入 `page` 与 `kp_code`；此前已入库的旧数据可执行 `venv\Scripts\python scripts\backfill_meta.py` 回填，不重算向量：当前 1779 块均有 `page`，1755 块有 `kp_code`（24 块未命中概念别名）。
 
 ## 五、增量更新
 

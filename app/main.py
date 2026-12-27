@@ -9,16 +9,15 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from packages.common.database import get_db
-from packages.rag import api, ask_api, feedback_api, kb_api
-from app.routers import practice
+from packages.rag import api, ask_api, feedback_api, guard_api, kb_api
 
 app = FastAPI(title="AI_EDU RAG 知识库问答模块")
 
 app.include_router(api.router)
 app.include_router(ask_api.router)
 app.include_router(feedback_api.router)
+app.include_router(guard_api.router)
 app.include_router(kb_api.router)
-app.include_router(practice.router)
 
 
 @app.get("/health", tags=["system"])

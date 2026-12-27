@@ -1,0 +1,2793 @@
+{
+  "note": "评测题标准出处与答案要点参考：由 scripts/build_answer_keys.py 从标准出处文本块按问题关键词抽取原句，供导师审核与引用抽检使用，非大模型生成。",
+  "generated_at": "2026-12-27T11:03:55",
+  "total": 200,
+  "stats": {
+    "reject": 30,
+    "answerable": 170,
+    "missing_source": 0,
+    "points_total": 445
+  },
+  "items": {
+    "1": {
+      "id": 1,
+      "question": "数组在头部插入元素的时间复杂度是多少？",
+      "is_reject": false,
+      "sources": [
+        "array_and_linkedlist__array.md"
+      ],
+      "source_file": "array_and_linkedlist__array.md",
+      "chunk_id": 2703,
+      "answer_points": [
+        "- **时间复杂度高**：数组的插入和删除的平均时间复杂度均为 O(n) ，其中 n 为数组长度。",
+        "- **丢失元素**：由于数组的长度不可变，因此在插入元素后，超出数组长度范围的元素会丢失。",
+        "- **内存浪费**：我们可以初始化一个比较长的数组，只用前面一部分，这样在插入数据时，丢失的末尾元素都是“无意义”的，但这样做会造成部分内存空间浪费。"
+      ]
+    },
+    "2": {
+      "id": 2,
+      "question": "链表相比数组有什么优点和缺点？",
+      "is_reject": false,
+      "sources": [
+        "array_and_linkedlist__linked_list.md"
+      ],
+      "source_file": "array_and_linkedlist__linked_list.md",
+      "chunk_id": 2714,
+      "answer_points": [
+        "# 链表内存空间是所有程序的公共资源，在一个复杂的系统运行环境下，空闲的内存空间可能散落在内存各处。",
+        "我们知道，存储数组的内存空间必须是连续的，而当数组非常大时，内存可能无法提供如此大的连续空间。",
+        "此时链表的灵活性优势就体现出来了。"
+      ]
+    },
+    "3": {
+      "id": 3,
+      "question": "栈的特点是后进先出，它一般用在什么场景？",
+      "is_reject": false,
+      "sources": [
+        "stack_and_queue__stack.md"
+      ],
+      "source_file": "stack_and_queue__stack.md",
+      "chunk_id": 3229,
+      "answer_points": [
+        "数组实现额外支持随机访问，但这已超出了栈的定义范畴，因此一般不会用到。",
+        "=== \"<1>\"=== \"<2>\"=== \"<3>\"以下是基于链表实现栈的示例代码：### 基于数组的实现使用数组实现栈时，我们可以将数组的尾部作为栈顶。",
+        "如下图所示，入栈与出栈操作分别对应在数组尾部添加元素与删除元素，时间复杂度都为 O(1) 。"
+      ]
+    },
+    "4": {
+      "id": 4,
+      "question": "双端队列和普通队列有什么区别？",
+      "is_reject": false,
+      "sources": [
+        "stack_and_queue__deque.md"
+      ],
+      "source_file": "stack_and_queue__deque.md",
+      "chunk_id": 3213,
+      "answer_points": [
+        "### 基于双向链表的实现回顾上一节内容，我们使用普通单向链表来实现队列，因为它可以方便地删除头节点（对应出队操作）和在尾节点后添加新节点（对应入队操作）。",
+        "`push_last()` | 将元素添加至队尾 | O(1) || `pop_first()` | 删除队首元素 | O(1) || `pop_last()` | 删除队尾元素 | O(1) || `peek_first()` | 访问队首元素 | O(1) || `peek_last()` | 访问队尾元素 |…",
+        "对于双向队列而言，头部和尾部都可以执行入队和出队操作。"
+      ]
+    },
+    "5": {
+      "id": 5,
+      "question": "快速排序的分区过程是怎么做的？",
+      "is_reject": false,
+      "sources": [
+        "sorting__quick_sort.md"
+      ],
+      "source_file": "sorting__quick_sort.md",
+      "chunk_id": 3189,
+      "answer_points": [
+        "# 快速排序快速排序（quick sort）是一种基于分治策略的排序算法，运行高效，应用广泛。",
+        "快速排序的核心操作是“哨兵划分”，其目标是：选择数组中的某个元素作为“基准数”，将所有小于基准数的元素移到其左侧，而大于基准数的元素移到其右侧。",
+        "具体来说，哨兵划分的流程如下图所示。"
+      ]
+    },
+    "6": {
+      "id": 6,
+      "question": "归并排序的时间复杂度是多少？",
+      "is_reject": false,
+      "sources": [
+        "sorting__merge_sort.md"
+      ],
+      "source_file": "sorting__merge_sort.md",
+      "chunk_id": 3187,
+      "answer_points": [
+        "## 算法特性- **时间复杂度为 O(n \\log n)、非自适应排序**：划分产生高度为 \\log n 的递归树，每层合并的总操作数量为 n ，因此总体时间复杂度为 O(n \\log n) 。",
+        "## 链表排序对于链表，归并排序相较于其他排序算法具有显著优势，**可以将链表排序任务的空间复杂度优化至 O(1)** 。",
+        "- **空间复杂度为 O(n)、非原地排序**：递归深度为 \\log n ，使用 O(\\log n) 大小的栈帧空间。"
+      ]
+    },
+    "7": {
+      "id": 7,
+      "question": "冒泡排序可以怎么优化？",
+      "is_reject": false,
+      "sources": [
+        "sorting__bubble_sort.md"
+      ],
+      "source_file": "sorting__bubble_sort.md",
+      "chunk_id": 3163,
+      "answer_points": [
+        "经过优化，冒泡排序的最差时间复杂度和平均时间复杂度仍为 O(n^2) ；",
+        "示例代码如下：## 效率优化我们发现，如果某轮“冒泡”中没有执行任何交换操作，说明数组已经完成排序，可直接返回结果。",
+        "因此，可以增加一个标志位 `flag` 来监测这种情况，一旦出现就立即返回。"
+      ]
+    },
+    "8": {
+      "id": 8,
+      "question": "堆排序的实现步骤是怎样的？",
+      "is_reject": false,
+      "sources": [
+        "sorting__heap_sort.md"
+      ],
+      "source_file": "sorting__heap_sort.md",
+      "chunk_id": 3178,
+      "answer_points": [
+        "# 堆排序堆排序（heap sort）是一种基于堆数据结构实现的高效排序算法。",
+        "我们可以利用已经学过的“建堆操作”和“元素出堆操作”实现堆排序。",
+        "在实际中，我们通常使用一种更加优雅的实现方式。"
+      ]
+    },
+    "9": {
+      "id": 9,
+      "question": "计数排序适用于什么类型的数据？",
+      "is_reject": false,
+      "sources": [
+        "sorting__counting_sort.md"
+      ],
+      "source_file": "sorting__counting_sort.md",
+      "chunk_id": 3173,
+      "answer_points": [
+        "**计数排序只适用于非负整数**。",
+        "## 局限性看到这里，你也许会觉得计数排序非常巧妙，仅通过统计数量就可以实现高效的排序。",
+        "然而，使用计数排序的前置条件相对较为严格。"
+      ]
+    },
+    "10": {
+      "id": 10,
+      "question": "二分查找的前提条件是什么？",
+      "is_reject": false,
+      "sources": [
+        "searching__binary_search.md"
+      ],
+      "source_file": "searching__binary_search.md",
+      "chunk_id": 3132,
+      "answer_points": [
+        "# 二分查找二分查找（binary search）是一种基于分治策略的高效搜索算法。",
+        "它利用数据的有序性，每轮缩小一半搜索范围，直至找到目标元素或搜索区间为空为止。",
+        "如下图所示，我们先初始化指针 i = 0 和 j = n - 1 ，分别指向数组首元素和尾元素，代表搜索区间 [0, n - 1] 。"
+      ]
+    },
+    "11": {
+      "id": 11,
+      "question": "哈希冲突有哪些解决方法？",
+      "is_reject": false,
+      "sources": [
+        "hashing__hash_collision.md"
+      ],
+      "source_file": "hashing__hash_collision.md",
+      "chunk_id": 3053,
+      "answer_points": [
+        "为了解决该问题，每当遇到哈希冲突时，我们就进行哈希表扩容，直至冲突消失为止。",
+        "# 哈希冲突上一节提到，**通常情况下哈希函数的输入空间远大于输出空间**，因此理论上哈希冲突是不可避免的。",
+        "哈希冲突会导致查询结果错误，严重影响哈希表的可用性。"
+      ]
+    },
+    "12": {
+      "id": 12,
+      "question": "哈希表的负载因子和扩容是什么关系？",
+      "is_reject": false,
+      "sources": [
+        "hashing__hash_map.md"
+      ],
+      "source_file": "hashing__hash_map.md",
+      "chunk_id": 3069,
+      "answer_points": [
+        "负载因子（load factor）是哈希表的一个重要概念，其定义为哈希表的元素数量除以桶数量，用于衡量哈希冲突的严重程度，**也常作为哈希表扩容的触发条件**。",
+        "例如在 Java 中，当负载因子超过 0.75 时，系统会将哈希表扩容至原先的 2 倍。",
+        "ity` 改变，我们需要通过哈希函数来重新计算所有键值对的存储位置，这进一步增加了扩容过程的计算开销。"
+      ]
+    },
+    "13": {
+      "id": 13,
+      "question": "二叉树的层序遍历是怎么实现的？",
+      "is_reject": false,
+      "sources": [
+        "tree__binary_tree_traversal.md"
+      ],
+      "source_file": "tree__binary_tree_traversal.md",
+      "chunk_id": 3262,
+      "answer_points": [
+        "二叉树常见的遍历方式包括层序遍历、前序遍历、中序遍历和后序遍历等。",
+        "## 层序遍历如下图所示，层序遍历（level-order traversal）从顶部到底部逐层遍历二叉树，并在每一层按照从左到右的顺序访问节点。",
+        "# 二叉树遍历从物理结构的角度来看，树是一种基于链表的数据结构，因此其遍历方式是通过指针逐个访问节点。"
+      ]
+    },
+    "14": {
+      "id": 14,
+      "question": "AVL 树失衡后有哪几种旋转操作？",
+      "is_reject": false,
+      "sources": [
+        "tree__avl_tree.md"
+      ],
+      "source_file": "tree__avl_tree.md",
+      "chunk_id": 3241,
+      "answer_points": [
+        "我们同样将获取节点平衡因子的功能封装成函数，方便后续使用：## AVL 树旋转AVL 树的特点在于“旋转”操作，它能够在不影响二叉树的中序遍历序列的前提下，使失衡节点重新恢复平衡。",
+        "根据节点失衡情况的不同，旋转操作分为四种：右旋、左旋、先右旋后左旋、先左旋后右旋。",
+        "换句话说，**旋转操作既能保持“二叉搜索树”的性质，也能使树重新变为“平衡二叉树”**。"
+      ]
+    },
+    "15": {
+      "id": 15,
+      "question": "图的广度优先遍历和深度优先遍历有什么区别？",
+      "is_reject": false,
+      "sources": [
+        "graph__graph_traversal.md"
+      ],
+      "source_file": "graph__graph_traversal.md",
+      "chunk_id": 2999,
+      "answer_points": [
+        "图的遍历方式也可分为两种：广度优先遍历和深度优先遍历。",
+        "## 广度优先遍历**广度优先遍历是一种由近及远的遍历方式，从某个节点出发，始终优先访问距离最近的顶点，并一层层向外扩张**。",
+        "# 图的遍历树代表的是“一对多”的关系，而图则具有更高的自由度，可以表示任意的“多对多”关系。"
+      ]
+    },
+    "16": {
+      "id": 16,
+      "question": "动态规划的解题步骤是什么？",
+      "is_reject": false,
+      "sources": [
+        "dynamic_programming__dp_solution_pipeline.md"
+      ],
+      "source_file": "dynamic_programming__dp_solution_pipeline.md",
+      "chunk_id": 2936,
+      "answer_points": [
+        "# 动态规划解题思路上两节介绍了动态规划问题的主要特征，接下来我们一起探究两个更加实用的问题。",
+        "2. 求解动态规划问题该从何处入手，完整步骤是什么？",
+        "1. 如何判断一个问题是不是动态规划问题？"
+      ]
+    },
+    "17": {
+      "id": 17,
+      "question": "0-1 背包问题的状态转移方程怎么推导？",
+      "is_reject": false,
+      "sources": [
+        "dynamic_programming__knapsack_problem.md"
+      ],
+      "source_file": "dynamic_programming__knapsack_problem.md",
+      "chunk_id": 2965,
+      "answer_points": [
+        "**第二步：找出最优子结构，进而推导出状态转移方程**当我们做出物品 i 的决策后，剩余的是前 i-1 个物品决策的子问题，可分为以下两种情况。",
+        "状态 [i, c] 对应的子问题为：**前 i 个物品在容量为 c 的背包中的最大价值**，记为 dp[i, c] 。",
+        "由此可得状态定义：当前物品编号 i 和背包容量 c ，记为 [i, c] 。"
+      ]
+    },
+    "18": {
+      "id": 18,
+      "question": "编辑距离是怎么计算出来的？",
+      "is_reject": false,
+      "sources": [
+        "dynamic_programming__edit_distance_problem.md"
+      ],
+      "source_file": "dynamic_programming__edit_distance_problem.md",
+      "chunk_id": 2944,
+      "answer_points": [
+        "# 编辑距离问题编辑距离，也称 Levenshtein 距离，指两个字符串之间互相转换的最少修改次数，通常用于在信息检索和自然语言处理中度量两个序列的相似度。",
+        "**编辑距离问题可以很自然地用决策树模型来解释**。",
+        "如下图所示，将 `kitten` 转换为 `sitting` 需要编辑 3 步，包括 2 次替换操作与 1 次添加操作；"
+      ]
+    },
+    "19": {
+      "id": 19,
+      "question": "贪心算法需要满足什么条件才能保证最优解？",
+      "is_reject": false,
+      "sources": [
+        "greedy__greedy_algorithm.md"
+      ],
+      "source_file": "greedy__greedy_algorithm.md",
+      "chunk_id": 3018,
+      "answer_points": [
+        "- **贪心选择性质**：只有当局部最优选择始终可以导致全局最优解时，贪心算法才能保证得到最优解。",
+        "或者说，贪心算法在什么情况下可以保证找到最优解？",
+        "如果问：**满足什么条件的硬币组合可以使用贪心算法求解**？"
+      ]
+    },
+    "20": {
+      "id": 20,
+      "question": "N 皇后问题有哪些约束条件？",
+      "is_reject": false,
+      "sources": [
+        "backtracking__n_queens_problem.md"
+      ],
+      "source_file": "backtracking__n_queens_problem.md",
+      "chunk_id": 2768,
+      "answer_points": [
+        "# n 皇后问题如下图所示，当 n = 4 时，共可以找到两个解。",
+        "下图展示了本题的三个约束条件：**多个皇后不能在同一行、同一列、同一条对角线上**。",
+        "下图所示为 4 皇后问题的逐行放置过程。"
+      ]
+    },
+    "21": {
+      "id": 21,
+      "question": "分治算法分为哪几个步骤？",
+      "is_reject": false,
+      "sources": [
+        "divide_and_conquer__divide_and_conquer.md"
+      ],
+      "source_file": "divide_and_conquer__divide_and_conquer.md",
+      "chunk_id": 2909,
+      "answer_points": [
+        "# 分治算法分治（divide and conquer），全称分而治之，是一种非常重要且常见的算法策略。",
+        "分治通常基于递归实现，包括“分”和“治”两个步骤。",
+        "如下图所示，“归并排序”是分治策略的典型应用之一。"
+      ]
+    },
+    "22": {
+      "id": 22,
+      "question": "Top-K 问题怎么用堆来求解？",
+      "is_reject": false,
+      "sources": [
+        "heap__top_k.md"
+      ],
+      "source_file": "heap__top_k.md",
+      "chunk_id": 3097,
+      "answer_points": [
+        "# Top-k 问题对于该问题，我们先介绍两种思路比较直接的解法，再介绍效率更高的堆解法。",
+        "## 方法三：堆我们可以基于堆更加高效地解决 Top-k 问题，流程如下图所示。",
+        "## 方法一：遍历选择我们可以进行下图所示的 k 轮遍历，分别在每轮中提取第 1、2、\\dots、k 大的元素，时间复杂度为 O(nk) 。"
+      ]
+    },
+    "23": {
+      "id": 23,
+      "question": "Python 列表有哪些常用方法？",
+      "is_reject": false,
+      "sources": [
+        "05_datastructures_02.md"
+      ],
+      "source_file": "05_datastructures_02.md",
+      "chunk_id": 3390,
+      "answer_points": [
+        "多数列表方法示例：```python>>> fruits = ['orange', 'apple', 'pear', 'banana', 'kiwi', 'apple', 'banana']>>> fruits.count('apple')2>>> fruits.count('tangerine')0>>> fru…",
+        "为列表的特定子序列。",
+        "list.count(value,/)返回列表中 value 出现的次数。"
+      ]
+    },
+    "24": {
+      "id": 24,
+      "question": "元组和列表有什么区别？",
+      "is_reject": false,
+      "sources": [
+        "05_datastructures_04.md"
+      ],
+      "source_file": "05_datastructures_04.md",
+      "chunk_id": 3409,
+      "answer_points": [
+        "# 5.3. 元组和序列列表和字符串有很多共性，例如，索引和切片操作。",
+        "本节介绍另一种标准序列类型: 元组 。",
+        "元组由多个用逗号隔开的值组成，例如：```python>>> t = 12345, 54321, 'hello!"
+      ]
+    },
+    "25": {
+      "id": 25,
+      "question": "Python 集合支持哪些运算？",
+      "is_reject": false,
+      "sources": [
+        "05_datastructures_05.md"
+      ],
+      "source_file": "05_datastructures_05.md",
+      "chunk_id": 3413,
+      "answer_points": [
+        "集合对象还支持合集、交集、差集和对称差集等数学运算。",
+        "# 5.4. 集合Python 还包括一个表示 集合 的数据类型。",
+        "集合是由不重复元素组成的无序多项集。"
+      ]
+    },
+    "26": {
+      "id": 26,
+      "question": "字典的键有什么要求？",
+      "is_reject": false,
+      "sources": [
+        "05_datastructures_06.md"
+      ],
+      "source_file": "05_datastructures_06.md",
+      "chunk_id": 3417,
+      "answer_points": [
+        "# 5.5. 字典另一个常用的 Python 内置数据类型是 字典 (参见 映射类型 --- dict，frozendict )。",
+        "字典在其他编程语言中可能称为“联合内存”或“联合数组”。",
+        "与以连续整数为索引的序列不同，字典是以 键 来索引的，键可以是任何不可变类型；"
+      ]
+    },
+    "27": {
+      "id": 27,
+      "question": "try、except、else、finally 分别在什么时候执行？",
+      "is_reject": false,
+      "sources": [
+        "08_errors_04.md"
+      ],
+      "source_file": "08_errors_04.md",
+      "chunk_id": 3521,
+      "answer_points": [
+        "eger.\")except Exception as err:print(f\"Unexpected {err=}, {type(err)=}\")raise```try ... except 语句具有可选的 else 子句 ，该子句如果存在，它必须放在所有 except 子句 之后。",
+        "例如:```pythonfor arg in sys.argv[1:]:try:f = open(arg, 'r')except OSError:print('cannot open', arg)else:print(arg, 'has', len(f.readlines()), 'lines')f.close()…"
+      ]
+    },
+    "28": {
+      "id": 28,
+      "question": "怎么自定义一个异常类？",
+      "is_reject": false,
+      "sources": [
+        "08_errors_07.md"
+      ],
+      "source_file": "08_errors_07.md",
+      "chunk_id": 3530,
+      "answer_points": [
+        "# 8.6. 用户自定义异常程序可以通过创建新的异常类命名自己的异常 (Python 类的内容详见 类 )。",
+        "不论是以直接还是间接的方式，异常都应从 Exception 类派生。",
+        "异常类可以被定义成能做其他类所能做的任何事，但通常应当保持简单，它往往只提供一些属性，允许相应的异常处理程序提取有关错误的信息。"
+      ]
+    },
+    "29": {
+      "id": 29,
+      "question": "Python 类的继承是怎么工作的？",
+      "is_reject": false,
+      "sources": [
+        "09_classes_06.md"
+      ],
+      "source_file": "09_classes_06.md",
+      "chunk_id": 3585,
+      "answer_points": [
+        "方法引用将按以下方式解析：搜索相应的类属性，如有必要将按基类继承链逐步向下查找，如果产生了一个函数对象则方法引用就生效。",
+        "（对 C++ 程序员的提示：Python 中所有的方法实际上都是 virtual 方法。",
+        "对象时，基类会被记住。"
+      ]
+    },
+    "30": {
+      "id": 30,
+      "question": "生成器里的 yield 有什么作用？",
+      "is_reject": false,
+      "sources": [
+        "09_classes_10.md"
+      ],
+      "source_file": "09_classes_10.md",
+      "chunk_id": 3601,
+      "answer_points": [
+        "一个显示如何非常容易地创建生成器的示例如下:```pythondef reverse(data):for index in range(len(data)-1, -1, -1):yield data[index]``````python>>> for char in reverse('golf'):... prin…",
+        "# 9.9. 生成器生成器 是一个用于创建迭代器的简单而强大的工具。",
+        "它们的写法类似于标准的函数，但当它们要返回数据时会使用 yield 语句。"
+      ]
+    },
+    "31": {
+      "id": 31,
+      "question": "Python 的 match 语句怎么用？",
+      "is_reject": false,
+      "sources": [
+        "04_controlflow_08.md"
+      ],
+      "source_file": "04_controlflow_08.md",
+      "chunk_id": 3339,
+      "answer_points": [
+        "# 4.7. match 语句match 语句接受一个表达式并把它的值与一个或多个 case 块给出的一系列模式进行比较。",
+        "这表面上像 C、Java 或 JavaScript（以及许多其他程序设计语言）中的 switch 语句，但其实它更像 Rust 或 Haskell 中的模式匹配。",
+        "最简单的形式是将一个主语值与一个或多个字面值进行比较：```pythondef http_error(status):match status:case 400:return \"Bad request\"case 404:return \"Not found\"case 418:return \"I'm a teapot\"…"
+      ]
+    },
+    "32": {
+      "id": 32,
+      "question": "怎么创建 Python 虚拟环境？",
+      "is_reject": false,
+      "sources": [
+        "12_venv_02.md"
+      ],
+      "source_file": "12_venv_02.md",
+      "chunk_id": 3658,
+      "answer_points": [
+        "要创建虚拟环境，请确定要放置它的目录，并将 venv 模块作为脚本运行目录路径:```pythonpython -m venv tutorial-env```这将创建 tutorial-env 目录，如果它不存在的话，并在其中创建包含 Python 解释器副本和各种支持文件的目录。",
+        "# 12.2. 创建虚拟环境用于创建和管理虚拟环境的模块是 venv 。",
+        "创建虚拟环境后，您可以激活它。"
+      ]
+    },
+    "33": {
+      "id": 33,
+      "question": "为什么浮点数运算会出现精度误差？",
+      "is_reject": false,
+      "sources": [
+        "15_floatingpoint_02.md"
+      ],
+      "source_file": "15_floatingpoint_02.md",
+      "chunk_id": 3693,
+      "answer_points": [
+        "至少从 2000 年起，几乎所有机器都使用 IEEE 754 二进制浮点运算标准，而几乎所有系统平台都将 Python 浮点数映射为 IEEE 754 binary64 \"双精度\" 值。",
+        "# 15.1. 表示性错误本小节将详细解释 \"0.1\" 的例子，并说明你可以怎样亲自对此类情况进行精确分析。",
+        "假定前提是已基本熟悉二进制浮点表示法。"
+      ]
+    },
+    "34": {
+      "id": 34,
+      "question": "TCP 三次握手的过程是怎样的？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__048.md"
+      ],
+      "source_file": "02-application-layer__048.md",
+      "chunk_id": 3911,
+      "answer_points": [
+        "ayer.assets/b62fc63e9171dd10e97dc61d81acb6f8.png)>> 如果忘记设置端口的关闭，非正常退出会导致端口一直被占用>> linux 环境在终端执行 `ps aux | grep py` 查看运行的进程，然后 `kill -9 pid` 杀掉进程>> ### 建立连接（三次…",
+        "[三次握手](./02-application-layer.assets/5f2cf05b64d8297ddf0b5569453eda95.png)>> SYN：连接请求 ACK：确认 FIN：关闭连接 seq：报文信号 ack：确认信号>> 1. 第一次握手：client 标志位 SYN 置 1，随机产生一个 s…"
+      ]
+    },
+    "35": {
+      "id": 35,
+      "question": "TCP 和 UDP 有什么区别？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__046.md"
+      ],
+      "source_file": "02-application-layer__046.md",
+      "chunk_id": 3892,
+      "answer_points": [
+        "# Chapter 2: Application Layer · UDP 与 TCP 比较> [Python 绝技 —— UDP 服务器与客户端 - i 春秋 - 博客园 (cnblogs.com)](https://www.cnblogs.com/ichunqiu/p/9200723.html)>> 为了更直观地…"
+      ]
+    },
+    "36": {
+      "id": 36,
+      "question": "TCP 的流量控制是怎么实现的？",
+      "is_reject": false,
+      "sources": [
+        "03-transport-layer__062.md"
+      ],
+      "source_file": "03-transport-layer__062.md",
+      "chunk_id": 4018,
+      "answer_points": [
+        "# Flow control> [图解 TCP 重传、滑动窗口、流量控制、拥塞控制 - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/135932018)>> 发送方不能无脑的发数据给接收方，要考虑接收方处理能力。",
+        ">> 为了解决这种现象发生，**TCP 提供一种机制可以让「发送方」根据「接收方」的实际接收能力控制发送的数据量，这就是所谓的流量控制。",
+        "如果一直无脑的发数据给对方，但对方处理不过来，那么就会导致触发重发机制，从而导致网络流量的无端的浪费。"
+      ]
+    },
+    "37": {
+      "id": 37,
+      "question": "HTTP 常见的响应状态码有哪些？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__031.md"
+      ],
+      "source_file": "02-application-layer__031.md",
+      "chunk_id": 3811,
+      "answer_points": [
+        ">> [HTTP response status codes - PlayFab | Microsoft Learn](https://learn.microsoft.com/zh-cn/gaming/playfab/api-references/http-response-status-codes)>> 常见的相…",
+        "veloper.mozilla.org/zh-CN/docs/Web/HTTP/Status#信息响应) 中，则它为非标准响应，可能是服务器软件的自定义响应。"
+      ]
+    },
+    "38": {
+      "id": 38,
+      "question": "Cookie 在 Web 中起什么作用？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__032.md"
+      ],
+      "source_file": "02-application-layer__032.md",
+      "chunk_id": 3835,
+      "answer_points": [
+        "# Chapter 2: Application Layer · User-server state: cookiesmany Web sites use cookies_four components:_1. cookie header line of HTTP _response_ message2. cook…"
+      ]
+    },
+    "39": {
+      "id": 39,
+      "question": "DNS 是怎么工作的？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__038.md"
+      ],
+      "source_file": "02-application-layer__038.md",
+      "chunk_id": 3859,
+      "answer_points": [
+        "# Chapter 2: Application Layer · 什么是 DNS> [什么是 DNS？",
+        "- 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/186028919)>> ### DNS 出现及演化>> 网络出现的早期 是使用 IP 地址通讯的，那时就几台主机通讯。",
+        "但是随着接入网络主机的增多，这种数字标识的地址非常不便于记忆，UNIX 上就出现了建立一个叫做 hosts 的文件 （Linux 和 Windows 也继承保留了这个文件）。"
+      ]
+    },
+    "40": {
+      "id": 40,
+      "question": "NAT 网络地址转换是做什么的？",
+      "is_reject": false,
+      "sources": [
+        "04-network-layer__079.md"
+      ],
+      "source_file": "04-network-layer__079.md",
+      "chunk_id": 4067,
+      "answer_points": [
+        "# network address translation**网络地址转换（Network Address Translation，NAT）**：就外界而言，本地网络中的所有设备只共享一个 IPv4 地址。",
+        ">> NAT 是一种地址转换技术，它可以将 IP 数据报文头中的 IP 地址转换为另一个 IP 地址，并通过转换端口号达到地址重用的目的。",
+        "NAT 具体步骤如下图：> [什么是 NAT？"
+      ]
+    },
+    "41": {
+      "id": 41,
+      "question": "FastAPI 里怎么定义一个依赖注入？",
+      "is_reject": false,
+      "sources": [
+        "code__api_deps.md"
+      ],
+      "source_file": "code__api_deps.md",
+      "chunk_id": 4264,
+      "answer_points": [
+        "# 后端模块：api/deps.py本模块位于 FastAPI 后端项目的 backend/app/api/deps.py，职责是接口依赖注入：当前登录用户、数据库会话、权限校验。",
+        "from collections.abc import Generatorfrom typing import Annotatedimport jwtfrom fastapi import Depends, HTTPException, statusfrom fastapi.security import OAut…"
+      ]
+    },
+    "42": {
+      "id": 42,
+      "question": "用户登录接口是怎么返回 JWT 令牌的？",
+      "is_reject": false,
+      "sources": [
+        "code__api_routes_login.md"
+      ],
+      "source_file": "code__api_routes_login.md",
+      "chunk_id": 4282,
+      "answer_points": [
+        "# 后端模块：api/routes/login.py本模块位于 FastAPI 后端项目的 backend/app/api/routes/login.py，职责是登录接口，返回 JWT 访问令牌。",
+        "from datetime import timedeltafrom typing import Annotated, Anyfrom fastapi import APIRouter, Depends, HTTPExceptionfrom fastapi.responses import HTMLResponse…"
+      ]
+    },
+    "43": {
+      "id": 43,
+      "question": "后端的数据模型是怎么定义的？",
+      "is_reject": false,
+      "sources": [
+        "code__models.md"
+      ],
+      "source_file": "code__models.md",
+      "chunk_id": 4348,
+      "answer_points": [
+        "# 后端模块：models.py本模块位于 FastAPI 后端项目的 backend/app/models.py，职责是SQLModel 数据模型与表结构定义。",
+        "import uuidfrom datetime import UTC, datetimefrom pydantic import EmailStrfrom sqlmodel import Field, Relationship, SQLModeldef get_datetime_utc() -> datetime…"
+      ]
+    },
+    "44": {
+      "id": 44,
+      "question": "这个项目在本地怎么启动开发环境？",
+      "is_reject": false,
+      "sources": [
+        "docs__development.md"
+      ],
+      "source_file": "docs__development.md",
+      "chunk_id": 4420,
+      "answer_points": [
+        "# FastAPI Project - Development## Local DevelopmentFor local development, run PostgreSQL and Mailpit with Docker Compose, and run the FastAPI and Vite develop…"
+      ]
+    },
+    "45": {
+      "id": 45,
+      "question": "汇编语言怎么写 hello world？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "46": {
+      "id": 46,
+      "question": "如何用 Docker 部署 Kubernetes 集群？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "47": {
+      "id": 47,
+      "question": "量子计算的基本原理是什么？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "48": {
+      "id": 48,
+      "question": "Rust 的所有权机制是怎么工作的？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "49": {
+      "id": 49,
+      "question": "怎么从头训练一个 Transformer 大模型？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "50": {
+      "id": 50,
+      "question": "区块链的 PoW 和 PoS 共识算法有什么区别？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "H01": {
+      "id": "H01",
+      "question": "数组和链表到底怎么选？如果主要操作是在中间插入，哪个更合适？",
+      "is_reject": false,
+      "sources": [
+        "array_and_linkedlist__array.md",
+        "array_and_linkedlist__linked_list.md"
+      ],
+      "source_file": "array_and_linkedlist__array.md",
+      "chunk_id": 2702,
+      "answer_points": [
+        "如下图所示，如果想在数组中间插入一个元素，则需要将该元素之后的所有元素都向后移动一位，之后再把元素赋值给该索引。",
+        "总的来看，数组的插入与删除操作有以下缺点。",
+        "### 插入元素数组元素在内存中是“紧挨着的”，它们之间没有空间再存放任何数据。"
+      ]
+    },
+    "H02": {
+      "id": "H02",
+      "question": "栈用数组实现和用链表实现，各有什么问题？",
+      "is_reject": false,
+      "sources": [
+        "stack_and_queue__stack.md"
+      ],
+      "source_file": "stack_and_queue__stack.md",
+      "chunk_id": 3229,
+      "answer_points": [
+        "=== \"<1>\"=== \"<2>\"=== \"<3>\"以下是基于链表实现栈的示例代码：### 基于数组的实现使用数组实现栈时，我们可以将数组的尾部作为栈顶。",
+        "=== \"<1>\"=== \"<2>\"=== \"<3>\"由于入栈的元素可能会源源不断地增加，因此我们可以使用动态数组，这样就无须自行处理数组扩容问题。",
+        "数组实现额外支持随机访问，但这已超出了栈的定义范畴，因此一般不会用到。"
+      ]
+    },
+    "H03": {
+      "id": "H03",
+      "question": "用两个栈实现一个队列，思路是什么？",
+      "is_reject": false,
+      "sources": [
+        "stack_and_queue__queue.md",
+        "stack_and_queue__exercises.md"
+      ],
+      "source_file": "stack_and_queue__queue.md",
+      "chunk_id": 3223,
+      "answer_points": [
+        "=== \"<1>\"=== \"<2>\"=== \"<3>\"以下是用链表实现队列的代码：### 基于数组的实现在数组中删除首元素的时间复杂度为 O(n) ，这会导致出队操作效率较低。",
+        "我们可以使用一个变量 `front` 指向队首元素的索引，并维护一个变量 `size` 用于记录队列长度。",
+        "定义 `rear = front + size` ，这个公式计算出的 `rear` 指向队尾元素之后的下一个位置。"
+      ]
+    },
+    "H04": {
+      "id": "H04",
+      "question": "哈希表什么时候该扩容，负载因子大了会怎样？",
+      "is_reject": false,
+      "sources": [
+        "hashing__hash_map.md"
+      ],
+      "source_file": "hashing__hash_map.md",
+      "chunk_id": 3069,
+      "answer_points": [
+        "负载因子（load factor）是哈希表的一个重要概念，其定义为哈希表的元素数量除以桶数量，用于衡量哈希冲突的严重程度，**也常作为哈希表扩容的触发条件**。",
+        "例如在 Java 中，当负载因子超过 0.75 时，系统会将哈希表扩容至原先的 2 倍。",
+        "ity` 改变，我们需要通过哈希函数来重新计算所有键值对的存储位置，这进一步增加了扩容过程的计算开销。"
+      ]
+    },
+    "H05": {
+      "id": "H05",
+      "question": "哈希冲突的链式地址法和开放寻址法，哪个更省内存、哪个查询更快？",
+      "is_reject": false,
+      "sources": [
+        "hashing__hash_collision.md"
+      ],
+      "source_file": "hashing__hash_collision.md",
+      "chunk_id": 3053,
+      "answer_points": [
+        "哈希表的结构改良方法主要包括“链式地址”和“开放寻址”。",
+        "哈希冲突会导致查询结果错误，严重影响哈希表的可用性。",
+        "## 链式地址在原始哈希表中，每个桶仅能存储一个键值对。"
+      ]
+    },
+    "H06": {
+      "id": "H06",
+      "question": "只给前序遍历和中序遍历的结果，能不能唯一还原一棵二叉树？为什么？",
+      "is_reject": false,
+      "sources": [
+        "tree__binary_tree_traversal.md",
+        "divide_and_conquer__build_binary_tree_problem.md"
+      ],
+      "source_file": "divide_and_conquer__build_binary_tree_problem.md",
+      "chunk_id": 2907,
+      "answer_points": [
+        "=== \"<1>\"=== \"<2>\"=== \"<3>\"=== \"<4>\"=== \"<5>\"=== \"<6>\"=== \"<7>\"=== \"<8>\"=== \"<9>\"每个递归函数内的前序遍历 `preorder` 和中序遍历 `inorder` 的划分结果如下图所示。",
+        "### 代码实现为了提升查询 m 的效率，我们借助一个哈希表 `hmap` 来存储数组 `inorder` 中元素到索引的映射：下图展示了构建二叉树的递归过程，各个节点是在向下“递”的过程中建立的，而各条边（引用）是在向上“归”的过程中建立的。",
+        "的节点数量”，建议结合下图理解。"
+      ]
+    },
+    "H07": {
+      "id": "H07",
+      "question": "堆排序具体是怎么排的，为什么要先建堆？",
+      "is_reject": false,
+      "sources": [
+        "sorting__heap_sort.md",
+        "heap__heap.md"
+      ],
+      "source_file": "sorting__heap_sort.md",
+      "chunk_id": 3178,
+      "answer_points": [
+        "# 堆排序堆排序（heap sort）是一种基于堆数据结构实现的高效排序算法。",
+        "我们可以利用已经学过的“建堆操作”和“元素出堆操作”实现堆排序。",
+        "## 算法流程设数组的长度为 n ，堆排序的流程如下图所示。"
+      ]
+    },
+    "H08": {
+      "id": "H08",
+      "question": "快速排序什么情况下会退化，退化后复杂度变成多少？",
+      "is_reject": false,
+      "sources": [
+        "sorting__quick_sort.md"
+      ],
+      "source_file": "sorting__quick_sort.md",
+      "chunk_id": 3190,
+      "answer_points": [
+        "## 算法特性- **时间复杂度为 O(n \\log n)、非自适应排序**：在平均情况下，哨兵划分的递归层数为 \\log n ，每层中的总循环数为 n ，总体使用 O(n \\log n) 时间。",
+        "## 算法流程快速排序的整体流程如下图所示。",
+        "因此，我们接下来只需对这两个子数组进行排序。"
+      ]
+    },
+    "H09": {
+      "id": "H09",
+      "question": "归并排序和快速排序都是分治，为什么一个稳定一个不稳定？",
+      "is_reject": false,
+      "sources": [
+        "sorting__merge_sort.md",
+        "sorting__quick_sort.md"
+      ],
+      "source_file": "sorting__merge_sort.md",
+      "chunk_id": 3185,
+      "answer_points": [
+        "# 归并排序归并排序（merge sort）是一种基于分治策略的排序算法，包含下图所示的“划分”和“合并”阶段。",
+        "1. **划分阶段**：通过递归不断地将数组从中点处分开，将长数组的排序问题转换为短数组的排序问题。",
+        "2. **合并阶段**：当子数组长度为 1 时终止划分，开始合并，持续地将左右两个较短的有序数组合并为一个较长的有序数组，直至结束。"
+      ]
+    },
+    "H10": {
+      "id": "H10",
+      "question": "计数排序为什么只能处理整数，它和桶排序的区别在哪？",
+      "is_reject": false,
+      "sources": [
+        "sorting__counting_sort.md",
+        "sorting__bucket_sort.md"
+      ],
+      "source_file": "sorting__counting_sort.md",
+      "chunk_id": 3169,
+      "answer_points": [
+        "# 计数排序计数排序（counting sort）通过统计元素数量来实现排序，通常应用于整数数组。",
+        "给定一个长度为 n 的数组 `nums` ，其中的元素都是“非负整数”，计数排序的整体流程如下图所示。",
+        "3. **由于 `counter` 的各个索引天然有序，因此相当于所有数字已经排序好了**。"
+      ]
+    },
+    "H11": {
+      "id": "H11",
+      "question": "二分查找为什么必须先有序？数据乱序还能不能用？",
+      "is_reject": false,
+      "sources": [
+        "searching__binary_search.md"
+      ],
+      "source_file": "searching__binary_search.md",
+      "chunk_id": 3136,
+      "answer_points": [
+        "- 二分查找仅适用于有序数据。",
+        "若输入数据无序，为了使用二分查找而专门进行排序，得不偿失。",
+        "^{20} 时，线性查找需要 2^{20} = 1048576 轮循环，而二分查找仅需 \\log_2 2^{20} = 20 轮循环。"
+      ]
+    },
+    "H12": {
+      "id": "H12",
+      "question": "动态规划和分治法的根本区别是什么？为什么背包问题不能直接用分治？",
+      "is_reject": false,
+      "sources": [
+        "dynamic_programming__dp_problem_features.md",
+        "divide_and_conquer__divide_and_conquer.md"
+      ],
+      "source_file": "dynamic_programming__dp_problem_features.md",
+      "chunk_id": 2929,
+      "answer_points": [
+        "- 动态规划也对问题进行递归分解，但与分治算法的主要区别是，动态规划中的子问题是相互依赖的，在分解过程中会出现许多重叠子问题。",
+        "实际上，子问题分解是一种通用的算法思路，在分治、动态规划、回溯中的侧重点不同。",
+        "# 动态规划问题特性在上一节中，我们学习了动态规划是如何通过子问题分解来求解原问题的。"
+      ]
+    },
+    "H13": {
+      "id": "H13",
+      "question": "回溯和深度优先遍历是什么关系？N 皇后问题为什么要剪枝？",
+      "is_reject": false,
+      "sources": [
+        "backtracking__backtracking_algorithm.md",
+        "backtracking__n_queens_problem.md",
+        "graph__graph_traversal.md"
+      ],
+      "source_file": "backtracking__backtracking_algorithm.md",
+      "chunk_id": 2758,
+      "answer_points": [
+        "回退指遇到不满足约束条件的状态时，撤销前面做出的选择，回到上一个状态 | 当越过叶节点、结束节点访问、遇到值为 3 的节点时终止搜索，函数返回 || 剪枝（pruning） | 剪枝是根据问题特性和约束条件避免无意义的搜索路径的方法，可提高搜索效率 | 当遇到值为 3 的节点时，则不再继续搜索 |## 优点与局限性…",
+        "然而，在处理大规模或者复杂问题时，**回溯算法的运行效率可能难以接受**。",
+        "- **时间**：回溯算法通常需要遍历状态空间的所有可能，时间复杂度可以达到指数阶或阶乘阶。"
+      ]
+    },
+    "H14": {
+      "id": "H14",
+      "question": "图的广度优先为什么要用队列，深度优先为什么要用栈或递归？",
+      "is_reject": false,
+      "sources": [
+        "graph__graph_traversal.md"
+      ],
+      "source_file": "graph__graph_traversal.md",
+      "chunk_id": 2999,
+      "answer_points": [
+        "图的遍历方式也可分为两种：广度优先遍历和深度优先遍历。",
+        "## 广度优先遍历**广度优先遍历是一种由近及远的遍历方式，从某个节点出发，始终优先访问距离最近的顶点，并一层层向外扩张**。",
+        "### 算法实现BFS 通常借助队列来实现，代码如下所示。"
+      ]
+    },
+    "H15": {
+      "id": "H15",
+      "question": "AVL 树失衡分哪几种情况，分别怎么旋转？",
+      "is_reject": false,
+      "sources": [
+        "tree__avl_tree.md"
+      ],
+      "source_file": "tree__avl_tree.md",
+      "chunk_id": 3241,
+      "answer_points": [
+        "我们同样将获取节点平衡因子的功能封装成函数，方便后续使用：## AVL 树旋转AVL 树的特点在于“旋转”操作，它能够在不影响二叉树的中序遍历序列的前提下，使失衡节点重新恢复平衡。",
+        "根据节点失衡情况的不同，旋转操作分为四种：右旋、左旋、先右旋后左旋、先左旋后右旋。",
+        "换句话说，**旋转操作既能保持“二叉搜索树”的性质，也能使树重新变为“平衡二叉树”**。"
+      ]
+    },
+    "H16": {
+      "id": "H16",
+      "question": "O(n log n) 这个量级是怎么来的，快速排序平均为什么是它？",
+      "is_reject": false,
+      "sources": [
+        "computational_complexity__time_complexity.md",
+        "sorting__quick_sort.md"
+      ],
+      "source_file": "computational_complexity__time_complexity.md",
+      "chunk_id": 2840,
+      "answer_points": [
+        "主流排序算法的时间复杂度通常为 O(n \\log n) ，例如快速排序、归并排序、堆排序等。",
+        "此时间复杂度为 O(n \\log n) 。",
+        "## 最差、最佳、平均时间复杂度**算法的时间效率往往不是固定的，而是与输入数据的分布有关**。"
+      ]
+    },
+    "H17": {
+      "id": "H17",
+      "question": "列表推导式和用 for 循环 append，写法上有什么区别，各自适合什么场景？",
+      "is_reject": false,
+      "sources": [
+        "05_datastructures_02.md"
+      ],
+      "source_file": "05_datastructures_02.md",
+      "chunk_id": 3396,
+      "answer_points": [
+        "例如，创建平方值的列表：```python>>> squares = []>>> for x in range(10):... squares.append(x**2)...>>> squares[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]```注意，这段代码创建（或覆盖）变量 x ，该…",
+        "下述方法可以无副作用地计算平方列表：```pythonsquares = list(map(lambda x: x**2, range(10)))```或等价于：```pythonsquares = [x**2 for x in range(10)]```上面这种写法更简洁、易读。"
+      ]
+    },
+    "H18": {
+      "id": "H18",
+      "question": "函数默认参数写成空列表会踩什么坑？",
+      "is_reject": false,
+      "sources": [
+        "04_controlflow_10.md"
+      ],
+      "source_file": "04_controlflow_10.md",
+      "chunk_id": 3357,
+      "answer_points": [
+        "例如，下面的函数会累积后续调用时传递的参数：```pythondef f(a, L=[]):L.append(a)return Lprint(f(1))print(f(2))print(f(3))```输出结果如下：```python[1][1, 2][1, 2, 3]```不想在后续调用之间共享默认值时，应以如下…",
+        "默认值为列表、字典或类实例等可变对象时，会产生与该规则不同的结果。",
+        "中求值，所以：```pythoni = 5def f(arg=i):print(arg)i = 6f()```上例输出的是 5 。"
+      ]
+    },
+    "H19": {
+      "id": "H19",
+      "question": "with 语句为什么能保证文件一定被关闭？",
+      "is_reject": false,
+      "sources": [
+        "08_errors_09.md",
+        "07_inputoutput_03.md"
+      ],
+      "source_file": "08_errors_09.md",
+      "chunk_id": 3537,
+      "answer_points": [
+        "with 语句支持以及时、正确的清理的方式使用文件对象：```pythonwith open(\"myfile.txt\") as f:for line in f:print(line, end=\"\")```语句执行完毕后，即使在处理行时遇到问题，都会关闭文件 f 。",
+        "比如，下例要打开一个文件，并输出文件内容：```pythonfor line in open(\"myfile.txt\"):print(line, end=\"\")```这个代码的问题在于，执行完代码后，文件在一段不确定的时间内处于打开状态。",
+        "和文件一样，支持预定义清理操作的对象会在文档中指出这一点。"
+      ]
+    },
+    "H20": {
+      "id": "H20",
+      "question": "在 except 里 raise 之后，finally 还会不会执行？",
+      "is_reject": false,
+      "sources": [
+        "08_errors_04.md",
+        "08_errors_08.md",
+        "08_errors_05.md"
+      ],
+      "source_file": "08_errors_04.md",
+      "chunk_id": 3516,
+      "answer_points": [
+        "一个 except 子句 可以指定多个异常，例如:```python... except RuntimeError, TypeError, NameError:... pass```一个 except 子句中的类匹配的异常将是该类本身的实例或其所派生的类的实例（但反过来则不可以 --- 列出派生类的 except …",
+        "例如，下面的代码将依次打印 B, C, D:```pythonclass B(Exception):passclass C(B):passclass D(C):passfor cls in [B, C, D]:try:raise cls()except D:print(\"D\")"
+      ]
+    },
+    "H21": {
+      "id": "H21",
+      "question": "生成器和迭代器差在哪，yield 到底把什么暂停了？",
+      "is_reject": false,
+      "sources": [
+        "09_classes_09.md",
+        "09_classes_10.md"
+      ],
+      "source_file": "09_classes_10.md",
+      "chunk_id": 3601,
+      "answer_points": [
+        "一个显示如何非常容易地创建生成器的示例如下:```pythondef reverse(data):for index in range(len(data)-1, -1, -1):yield data[index]``````python>>> for char in reverse('golf'):... prin…",
+        "# 9.9. 生成器生成器 是一个用于创建迭代器的简单而强大的工具。",
+        "它们的写法类似于标准的函数，但当它们要返回数据时会使用 yield 语句。"
+      ]
+    },
+    "H22": {
+      "id": "H22",
+      "question": "多继承里 super() 到底调用的是哪个父类的方法？",
+      "is_reject": false,
+      "sources": [
+        "09_classes_06.md"
+      ],
+      "source_file": "09_classes_06.md",
+      "chunk_id": 3589,
+      "answer_points": [
+        "这种方式在某些其他多重继承型语言中被称为后续方法调用，它比单继承型语言中的 super 调用更强大。",
+        "方法解析顺序会动态改变以支持对 super() 的协同调用。",
+        "动态调整顺序是有必要的，因为所有多重继承的情况都会显示出一个或更多的菱形关联（即至少有一个上级类可通过多条路径被最底层的类所访问）。"
+      ]
+    },
+    "H23": {
+      "id": "H23",
+      "question": "为什么把列表传进函数里改，外面的列表也跟着变了，而传整数不会？",
+      "is_reject": false,
+      "sources": [
+        "09_classes_02.md",
+        "09_classes_04.md"
+      ],
+      "source_file": "09_classes_02.md",
+      "chunk_id": 3554,
+      "answer_points": [
+        "但是，对于涉及可变对象（如列表、字典，以及大多数其他类型）的 Python 代码的语义，别名可能会产生意料之外的效果。",
+        "如果函数修改了作为参数传递的对象，调用者就可以看到更改——无需像 Pascal 那样用两个不同的机制来传参。",
+        "# 9.1. 名称和对象对象之间相互独立，多个名称（甚至是多个作用域内的多个名称）可以绑定到同一对象。"
+      ]
+    },
+    "H24": {
+      "id": "H24",
+      "question": "虚拟环境到底解决了什么问题，不建会怎样？",
+      "is_reject": false,
+      "sources": [
+        "12_venv_02.md",
+        "12_venv_01.md"
+      ],
+      "source_file": "12_venv_01.md",
+      "chunk_id": 3656,
+      "answer_points": [
+        "要解决先前需求相冲突的例子，应用程序 A 可以拥有自己的安装了 1.0 版本的虚拟环境，而应用程序 B 则拥有安装了 2.0 版本的另一个虚拟环境。",
+        "这个问题的解决方案是创建一个 virtual environment ，一个目录树，其中安装有特定 Python 版本，以及许多其他包。",
+        "然后，不同的应用将可以使用不同的虚拟环境。"
+      ]
+    },
+    "H25": {
+      "id": "H25",
+      "question": "三次握手为什么不能两次，四次挥手为什么不能三次？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__048.md",
+        "03-transport-layer__063.md"
+      ],
+      "source_file": "02-application-layer__048.md",
+      "chunk_id": 3913,
+      "answer_points": [
+        "r）=J+1，+1 是逻辑加一（加密），随机产生一个值 seq=K，并将该数据包发送给 client 以确认连接请求，serve 进入 SYN_RECV 状态>> 3. 第三次握手：client 收到确认，检查 ack 是否为 J+1（解密），如果正确则将标志位 ACK 置 1，ack=K+1，并将该数据包发送给 …",
+        "[四次挥手](./02-application-layer.assets/3cfefb9eba458bfc0868b36c2b769f52.png)>"
+      ]
+    },
+    "H26": {
+      "id": "H26",
+      "question": "TCP 的流量控制和拥塞控制是不是一回事？各自解决什么问题？",
+      "is_reject": false,
+      "sources": [
+        "03-transport-layer__064.md",
+        "03-transport-layer__062.md"
+      ],
+      "source_file": "03-transport-layer__064.md",
+      "chunk_id": 4025,
+      "answer_points": [
+        "# 流量控制与拥塞控制流量控制（flow control）: 接收端告诉发送端该发多少，解决发送方和接收方速率不匹配的问题，通过滑动窗口或者其他措施限制发送端的速率。",
+        "拥塞控制（congestion control）：为了避免网络资源被耗尽的问题，通过拥塞窗口或者其他方法感知和调整网络的状态。",
+        "**- 控制对象：流量控制是点对点的，只控制一个发送端。"
+      ]
+    },
+    "H27": {
+      "id": "H27",
+      "question": "DNS 解析的完整过程是怎样的，递归和迭代分别指谁的行为？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__038.md",
+        "02-application-layer__039.md"
+      ],
+      "source_file": "02-application-layer__038.md",
+      "chunk_id": 3861,
+      "answer_points": [
+        "通过主机名，最终得到该主机对应的 IP 地址的过程叫做域名解析（或主机名解析）。",
+        ">> ### DNS 的作用>> - 正向解析：根据主机名称（域名）查找对应的 IP 地址> - 反向解析：根据 IP 地址查找对应的主机域名>> DNS 系统的分布式数据结构：>> !",
+        "DNS 协议运行在 UDP 协议之上，使用端口号 53。"
+      ]
+    },
+    "H28": {
+      "id": "H28",
+      "question": "既然有 MAC 地址，为什么还要 IP 地址？",
+      "is_reject": false,
+      "sources": [
+        "06-link-layer-and-lans__110.md",
+        "04-network-layer__078.md"
+      ],
+      "source_file": "06-link-layer-and-lans__110.md",
+      "chunk_id": 4157,
+      "answer_points": [
+        "# Addressing, ARP32bit 的 IP 地址包含：- 网络层地址- 前 n-1 跳：用于使数据报到达目的 IP 子网- 最后一跳：到达子网中的目标节点LAN（MAC/物理/以太网）地址：- 用于使帧从一个网卡传递到与其物理连接的另一个网卡 (在同一个物理网络中)- 48bit MAC 地址固化在适配…",
+        "注：- MAC 地址由 IEEE 管理和分配- 制造商购入 MAC 地址空间（保证你的 MAC 是唯一的，全球都没有重复）类比：MAC 地址就好比社会安全号，IP 地址就好比通讯地址。"
+      ]
+    },
+    "H29": {
+      "id": "H29",
+      "question": "交换机是怎么知道该把帧转发到哪个端口的？",
+      "is_reject": false,
+      "sources": [
+        "06-link-layer-and-lans__112.md"
+      ],
+      "source_file": "06-link-layer-and-lans__112.md",
+      "chunk_id": 4177,
+      "answer_points": [
+        "# Switches这个 Switches 是链路层设备：扮演主动角色（端口执行以太网协议），主要工作：- 对帧进行存储和转发- 对于到来的帧，检查帧头，根据目标 MAC 地址进行选择性转发- 当帧需要向某个（些）网段进行转发，需要使用 CSMA/CD 进行接入控制通常一个交换机端口一个独立网段交换机的特点：- 交…",
+        "全双工- 每条链路都是一个独立的碰撞域- MAC 协议在其中的作用弱化了- 交换：A-to-A’ 和 B-to-B’ 可以同时传输，没有碰撞#### 交换机：转发表",
+        "对每个帧进入的链路使用以太网协议，没有碰撞；"
+      ]
+    },
+    "H30": {
+      "id": "H30",
+      "question": "NAT 为什么能让多台机器共用一个公网 IP，它改写了报文里的什么？",
+      "is_reject": false,
+      "sources": [
+        "04-network-layer__079.md"
+      ],
+      "source_file": "04-network-layer__079.md",
+      "chunk_id": 4070,
+      "answer_points": [
+        "后期的 NAT 主要是指网络地址端口转换 NAPT（Network Address Port Translation），NAPT 既支持地址转换也支持端口转换，允许多台私网主机共享一个公网 IP 地址访问公网，因此 NAPT 才可以真正改善 IP 地址短缺问题。",
+        ">> #### 源 NAT>> 源 NAT 在 NAT 转换时，仅对报文中的源地址进行转换，主要应用于私网用户访问公网的场景。",
+        "因此，Basic NAT 只能解决私网主机访问公网问题，无法解决 IPv4 地址短缺问题。"
+      ]
+    },
+    "H31": {
+      "id": "H31",
+      "question": "ARP 是干什么用的，为什么不能直接用 IP 地址发帧？",
+      "is_reject": false,
+      "sources": [
+        "06-link-layer-and-lans__110.md",
+        "06-link-layer-and-lans__118.md"
+      ],
+      "source_file": "06-link-layer-and-lans__110.md",
+      "chunk_id": 4169,
+      "answer_points": [
+        "#### ARP 协议：在同一个 LAN （网络）需求：已知 B 的 IP 地址，想要确定同一网络内 B 的 MAC 地址。",
+        "流程：- 首先，A 要发送**帧**给 B（其中 B 的 IP 地址已知)， 但 B 的 MAC 地址并不在 A 的 ARP 表中。",
+        "所以，A 广播了包含 B 的 IP 地址的 ARP 查询包：Dest MAC address = FF-FF-FF-FF-FF-FFLAN 上的所有节点都会收到该查询包。"
+      ]
+    },
+    "H32": {
+      "id": "H32",
+      "question": "TCP 和 UDP 都工作在传输层，为什么视频通话更偏好 UDP？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__046.md",
+        "02-application-layer__026.md",
+        "03-transport-layer__050.md"
+      ],
+      "source_file": "02-application-layer__026.md",
+      "chunk_id": 3785,
+      "answer_points": [
+        "congestion control, timing, throughput guarantee, security, or connection setup> [TCP 和 UDP 的区别 - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/24860273)>> TCP…",
+        "里面包括很多协议的，UDP 只是其中的一个，之所以命名为 TCP/IP 协议，因为 TCP、IP 协议是两个很重要的协议，就用他两命名了。",
+        ">> TCP/IP 协议集包括应用层，传输层，网络层，网络访问层。"
+      ]
+    },
+    "H33": {
+      "id": "H33",
+      "question": "FastAPI 里 Depends 是怎么把数据库会话注入到路由函数里的？用完谁来关？",
+      "is_reject": false,
+      "sources": [
+        "code__api_deps.md"
+      ],
+      "source_file": "code__api_deps.md",
+      "chunk_id": 4264,
+      "answer_points": [
+        "# 后端模块：api/deps.py本模块位于 FastAPI 后端项目的 backend/app/api/deps.py，职责是接口依赖注入：当前登录用户、数据库会话、权限校验。",
+        "from collections.abc import Generatorfrom typing import Annotatedimport jwtfrom fastapi import Depends, HTTPException, statusfrom fastapi.security import OAut…"
+      ]
+    },
+    "H34": {
+      "id": "H34",
+      "question": "登录接口发出去的 JWT 后面是怎么校验的，过期了会怎样？",
+      "is_reject": false,
+      "sources": [
+        "code__core_security.md",
+        "code__api_routes_login.md"
+      ],
+      "source_file": "code__api_routes_login.md",
+      "chunk_id": 4282,
+      "answer_points": [
+        "# 后端模块：api/routes/login.py本模块位于 FastAPI 后端项目的 backend/app/api/routes/login.py，职责是登录接口，返回 JWT 访问令牌。",
+        "from datetime import timedeltafrom typing import Annotated, Anyfrom fastapi import APIRouter, Depends, HTTPExceptionfrom fastapi.responses import HTMLResponse…"
+      ]
+    },
+    "H35": {
+      "id": "H35",
+      "question": "这个项目里 JWT 的签名密钥和令牌过期时间是在哪儿配置的？",
+      "is_reject": false,
+      "sources": [
+        "code__core_config.md",
+        "code__core_security.md"
+      ],
+      "source_file": "code__core_security.md",
+      "chunk_id": 4332,
+      "answer_points": [
+        "# 后端模块：core/security.py本模块位于 FastAPI 后端项目的 backend/app/core/security.py，职责是密码哈希校验与 JWT 令牌生成验证。",
+        "from datetime import UTC, datetime, timedeltafrom typing import Anyimport jwtfrom pwdlib import PasswordHashfrom pwdlib.hashers.argon2 import Argon2Hasherfrom…"
+      ]
+    },
+    "H36": {
+      "id": "H36",
+      "question": "这个项目本地开发要起哪些服务，少起一个数据库会怎么样？",
+      "is_reject": false,
+      "sources": [
+        "docs__development.md"
+      ],
+      "source_file": "docs__development.md",
+      "chunk_id": 4420,
+      "answer_points": [
+        "# FastAPI Project - Development## Local DevelopmentFor local development, run PostgreSQL and Mailpit with Docker Compose, and run the FastAPI and Vite develop…"
+      ]
+    },
+    "H37": {
+      "id": "H37",
+      "question": "操作系统里进程和线程到底有什么区别？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "H38": {
+      "id": "H38",
+      "question": "Redis 的持久化有哪两种方式，RDB 和 AOF 怎么选？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "H39": {
+      "id": "H39",
+      "question": "Kubernetes 里 Pod 和 Deployment 是什么关系？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "H40": {
+      "id": "H40",
+      "question": "这学期期末考试的监考安排在哪里查？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "E01": {
+      "id": "E01",
+      "question": "dir() 不带参数时列出的名称里，为什么没有内置函数和变量？",
+      "is_reject": false,
+      "sources": [
+        "06_modules_04.md"
+      ],
+      "source_file": "06_modules_04.md",
+      "chunk_id": 3456,
+      "answer_points": [
+        "s','setprofile', 'setrecursionlimit', 'setswitchinterval', 'settrace', 'stderr','stdin', 'stdout', 'thread_info', 'unraisablehook', 'version', 'version_info',…",
+        "dir() 不会列出内置函数和变量的名称。"
+      ]
+    },
+    "E02": {
+      "id": "E02",
+      "question": "用 dataclass 把数据项捆绑在一起，跟用字典或类有啥区别？",
+      "is_reject": false,
+      "sources": [
+        "09_classes_08.md"
+      ],
+      "source_file": "09_classes_08.md",
+      "chunk_id": 3595,
+      "answer_points": [
+        "# 9.7. 杂项说明有时具有类似于 Pascal \"record\" 或 C \"struct\" 的数据类型是很有用的，将一些带名称的数据项捆绑在一起。",
+        "实现这一目标的理想方式是使用 dataclasses :```pythonfrom dataclasses import dataclass@dataclassclass Employee:name: strdept: strsalary: int``````python>>> john = Employee('j…"
+      ]
+    },
+    "E03": {
+      "id": "E03",
+      "question": "rdt 2.0 里 ACK 到底是怎么让发送者知道报文收对了的？",
+      "is_reject": false,
+      "sources": [
+        "03-transport-layer__054.md"
+      ],
+      "source_file": "03-transport-layer__054.md",
+      "chunk_id": 3935,
+      "answer_points": [
+        "增 checksum（校验和），从而接收端可以对其数据包进行检验，如果正确，返回 ACK，发送者继续发送下一个数据包；",
+        "这也是 rdt 2.0 的一些大问题。",
+        "如果不正确，返回 NAK，发送者重传数据。"
+      ]
+    },
+    "E04": {
+      "id": "E04",
+      "question": "撤销时把操作从栈 A 压入栈 B，那栈 B 会不会越攒越多？",
+      "is_reject": false,
+      "sources": [
+        "stack_and_queue__summary.md"
+      ],
+      "source_file": "stack_and_queue__summary.md",
+      "chunk_id": 3234,
+      "answer_points": [
+        "2. 当用户执行“撤销”时，从栈 `A` 中弹出最近的操作，并将其压入栈 `B` 。",
+        "3. 当用户执行“反撤销”时，从栈 `B` 中弹出最近的操作，并将其压入栈 `A` 。",
+        "1. 每当用户执行一个操作，将这个操作压入栈 `A` ，并清空栈 `B` 。"
+      ]
+    },
+    "E05": {
+      "id": "E05",
+      "question": "alembic/env.py 在 FastAPI 项目里到底管什么？",
+      "is_reject": false,
+      "sources": [
+        "code__alembic_env.md"
+      ],
+      "source_file": "code__alembic_env.md",
+      "chunk_id": 4224,
+      "answer_points": [
+        "# 后端模块：alembic/env.py本模块位于 FastAPI 后端项目的 backend/app/alembic/env.py，职责是数据库迁移（Alembic）运行环境。",
+        "import osfrom logging.config import fileConfigfrom alembic import contextfrom sqlalchemy import engine_from_config, pool# this is the Alembic Config object, w…"
+      ]
+    },
+    "E06": {
+      "id": "E06",
+      "question": "栈的入栈和出栈操作时间复杂度是多少？",
+      "is_reject": false,
+      "sources": [
+        "stack_and_queue__stack.md"
+      ],
+      "source_file": "stack_and_queue__stack.md",
+      "chunk_id": 3226,
+      "answer_points": [
+        "将把元素添加到栈顶的操作叫作“入栈”，删除栈顶元素的操作叫作“出栈”。",
+        "栈的操作效率 </p>| 方法 | 描述 | 时间复杂度 |",
+        "## 栈的常用操作栈的常用操作如下表所示，具体的方法名需要根据所使用的编程语言来确定。"
+      ]
+    },
+    "E07": {
+      "id": "E07",
+      "question": "有 DHCP 中继时，DHCP 客户端和 DHCP 服务器之间的报文交互跟无中继场景有啥不一样？",
+      "is_reject": false,
+      "sources": [
+        "04-network-layer__078.md"
+      ],
+      "source_file": "04-network-layer__078.md",
+      "chunk_id": 4060,
+      "answer_points": [
+        ">> **无中继场景时 DHCP 客户端首次接入网络的工作原理**>> 如下图所示，在没有部署 DHCP 中继的场景下，首次接入网络 DHCP 客户端与 DHCP 服务器的报文交互过程，该过程称为 DHCP 报文四步交互。",
+        "[无中继场景时DHCP客户端首次接入网络的报文交互示意图](./04-network-layer.assets/download.png)>> **有中继场景时 DHCP 客户端首次接入网络的工作原理**>",
+        "当 DHCP 客户端与 DHCP 服务器不在同一个网段时，必须部署 DHCP 中继来转发 DHCP 客户端和 DHCP 服务器之间的 DHCP 报文。"
+      ]
+    },
+    "E08": {
+      "id": "E08",
+      "question": "冒泡排序外层循环 n-1 次、内层平均 n/2 次，为什么复杂度就是 O(n^2)？",
+      "is_reject": false,
+      "sources": [
+        "computational_complexity__time_complexity.md"
+      ],
+      "source_file": "computational_complexity__time_complexity.md",
+      "chunk_id": 2837,
+      "answer_points": [
+        "以冒泡排序为例，外层循环执行 n - 1 次，内层循环执行 n-1、n-2、\\dots、2、1 次，平均为 n / 2 次，因此时间复杂度为 O((n - 1) n / 2) = O(n^2) ：### 指数阶 O(2^n)生物学的“细胞分裂”是指数阶增长的典型例子：初始状态为 1 个细胞，分裂一轮后变为 2 个，…",
+        "平方阶通常出现在嵌套循环中，外层循环和内层循环的时间复杂度都为 O(n) ，因此总体的时间复杂度为 O(n^2) ：下图对比了常数阶、线性阶和平方阶三种时间复杂度。",
+        "下图和以下代码模拟了细胞分裂的过程，时间复杂度为 O(2^n) 。"
+      ]
+    },
+    "E09": {
+      "id": "E09",
+      "question": "DNS 记录到底存在哪儿，它跟 IP 地址是什么关系？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__040.md"
+      ],
+      "source_file": "02-application-layer__040.md",
+      "chunk_id": 3878,
+      "answer_points": [
+        "# Chapter 2: Application Layer · DNS Records> [DNS 记录 | Cloudflare](https://www.cloudflare.com/zh-cn/learning/dns/dns-records/)>> [DNS](https://www.cloudflare…"
+      ]
+    },
+    "E10": {
+      "id": "E10",
+      "question": "urllib.request 模块里 urlopen 返回的对象能直接按行遍历吗？",
+      "is_reject": false,
+      "sources": [
+        "10_stdlib_07.md"
+      ],
+      "source_file": "10_stdlib_07.md",
+      "chunk_id": 3617,
+      "answer_points": [
+        "其中两个最简单的 urllib.request 用于从URL检索数据，以及 smtplib 用于发送邮件:```python>>> from urllib.request import urlopen>>> with urlopen('https://docs.python.org/3/') as response…",
+        "# 10.7. 互联网访问有许多模块可用于访问互联网和处理互联网协议。"
+      ]
+    },
+    "E11": {
+      "id": "E11",
+      "question": "三次握手的那三个包通常都不带数据，那它们里面到底装的是什么？",
+      "is_reject": false,
+      "sources": [
+        "03-transport-layer__060.md"
+      ],
+      "source_file": "03-transport-layer__060.md",
+      "chunk_id": 3993,
+      "answer_points": [
+        "[image (1)](./03-transport-layer.assets/image (1).png)>> In fact, the three packets involved in the three-way handshake do not typically(通常) include any data.…",
+        "es back with an ACK.>> The SYN and ACK bits are both part of the TCP header:>> !"
+      ]
+    },
+    "E12": {
+      "id": "E12",
+      "question": "User 这个数据模型里 hashed_password 为啥没设 max_length 啊？",
+      "is_reject": false,
+      "sources": [
+        "code__models.md"
+      ],
+      "source_file": "code__models.md",
+      "chunk_id": 4352,
+      "answer_points": [
+        "lStr | None = Field(default=None, max_length=255)class UpdatePassword(SQLModel):current_password: str = Field(min_length=8, max_length=128)new_password: str =…"
+      ]
+    },
+    "E13": {
+      "id": "E13",
+      "question": "heapq 模块里 heapify 是怎么把列表调整成堆顺序的？",
+      "is_reject": false,
+      "sources": [
+        "11_stdlib2_08.md"
+      ],
+      "source_file": "11_stdlib2_08.md",
+      "chunk_id": 3652,
+      "answer_points": [
+        "这对于需要重复访问最小元素而不希望运行完整列表排序的应用来说非常有用:```python>>> from heapq import heapify, heappop, heappush>>> data = [1, 3, 5, 7, 9, 2, 4, 6, 8, 0]>>> heapify(data) # 将列表重新…",
+        "cores[(100, 'perl'), (200, 'tcl'), (300, 'ruby'), (400, 'lua'), (500, 'python')]```heapq 模块提供了基于常规列表来实现堆的函数。"
+      ]
+    },
+    "E14": {
+      "id": "E14",
+      "question": "float.as_integer_ratio() 方法能把浮点数表示成分数吗？",
+      "is_reject": false,
+      "sources": [
+        "15_floatingpoint_01.md"
+      ],
+      "source_file": "15_floatingpoint_01.md",
+      "chunk_id": 3688,
+      "answer_points": [
+        "例如 float.as_integer_ratio() 方法会将浮点数值表示为一个分数:```python>>> x = 3.14159>>> x.as_integer_ratio()",
+        "tr.format() 方法的格式描述符。",
+        "对于需要精确十进制表示的使用场景，请尝试使用 decimal 模块，该模块实现了适合会计应用和高精度应用的十进制运算。"
+      ]
+    },
+    "E15": {
+      "id": "E15",
+      "question": "0.1加十次为什么不等于1.0，decimal模块能解决吗？",
+      "is_reject": false,
+      "sources": [
+        "11_stdlib2_09.md"
+      ],
+      "source_file": "11_stdlib2_09.md",
+      "chunk_id": 3655,
+      "answer_points": [
+        "True>>> 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 == 1.0False```decimal 模块提供了运算所需要的足够精度:```python>>> getcontext().prec = 36>>> Decimal(1) / De…"
+      ]
+    },
+    "E16": {
+      "id": "E16",
+      "question": "Python 模块的 pyc 缓存什么时候不会检查？",
+      "is_reject": false,
+      "sources": [
+        "06_modules_02.md"
+      ],
+      "source_file": "06_modules_02.md",
+      "chunk_id": 3446,
+      "answer_points": [
+        "二，没有源模块，就不会检查缓存。",
+        "Python 在两种情况下不检查缓存。",
+        "__pycache__ 目录中，文件名为 module. version .pyc ，version 对编译文件格式进行编码，一般是 Python 的版本号。"
+      ]
+    },
+    "E17": {
+      "id": "E17",
+      "question": "非连通图里，是不是至少有一个顶点从某顶点出发无法到达？",
+      "is_reject": false,
+      "sources": [
+        "graph__graph.md"
+      ],
+      "source_file": "graph__graph.md",
+      "chunk_id": 2987,
+      "answer_points": [
+        "- 对于非连通图，从某个顶点出发，至少有一个顶点无法到达。",
+        "- 对于连通图，从某个顶点出发，可以到达其余任意顶点。",
+        "根据所有顶点是否连通，可分为连通图（connected graph）和非连通图（disconnected graph），如下图所示。"
+      ]
+    },
+    "E18": {
+      "id": "E18",
+      "question": "分治提升排序效率的底层逻辑，为啥操作数量会更少？",
+      "is_reject": false,
+      "sources": [
+        "divide_and_conquer__divide_and_conquer.md"
+      ],
+      "source_file": "divide_and_conquer__divide_and_conquer.md",
+      "chunk_id": 2911,
+      "answer_points": [
+        "那么，我们不禁发问：**为什么分治可以提升算法效率，其底层逻辑是什么**？",
+        "## 通过分治提升效率**分治不仅可以有效地解决算法问题，往往还可以提升算法效率**。",
+        "在排序算法中，快速排序、归并排序、堆排序相较于选择、冒泡、插入排序更快，就是因为它们应用了分治策略。"
+      ]
+    },
+    "E19": {
+      "id": "E19",
+      "question": "链表比数组占更多内存，是因为每个节点都要多存一个引用吗？",
+      "is_reject": false,
+      "sources": [
+        "array_and_linkedlist__linked_list.md"
+      ],
+      "source_file": "array_and_linkedlist__linked_list.md",
+      "chunk_id": 2714,
+      "answer_points": [
+        "链表（linked list）是一种线性数据结构，其中的每个元素都是一个节点对象，各个节点通过“引用”相连接。",
+        "# 链表内存空间是所有程序的公共资源，在一个复杂的系统运行环境下，空闲的内存空间可能散落在内存各处。",
+        "引用记录了下一个节点的内存地址，通过它可以从当前节点访问到下一个节点。"
+      ]
+    },
+    "E20": {
+      "id": "E20",
+      "question": "配置 FastAPI 部署时，PROJECT_NAME 这个环境变量是干嘛用的？",
+      "is_reject": false,
+      "sources": [
+        "docs__deployment.md"
+      ],
+      "source_file": "docs__deployment.md",
+      "chunk_id": 4405,
+      "answer_points": [
+        "E_URL` secret automatically. You can also configure `DATABASE_URL` manually for another PostgreSQL provider.## Configure the Application### Environment Variab…"
+      ]
+    },
+    "E21": {
+      "id": "E21",
+      "question": "用 Docker Compose 跑 FastAPI 和前端，还需要先 bun run build 吗？",
+      "is_reject": false,
+      "sources": [
+        "docs__development.md"
+      ],
+      "source_file": "docs__development.md",
+      "chunk_id": 4423,
+      "answer_points": [
+        "localhost:8000`, as configured in `frontend/.env`.### Frontend Served by FastAPIBuild the frontend from the `frontend` directory:```bashbun run build```The bu…"
+      ]
+    },
+    "E22": {
+      "id": "E22",
+      "question": "集合推导式里那个带星号的 {*fruit for fruit in fruits} 到底会得到什么结果啊？",
+      "is_reject": false,
+      "sources": [
+        "05_datastructures_05.md"
+      ],
+      "source_file": "05_datastructures_05.md",
+      "chunk_id": 3415,
+      "answer_points": [
+        "字母{'a', 'c', 'r', 'd', 'b', 'm', 'z', 'l'}>>> a & b # 同时存在于 a 和 b 中的字母{'a', 'c'}>>> a ^ b # 存在于 a 或 b 中但非两者中皆有的字母{'r', 'd', 'b', 'm', 'z', 'l'}```类似于 列表推导式 ，集…"
+      ]
+    },
+    "E23": {
+      "id": "E23",
+      "question": "邻接表和邻接矩阵表示同一个无向图时，判断 A 和 D 是否直接相连，哪种只需查一个条目？",
+      "is_reject": false,
+      "sources": [
+        "graph__exercises.md"
+      ],
+      "source_file": "graph__exercises.md",
+      "chunk_id": 2982,
+      "answer_points": [
+        "3. 如果要判断 `A` 和 `D` 是否直接相连，哪种图的表示方法只需查看一个存储条目？",
+        "# 练习## 知识巩固### 用两种方式表示同一张图一个无向图有 4 个顶点 `A、B、C、D`，边为`A-B、A-C、B-C、C-D`。",
+        "### 广度优先与深度优先访问顺序一个无向图的顶点为 `A、B、C、D、E`，边为`A-B、A-C、B-D、C-D、D-E`。"
+      ]
+    },
+    "E24": {
+      "id": "E24",
+      "question": "except* 和 except 处理异常组时到底有啥区别呀？",
+      "is_reject": false,
+      "sources": [
+        "08_errors_10.md"
+      ],
+      "source_file": "08_errors_10.md",
+      "chunk_id": 3540,
+      "answer_points": [
+        "----| OSError: error 1+---------------- 2 ----------------| SystemError: error 2+------------------------------------>>> try:... f()... except Exception as e:…",
+        "在下面的例子中，显示了一个嵌套的异常组，每个 except* 子句都从组中提取了某种类型的异常，而让所有其他的异常传播到其他子句，并最终被重新引发。"
+      ]
+    },
+    "E25": {
+      "id": "E25",
+      "question": "处理延迟里说的header checksum计算，是路由器对每个IP报文都要做的吗？",
+      "is_reject": false,
+      "sources": [
+        "01-introduction__012.md"
+      ],
+      "source_file": "01-introduction__012.md",
+      "chunk_id": 3744,
+      "answer_points": [
+        "ueuing delay will be huge. If the queue is empty there will be less or no delay.> - If more packets are arriving in a short or no time interval, queuing delay…",
+        "处理器处理数据包所花费的时间是中间路由器决定将数据包转发到何处、更新 TTL、执行报头校验和计算所需的时间。"
+      ]
+    },
+    "E26": {
+      "id": "E26",
+      "question": "A 广播 ARP 查询包时，为什么 Dest MAC 地址是 FF-FF-FF-FF-FF-FF？",
+      "is_reject": false,
+      "sources": [
+        "06-link-layer-and-lans__110.md"
+      ],
+      "source_file": "06-link-layer-and-lans__110.md",
+      "chunk_id": 4169,
+      "answer_points": [
+        "所以，A 广播了包含 B 的 IP 地址的 ARP 查询包：Dest MAC address = FF-FF-FF-FF-FF-FFLAN 上的所有节点都会收到该查询包。",
+        "#### ARP 协议：在同一个 LAN （网络）需求：已知 B 的 IP 地址，想要确定同一网络内 B 的 MAC 地址。",
+        "流程：- 首先，A 要发送**帧**给 B（其中 B 的 IP 地址已知)， 但 B 的 MAC 地址并不在 A 的 ARP 表中。"
+      ]
+    },
+    "E27": {
+      "id": "E27",
+      "question": "HTTP/1.0 里加的那个状态码，是怎么让浏览器知道请求成没成功的？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__027.md"
+      ],
+      "source_file": "02-application-layer__027.md",
+      "chunk_id": 3793,
+      "answer_points": [
+        ">> ### HTTP/1.0——构建可扩展性>> 由于 HTTP/0.9 协议的应用十分有限，浏览器和服务器迅速扩展内容使其用途更广：>> - 协议版本信息现在会随着每个请求发送（`HTTP/1.0` 被追加到了 `GET` 行）。",
+        "> - 状态码会在响应开始时发送，使浏览器能了解请求执行成功或失败，并相应调整行为（如更新或使用本地缓存）。",
+        ">> ```text> <HTML>> 这是一个非常简单的 HTML 页面> </HTML>> ```>> 跟后来的版本不同，HTTP/0.9 的响应内容并不包含 HTTP 头。"
+      ]
+    },
+    "E28": {
+      "id": "E28",
+      "question": "前缀和到底怎么帮对象按价格排序，而不是只排价格数组？",
+      "is_reject": false,
+      "sources": [
+        "sorting__counting_sort.md"
+      ],
+      "source_file": "sorting__counting_sort.md",
+      "chunk_id": 3170,
+      "answer_points": [
+        "假设输入数据是商品对象，我们想按照商品价格（类的成员变量）对商品进行排序，而上述算法只能给出价格的排序结果。",
+        "顾名思义，索引 `i` 处的前缀和 `prefix[i]` 等于数组前 `i + 1` 个元素之和：\\text{prefix}[i] = \\sum_{j=0}^i \\text{counter[j]}",
+        "3. **由于 `counter` 的各个索引天然有序，因此相当于所有数字已经排序好了**。"
+      ]
+    },
+    "E29": {
+      "id": "E29",
+      "question": "归并排序排数组要 O(n) 辅助空间，那排链表为啥能优化到 O(1)？",
+      "is_reject": false,
+      "sources": [
+        "sorting__summary.md"
+      ],
+      "source_file": "sorting__summary.md",
+      "chunk_id": 3205,
+      "answer_points": [
+        "在归并排序中，排序数组需要创建辅助数组，空间复杂度为 O(n) ；",
+        "然而排序链表的空间复杂度可以优化至 O(1) 。",
+        "通过优先递归较短子区间，可有效减小递归深度，将空间复杂度优化到 O(\\log n) 。"
+      ]
+    },
+    "E30": {
+      "id": "E30",
+      "question": "集合里重复的 'apple' 为什么打印时只剩一个了？",
+      "is_reject": false,
+      "sources": [
+        "05_datastructures_05.md"
+      ],
+      "source_file": "05_datastructures_05.md",
+      "chunk_id": 3413,
+      "answer_points": [
+        "# 5.4. 集合Python 还包括一个表示 集合 的数据类型。",
+        "集合是由不重复元素组成的无序多项集。",
+        "由于集合是无序的，在迭代或打印它们时可能会以不符合你预期的顺序输出元素。"
+      ]
+    },
+    "E31": {
+      "id": "E31",
+      "question": "HTTP 503 时为什么要用 exponential backoff 重试？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__031.md"
+      ],
+      "source_file": "02-application-layer__031.md",
+      "chunk_id": 3832,
+      "answer_points": [
+        "request using exponential backoff pattern. |> | 503 | Service Unavailable: PlayFab API servers are not available to process the request. Pause and then retry …"
+      ]
+    },
+    "E32": {
+      "id": "E32",
+      "question": "Python 里用三重引号写多行字符串时，行尾加  是干嘛的？",
+      "is_reject": false,
+      "sources": [
+        "03_introduction_02.md"
+      ],
+      "source_file": "03_introduction_02.md",
+      "chunk_id": 3304,
+      "answer_points": [
+        "line.'>>> print(s) # 用 print()，特殊字符会被转写，因此 \\n 将产生一个新行First line.Second line.```如果不希望前置 \\ 的字符转义成特殊字符，可以使用 原始字符串 ，在引号前添加 r 即可：```python>>> print('C:\\this\\name')…",
+        "字符串字面值可以跨越多行。",
+        "一种做法是使用三重引号: \"\"\"...\"\"\" 或 '''...''' 。"
+      ]
+    },
+    "E33": {
+      "id": "E33",
+      "question": "str.rjust() 和 str.zfill() 都能填充，Python 里它俩到底有啥区别？",
+      "is_reject": false,
+      "sources": [
+        "07_inputoutput_02.md"
+      ],
+      "source_file": "07_inputoutput_02.md",
+      "chunk_id": 3493,
+      "answer_points": [
+        "）另一种方法是 str.zfill() ，该方法在数字字符串左边填充零，且能识别正负号：```python",
+        "）字符串对象的 str.rjust() 方法通过在左侧填充空格，对给定宽度字段中的字符串进行右对齐。",
+        "同类方法还有 str.ljust() 和 str.center() 。"
+      ]
+    },
+    "E34": {
+      "id": "E34",
+      "question": "三次握手和四次挥手具体是怎么建立和断开连接的？",
+      "is_reject": false,
+      "sources": [
+        "03-transport-layer__063.md"
+      ],
+      "source_file": "03-transport-layer__063.md",
+      "chunk_id": 4023,
+      "answer_points": [
+        "# Connection ManagementBefore exchanging data, sender/receiver “handshake”:- Agree to establish(建立) connection (each knowing the other willing to establish co…"
+      ]
+    },
+    "E35": {
+      "id": "E35",
+      "question": "前序遍历首元素是根节点，那怎么用它把中序遍历的左右子树划分出来？",
+      "is_reject": false,
+      "sources": [
+        "divide_and_conquer__build_binary_tree_problem.md"
+      ],
+      "source_file": "divide_and_conquer__build_binary_tree_problem.md",
+      "chunk_id": 2903,
+      "answer_points": [
+        "### 如何划分子树根据以上分析，这道题可以使用分治来求解，**但如何通过前序遍历 `preorder` 和中序遍历 `inorder` 来划分左子树和右子树呢**？",
+        "1. 前序遍历的首元素 3 是根节点的值。",
+        "- 前序遍历：`[ 根节点 | 左子树 | 右子树 ]` ，例如上图的树对应 `[ 3 | 9 | 2 1 7 ]` 。"
+      ]
+    },
+    "E36": {
+      "id": "E36",
+      "question": "二分查找和归并排序都是分治，那它们处理数组时复杂度有啥不一样？",
+      "is_reject": false,
+      "sources": [
+        "divide_and_conquer__divide_and_conquer.md"
+      ],
+      "source_file": "divide_and_conquer__divide_and_conquer.md",
+      "chunk_id": 2911,
+      "answer_points": [
+        "在排序算法中，快速排序、归并排序、堆排序相较于选择、冒泡、插入排序更快，就是因为它们应用了分治策略。",
+        "假设我们按照下图所示的方式，将数组从中点处分为两个子数组，则划分需要 O(n) 时间，排序每个子数组需要 O((n / 2)^2) 时间，合并两个子数组需要 O(n) 时间，总体时间复杂度为：",
+        "### 操作数量优化以“冒泡排序”为例，其处理一个长度为 n 的数组需要 O(n^2) 时间。"
+      ]
+    },
+    "E37": {
+      "id": "E37",
+      "question": "二分查找每一步都把数组分成两半，这不就是分治策略吗？",
+      "is_reject": false,
+      "sources": [
+        "divide_and_conquer__binary_search_recur.md"
+      ],
+      "source_file": "divide_and_conquer__binary_search_recur.md",
+      "chunk_id": 2899,
+      "answer_points": [
+        "实际上，**时间复杂度为 O(\\log n) 的搜索算法通常是基于分治策略实现的**，例如二分查找和树。",
+        "- 二分查找的每一步都将问题（在数组中搜索目标元素）分解为一个小问题（在数组的一半中搜索目标元素），这个过程一直持续到数组为空或找到目标元素为止。",
+        "二分查找的分治策略如下所示。"
+      ]
+    },
+    "E38": {
+      "id": "E38",
+      "question": "ItemPublic.model_validate(item) 这行在接口里是干嘛的？",
+      "is_reject": false,
+      "sources": [
+        "code__api_routes_items.md"
+      ],
+      "source_file": "code__api_routes_items.md",
+      "chunk_id": 4275,
+      "answer_points": [
+        "re(Item.owner_id == current_user.id))count = session.exec(count_statement).one()statement = (select(Item).where(Item.owner_id == current_user.id).order_by(col…"
+      ]
+    },
+    "E39": {
+      "id": "E39",
+      "question": "DNS 解析器没有 NS 记录时，怎么跳过根服务器直接查 .com？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__039.md"
+      ],
+      "source_file": "02-application-layer__039.md",
+      "chunk_id": 3876,
+      "answer_points": [
+        ">> 根据其缓存中具有的记录类型，递归解析器还具有其他功能：>> 1. 如果解析器没有 [A 记录](https://www.cloudflare.com/learning/dns/dns-records/dns-a-record/)，但确实有针对权威性域名服务器的 [NS 记录](https://www.clou…",
+        "此快捷方式可防止从根和 .com 域名服务器（在我们对 example.com 的搜索中）进行查找，并且有助于更快地解析 DNS 查询。",
+        "析器收到 DNS 查询时，其还将查看所请求的主机到 IP 地址转换是否已经存储在其本地持久性层中。"
+      ]
+    },
+    "E40": {
+      "id": "E40",
+      "question": "diags1 和 diags2 长度都是 2n-1，那 row-col 和 row+col 的范围怎么对应到数组下标？",
+      "is_reject": false,
+      "sources": [
+        "backtracking__n_queens_problem.md"
+      ],
+      "source_file": "backtracking__n_queens_problem.md",
+      "chunk_id": 2770,
+      "answer_points": [
+        "### 代码实现请注意，n 维方阵中 row - col 的范围是 [-n + 1, n - 1] ，row + col 的范围是 [0, 2n - 2] ，所以主对角线和次对角线的数量都为 2n - 1 ，即数组 `diags1` 和 `diags2` 的长度都为 2n - 1 。",
+        "row, col) ，选定矩阵中的某条主对角线，我们发现该对角线上所有格子的行索引减列索引都相等，**即主对角线上所有格子的 row - col 为恒定值**。",
+        "也就是说，如果两个格子满足 row_1 - col_1 = row_2 - col_2 ，则它们一定处在同一条主对角线上。"
+      ]
+    },
+    "E41": {
+      "id": "E41",
+      "question": "二分结束时 i 指向首个大于 target 的元素，那数组不包含 target 时插入索引为啥是 i？",
+      "is_reject": false,
+      "sources": [
+        "searching__binary_search_insertion.md"
+      ],
+      "source_file": "searching__binary_search_insertion.md",
+      "chunk_id": 3142,
+      "answer_points": [
+        "因此二分结束时一定有：i 指向首个大于 `target` 的元素，j 指向最右一个小于 `target` 的元素。",
+        "**易得当数组不包含 `target` 时，插入索引为 i** 。",
+        "代码如下所示：## 存在重复元素的情况假设数组中存在多个 `target` ，则普通二分查找只能返回其中一个 `target` 的索引，**而无法确定该元素的左边和右边还有多少 `target`**。"
+      ]
+    },
+    "E42": {
+      "id": "E42",
+      "question": "互联网和万维网到底啥区别，为啥说万维网要用 HTTP？",
+      "is_reject": false,
+      "sources": [
+        "01-introduction__003.md"
+      ],
+      "source_file": "01-introduction__003.md",
+      "chunk_id": 3711,
+      "answer_points": [
+        "- 万维网是一个由许多互相链接的超文本组成的系统，它通过互联网访问，使用 HTTP 协议和 HTML 语言。",
+        "# Chapter 1: Introduction · 互联网与万维网- 互联网是一个全球性的网络网络，它由许多不同的设备和协议连接在一起，如电脑、手机、路由器、TCP/IP 等。",
+        "- 互联网是基础设施，而万维网是基础设施之上的服务。"
+      ]
+    },
+    "E43": {
+      "id": "E43",
+      "question": "既然哈希冲突没法减少，那设计哈希算法时到底要满足啥特点才能让键值对分布均匀？",
+      "is_reject": false,
+      "sources": [
+        "hashing__hash_algorithm.md"
+      ],
+      "source_file": "hashing__hash_algorithm.md",
+      "chunk_id": 3040,
+      "answer_points": [
+        "希冲突的发生概率，我们应当将注意力集中在哈希算法 `hash()` 的设计上。",
+        "分布越均匀，哈希冲突的概率就越低。",
+        "## 哈希算法的目标为了实现“既快又稳”的哈希表数据结构，哈希算法应具备以下特点。"
+      ]
+    },
+    "E44": {
+      "id": "E44",
+      "question": "GBK 里汉字用两个字节、ASCII 用一个字节，那它算不算哈希那种定长编码？",
+      "is_reject": false,
+      "sources": [
+        "data_structure__character_encoding.md"
+      ],
+      "source_file": "data_structure__character_encoding.md",
+      "chunk_id": 2854,
+      "answer_points": [
+        "在 GBK 的编码方案中，ASCII 字符使用一个字节表示，汉字使用两个字节表示。",
+        "GBK 字符集是在 GB2312 的基础上扩展得到的，它共收录了 21886 个汉字。",
+        "准总局于 1980 年发布了 GB2312 字符集，其收录了 6763 个汉字，基本满足了汉字的计算机处理需要。"
+      ]
+    },
+    "E45": {
+      "id": "E45",
+      "question": "Mailpit 捕获的邮件在哪儿看？跟本地后端怎么连？",
+      "is_reject": false,
+      "sources": [
+        "docs__development.md"
+      ],
+      "source_file": "docs__development.md",
+      "chunk_id": 4420,
+      "answer_points": [
+        "# FastAPI Project - Development## Local DevelopmentFor local development, run PostgreSQL and Mailpit with Docker Compose, and run the FastAPI and Vite develop…"
+      ]
+    },
+    "E46": {
+      "id": "E46",
+      "question": "分治生成的子问题相互独立，是不是就能并行排序来降低复杂度？",
+      "is_reject": false,
+      "sources": [
+        "divide_and_conquer__divide_and_conquer.md"
+      ],
+      "source_file": "divide_and_conquer__divide_and_conquer.md",
+      "chunk_id": 2913,
+      "answer_points": [
+        "### 并行计算优化我们知道，分治生成的子问题是相互独立的，**因此通常可以并行解决**。",
+        "也就是说，分治不仅可以降低算法的时间复杂度，**还有利于操作系统的并行优化**。",
+        "这种思路实际上就是“归并排序”，时间复杂度为 O(n \\log n) 。"
+      ]
+    },
+    "E47": {
+      "id": "E47",
+      "question": "链路层在无线链路上为啥常做差错检测和纠正，而光纤上很少用？",
+      "is_reject": false,
+      "sources": [
+        "06-link-layer-and-lans__100.md"
+      ],
+      "source_file": "06-link-layer-and-lans__100.md",
+      "chunk_id": 4137,
+      "answer_points": [
+        "- 可靠交付（Reliable deliver）、差错检测和纠正（Error detection and correction）：- 第三章传输层的可靠数据传输- 在低出错率的链路上（光纤和双绞线电缆）很少使用- 在无线链路经常使用：出错率高一般化的链路层服务，不是所有的链路层都提供这些服务。",
+        "# 链路层提供的服务数据链路层负责从一个节点通过链路将（帧中的）数据报发送到相邻的物理节点（一个子网内部的 2 节点）。",
+        "- 成帧（Framing）、链路接入（Link access）：- 将数据报封装在帧中，加上帧头、帧尾部- 如果采用的是共享性介质，信道接入获得信道访问权；"
+      ]
+    },
+    "E48": {
+      "id": "E48",
+      "question": "回溯算法时间复杂度到指数阶，那剪枝能把它降到什么复杂度？",
+      "is_reject": false,
+      "sources": [
+        "backtracking__backtracking_algorithm.md"
+      ],
+      "source_file": "backtracking__backtracking_algorithm.md",
+      "chunk_id": 2758,
+      "answer_points": [
+        "- **时间**：回溯算法通常需要遍历状态空间的所有可能，时间复杂度可以达到指数阶或阶乘阶。",
+        "回退指遇到不满足约束条件的状态时，撤销前面做出的选择，回到上一个状态 | 当越过叶节点、结束节点访问、遇到值为 3 的节点时终止搜索，函数返回 || 剪枝（pruning） | 剪枝是根据问题特性和约束条件避免无意义的搜索路径的方法，可提高搜索效率 | 当遇到值为 3 的节点时，则不再继续搜索 |## 优点与局限性…",
+        "然而，在处理大规模或者复杂问题时，**回溯算法的运行效率可能难以接受**。"
+      ]
+    },
+    "E49": {
+      "id": "E49",
+      "question": "链表实现栈时，为什么用头插法就能直接当入栈操作？",
+      "is_reject": false,
+      "sources": [
+        "stack_and_queue__stack.md"
+      ],
+      "source_file": "stack_and_queue__stack.md",
+      "chunk_id": 3228,
+      "answer_points": [
+        "### 基于链表的实现使用链表实现栈时，我们可以将链表的头节点视为栈顶，尾节点视为栈底。",
+        "如下图所示，对于入栈操作，我们只需将元素插入链表头部，这种节点插入方法被称为“头插法”。",
+        "=== \"<1>\"=== \"<2>\"=== \"<3>\"以下是基于链表实现栈的示例代码：### 基于数组的实现使用数组实现栈时，我们可以将数组的尾部作为栈顶。"
+      ]
+    },
+    "E50": {
+      "id": "E50",
+      "question": "循环里改列表时，为什么新建一个列表更安全？",
+      "is_reject": false,
+      "sources": [
+        "05_datastructures_07.md"
+      ],
+      "source_file": "05_datastructures_07.md",
+      "chunk_id": 3426,
+      "answer_points": [
+        "使用 sorted() 加 set() 则按排序后的顺序，循环遍历序列中的唯一元素：```python>>> basket = ['apple', 'orange', 'apple', 'pear', 'orange', 'banana']>>> for f in sorted(set(basket)):... p…",
+        "ana']>>> for i in sorted(basket):... print(i)...appleapplebananaorangeorangepear```使用 set() 去除序列中的重复元素。"
+      ]
+    },
+    "E51": {
+      "id": "E51",
+      "question": "TCP 连接用 timeout 检测丢包，那这个 timeout 具体是怎么起作用的？",
+      "is_reject": false,
+      "sources": [
+        "03-transport-layer__060.md"
+      ],
+      "source_file": "03-transport-layer__060.md",
+      "chunk_id": 3991,
+      "answer_points": [
+        "//www.khanacademy.org/a/user-datagram-protocol-udp).>> ### From start to finish>> Let's step through the process of transmitting a packet with TCP/IP.>> #### …",
+        "[image](./03-transport-layer.assets/image.png)>"
+      ]
+    },
+    "E52": {
+      "id": "E52",
+      "question": "safe_substitute 遇到字典里缺的占位符会怎样，和 substitute 抛 KeyError 有啥区别？",
+      "is_reject": false,
+      "sources": [
+        "11_stdlib2_03.md"
+      ],
+      "source_file": "11_stdlib2_03.md",
+      "chunk_id": 3635,
+      "answer_points": [
+        "tingham', cause='the ditch fund')'Nottinghamfolk send $10 to the ditch fund.'```如果在字典或关键字参数中未提供某个占位符的值，那么 substitute() 方法将抛出 KeyError 。",
+        "对于邮件合并类型的应用，用户提供的数据有可能是不完整的，此时使用 safe_substitute() 方法更加合适 —— 如果数据缺失，它会直接将占位符原样保留。",
+        "```python>>> t = Template('Return the $item to $owner.')>>> d = dict(item='unladen swallow')>>> t.substitute(d)Traceback (most recent call last):...KeyError: …"
+      ]
+    },
+    "E53": {
+      "id": "E53",
+      "question": "UDP checksum 是怎么检测出传输中比特位翻转的？",
+      "is_reject": false,
+      "sources": [
+        "03-transport-layer__052.md"
+      ],
+      "source_file": "03-transport-layer__052.md",
+      "chunk_id": 3930,
+      "answer_points": [
+        "# UDP checksumGoal: detect “errors” (e.g., flipped bits(比特位的翻转)) in transmitted segmentUDP（用户数据报协议）checksum 是一种用于检测 UDP 数据包完整性的简单校验和。",
+        "接收端通过再次计算校验和并将其与数据包的 checksum 字段进行比较来检测数据包是否在传输过程中出现任何错误或损坏。",
+        "当 UDP 数据包被发送到网络时，发送端计算校验和并将其添加到 UDP 数据包中的 checksum 字段中。"
+      ]
+    },
+    "E54": {
+      "id": "E54",
+      "question": "dp[i] 只和 dp[i-1]、dp[i-2] 有关，为什么就能用滚动变量把空间复杂度降到 O(1)？",
+      "is_reject": false,
+      "sources": [
+        "dynamic_programming__intro_to_dynamic_programming.md"
+      ],
+      "source_file": "dynamic_programming__intro_to_dynamic_programming.md",
+      "chunk_id": 2963,
+      "answer_points": [
+        "## 空间优化细心的读者可能发现了，**由于 dp[i] 只与 dp[i-1] 和 dp[i-2] 有关，因此我们无须使用一个数组 `dp` 来存储所有子问题的解**，而只需两个变量滚动前进即可。",
+        "代码如下所示：观察以上代码，由于省去了数组 `dp` 占用的空间，因此空间复杂度从 O(n) 降至 O(1) 。",
+        "**这种空间优化技巧被称为“滚动变量”或“滚动数组”**。"
+      ]
+    },
+    "E55": {
+      "id": "E55",
+      "question": "Python 注释里带 # 号，字符串里的 # 号也算注释吗？",
+      "is_reject": false,
+      "sources": [
+        "03_introduction_01.md"
+      ],
+      "source_file": "03_introduction_01.md",
+      "chunk_id": 3295,
+      "answer_points": [
+        "Python 注释以 # 开头，直到该物理行结束。",
+        "注释可以在行开头，或空白符与代码之后，但不能在字符串里面。",
+        "注释用于阐明代码，Python 不解释注释，键入例子时，可以不输入注释。"
+      ]
+    },
+    "E56": {
+      "id": "E56",
+      "question": "毒性逆转说 z 通告 y 到 x 的距离是无穷大，那它到底能不能解决路由选择环路？",
+      "is_reject": false,
+      "sources": [
+        "05-network-layer-2__083.md"
+      ],
+      "source_file": "05-network-layer-2__083.md",
+      "chunk_id": 4089,
+      "answer_points": [
+        "#### 距离向量算法：增加毒性逆转毒性逆转（poisoned reverse），思想：如果 z 通过 y 路由选择目的地 x，则 z 将通告 y，它到 x 的距离是无穷大，也就是 z 将通告：$$D_z(x)=\\infin$$但毒性逆转并不能解决一般的无穷计数问题。",
+        "路由选择环路（routing loop）**，这样的问题也被称为**无穷计数（count-to-infinity）**问题。"
+      ]
+    },
+    "E57": {
+      "id": "E57",
+      "question": "login_access_token 这个 FastAPI 接口是怎么用 OAuth2 拿到 token 的？",
+      "is_reject": false,
+      "sources": [
+        "code__api_routes_login.md"
+      ],
+      "source_file": "code__api_routes_login.md",
+      "chunk_id": 4284,
+      "answer_points": [
+        "import (generate_password_reset_token,generate_reset_password_email,send_email,verify_password_reset_token,)router = APIRouter(tags=[\"login\"])@router.post(\"/l…"
+      ]
+    },
+    "E58": {
+      "id": "E58",
+      "question": "rdt2.0 里 ACK 和 NAK 到底怎么配合，才能让发送方重发受损报文？",
+      "is_reject": false,
+      "sources": [
+        "03-transport-layer__057.md"
+      ],
+      "source_file": "03-transport-layer__057.md",
+      "chunk_id": 3944,
+      "answer_points": [
+        "因此，在 rdt2.0 及以后的版本我们开始考虑当异常事件发生的时候，如何保证数据的可靠性>> ### rdt 协议 2.0>> 在 rdt 2.0 首先考虑比特差错出现的情况，比特差错通常会出现在可能受损的物理部件之中，因此需要引入比特差错矫正的功能。",
+        "（udp 的比特差错校验方法）在考虑出现比特差错事件发生的 rdt 2.0 中，需要加入 肯定确认（ACK positive acknowledgement）、否定确认（NAK negative acknowledgement）的情况。",
+        "对于否定确认的报文，需要提示发送方重新发送该数据（数据恢复）。"
+      ]
+    },
+    "E59": {
+      "id": "E59",
+      "question": "UserCreate 和 UserRegister 这两个数据模型有啥区别？",
+      "is_reject": false,
+      "sources": [
+        "code__models.md"
+      ],
+      "source_file": "code__models.md",
+      "chunk_id": 4349,
+      "answer_points": [
+        "EmailStr = Field(unique=True, index=True, max_length=255)is_active: bool = Trueis_superuser: bool = Falsefull_name: str | None = Field(default=None, max_lengt…"
+      ]
+    },
+    "E60": {
+      "id": "E60",
+      "question": "OSPF 用 Dijkstra 算法算最短路径，那它广播链路状态信息时跟路由有啥关系？",
+      "is_reject": false,
+      "sources": [
+        "05-network-layer-2__084.md"
+      ],
+      "source_file": "05-network-layer-2__084.md",
+      "chunk_id": 4093,
+      "answer_points": [
+        "SOSPF 是一种链路状态协议，它使用洪泛链路状态信息和 Dijkstra 最低开销路径算法。",
+        "使用 OSPF 时，路由器向自治系统内所有其他路由器广播路由选择信息，而不仅仅是向其相邻路由器广播。",
+        "每当一条链路的状态发生变化时，路由器就会广播链路状态信息。"
+      ]
+    },
+    "E61": {
+      "id": "E61",
+      "question": "Python 比 C、C++、Java 代码短很多，是因为高级数据类型和缩进这些原因吗？",
+      "is_reject": false,
+      "sources": [
+        "01_appetite_01.md"
+      ],
+      "source_file": "01_appetite_01.md",
+      "chunk_id": 3284,
+      "answer_points": [
+        "Python 程序简洁、易读，通常比实现同种功能的 C、C++、Java 代码短很多，原因如下：高级数据类型允许在单一语句中表述复杂操作；",
+        "正因为配备了更通用的数据类型，Python 比 Awk，甚至 Perl 能解决更多问题，而且，很多时候，Python 比这些语言更简单。",
+        "组与字典等高级数据类型。"
+      ]
+    },
+    "E62": {
+      "id": "E62",
+      "question": "哈希表解法里空间复杂度为什么是 O(n)，哈希查找又是怎么把复杂度降到 O(n) 的？",
+      "is_reject": false,
+      "sources": [
+        "searching__replace_linear_by_hashing.md"
+      ],
+      "source_file": "searching__replace_linear_by_hashing.md",
+      "chunk_id": 3151,
+      "answer_points": [
+        "=== \"<1>\"=== \"<2>\"=== \"<3>\"实现代码如下所示，仅需单层循环即可：此方法通过哈希查找将时间复杂度从 O(n^2) 降至 O(n) ，大幅提升运行效率。",
+        "由于需要维护一个额外的哈希表，因此空间复杂度为 O(n) 。",
+        "2. 将键值对 `nums[i]` 和索引 `i` 添加进哈希表。"
+      ]
+    },
+    "E63": {
+      "id": "E63",
+      "question": "Python 解释器支持用 GNU Readline 编辑输入行和历史记录吗？",
+      "is_reject": false,
+      "sources": [
+        "14_interactive_01.md"
+      ],
+      "source_file": "14_interactive_01.md",
+      "chunk_id": 3676,
+      "answer_points": [
+        "# interactive# 14. 交互式编辑和编辑历史某些版本的 Python 解释器支持编辑当前输入行和编辑历史记录，类似 Korn shell 和 GNU Bash shell 的功能 。",
+        "这个功能使用了 GNU Readline 来实现，一个支持多种编辑方式的库。",
+        "这个库有它自己的文档，在这里我们就不重复说明了。"
+      ]
+    },
+    "E64": {
+      "id": "E64",
+      "question": "数组分配多了会浪费空间，那它为什么还适合做排序和搜索？",
+      "is_reject": false,
+      "sources": [
+        "array_and_linkedlist__array.md"
+      ],
+      "source_file": "array_and_linkedlist__array.md",
+      "chunk_id": 2706,
+      "answer_points": [
+        "数组分配的大小超过实际所需，那么多余的空间就被浪费了。",
+        "- **排序和搜索**：数组是排序和搜索算法最常用的数据结构。",
+        "快速排序、归并排序、二分查找等都主要在数组上进行。"
+      ]
+    },
+    "E65": {
+      "id": "E65",
+      "question": "items.py 里这些 FastAPI 接口是怎么用数据模型做增删改查的？",
+      "is_reject": false,
+      "sources": [
+        "code__api_routes_items.md"
+      ],
+      "source_file": "code__api_routes_items.md",
+      "chunk_id": 4272,
+      "answer_points": [
+        "# 后端模块：api/routes/items.py本模块位于 FastAPI 后端项目的 backend/app/api/routes/items.py，职责是条目（Item）增删改查的 REST 接口路由。",
+        "import uuidfrom typing import Anyfrom fastapi import APIRouter, HTTPExceptionfrom sqlmodel import col, func, selectfrom app.api.deps import CurrentUser, Sessi…"
+      ]
+    },
+    "E66": {
+      "id": "E66",
+      "question": "Python 里实例对象的数据属性为什么不用声明，首次赋值就能出现？",
+      "is_reject": false,
+      "sources": [
+        "09_classes_04.md"
+      ],
+      "source_file": "09_classes_04.md",
+      "chunk_id": 3571,
+      "answer_points": [
+        "实例对象所能理解的唯一操作是属性引用。",
+        "数据属性 相当于 Smalltalk 中的 \"实例变量\" 和 C++ 中的 \"数据成员\"。",
+        "数据属性无需声明；"
+      ]
+    },
+    "E67": {
+      "id": "E67",
+      "question": "dp[i, j] 依赖左方、上方、左上方，为什么两层循环正序遍历就能保证这些值都算好了？",
+      "is_reject": false,
+      "sources": [
+        "dynamic_programming__edit_distance_problem.md"
+      ],
+      "source_file": "dynamic_programming__edit_distance_problem.md",
+      "chunk_id": 2948,
+      "answer_points": [
+        "观察状态转移方程，解 dp[i, j] 依赖左方、上方、左上方的解，因此通过两层循环正序遍历整个 dp 表即可。",
+        "对应的状态转移方程为：dp[i, j] = \\min(dp[i, j-1], dp[i-1, j], dp[i-1, j-1]) + 1请注意，**当 s[i-1] 和 t[j-1] 相同时，无须编辑当前字符**，这种情况下的状态转移方程为：dp[i, j] = dp[i-1, j-1]**第三步：确定边界条件和状…",
+        "当 s 为空但 t 不为空时，最少编辑步数等于 t 的长度，即首行 dp[0, j] = j 。"
+      ]
+    },
+    "E68": {
+      "id": "E68",
+      "question": "双向队列用链表或数组实现时，push_last 和 pop_first 的复杂度都是 O(1) 吗？",
+      "is_reject": false,
+      "sources": [
+        "stack_and_queue__deque.md"
+      ],
+      "source_file": "stack_and_queue__deque.md",
+      "chunk_id": 3213,
+      "answer_points": [
+        "`push_last()` | 将元素添加至队尾 | O(1) || `pop_first()` | 删除队首元素 | O(1) || `pop_last()` | 删除队尾元素 | O(1) || `peek_first()` | 访问队首元素 | O(1) || `peek_last()` | 访问队尾元素 |…",
+        "### 基于双向链表的实现回顾上一节内容，我们使用普通单向链表来实现队列，因为它可以方便地删除头节点（对应出队操作）和在尾节点后添加新节点（对应入队操作）。",
+        "对于双向队列而言，头部和尾部都可以执行入队和出队操作。"
+      ]
+    },
+    "E69": {
+      "id": "E69",
+      "question": "Python 里 8 / 5 为什么结果是 1.6 而不是整数？",
+      "is_reject": false,
+      "sources": [
+        "03_introduction_02.md"
+      ],
+      "source_file": "03_introduction_02.md",
+      "chunk_id": 3297,
+      "answer_points": [
+        "例如:```python>>> 2 + 24>>> 50 - 5*620>>> (50 - 5*6) / 45.0>>> 8 / 5 # 除法运算总是返回一个浮点数1.6```整数 (如 2 、 4 、 20 ) 的类型是 int ，带小数部分 (如 5.0 、 1.6 ) 的类型是 float 。",
+        "# 3.1. Python 用作计算器让我们尝试一些简单的 Python 命令。",
+        "）### 3.1.1. 数字解释器被作为一台简单的计算器：你可以键入一个表达式让它给出结果值。"
+      ]
+    },
+    "E70": {
+      "id": "E70",
+      "question": "Python 里默认值只计算一次，那为什么 f() 输出的是 5 而不是 6？",
+      "is_reject": false,
+      "sources": [
+        "04_controlflow_10.md"
+      ],
+      "source_file": "04_controlflow_10.md",
+      "chunk_id": 3357,
+      "answer_points": [
+        "重要警告： 默认值只计算一次。",
+        "例如，下面的函数会累积后续调用时传递的参数：```pythondef f(a, L=[]):L.append(a)return Lprint(f(1))print(f(2))print(f(3))```输出结果如下：```python[1][1, 2][1, 2, 3]```不想在后续调用之间共享默认值时，应以如下…",
+        "中求值，所以：```pythoni = 5def f(arg=i):print(arg)i = 6f()```上例输出的是 5 。"
+      ]
+    },
+    "E71": {
+      "id": "E71",
+      "question": "IETF 和 RFC 文档是什么关系，TCP、IP 这些协议都出自 RFC 吗？",
+      "is_reject": false,
+      "sources": [
+        "01-introduction__001.md"
+      ],
+      "source_file": "01-introduction__001.md",
+      "chunk_id": 3706,
+      "answer_points": [
+        "网址：[http://ietf.org](http://ietf.org)我们平时提到的 RFC 文档都是他们的产物，例如常见的网络协议：IP、TCP、UDP、FTP、HTTP1.1 等。",
+        "RFC 文档也称请求注解文档（Requests for Comments），这是用于发布 Internet 标准和 Internet 其他正式出版物的一种网络文件或工作报告。",
+        "RFC 文档初创于 1969 年，RFC 出版物由 RFC 编辑（RFC Editor）直接负责，并接受 IAB 的一般性指导。"
+      ]
+    },
+    "E72": {
+      "id": "E72",
+      "question": "函数返回后它的局部命名空间就没了，那递归调用怎么还能各有各的命名空间？",
+      "is_reject": false,
+      "sources": [
+        "09_classes_03.md"
+      ],
+      "source_file": "09_classes_03.md",
+      "chunk_id": 3559,
+      "answer_points": [
+        "函数的局部命名空间在函数被调用时被创建，并在函数返回或抛出未在函数内被处理的异常时，被删除。",
+        "）当然，每次递归调用都有自己的局部命名空间。",
+        "从脚本文件读取或交互式读取的，由解释器顶层调用执行的语句是 __main__ 模块调用的一部分，也拥有自己的全局命名空间。"
+      ]
+    },
+    "E73": {
+      "id": "E73",
+      "question": "报文到了目的地后，为什么还要在buffer里排队等一会儿才被处理？",
+      "is_reject": false,
+      "sources": [
+        "01-introduction__012.md"
+      ],
+      "source_file": "01-introduction__012.md",
+      "chunk_id": 3741,
+      "answer_points": [
+        "ket will be received faster.>> $$> Tp = Distance / Velocity> $$>> **Note:**>> $$> Velocity =3 \\cdot 10^8 m/s \\ (for air) \\\\> Velocity= 2.1 \\cdot 10^8 m/s \\ (f…",
+        "所以它在被处理之前在队列中等待的时间称为排队延迟。",
+        "它必须在称为缓冲区的队列中等待。"
+      ]
+    },
+    "E74": {
+      "id": "E74",
+      "question": "recover_password 这个接口为什么不管用户存不存在都返回同样的响应？",
+      "is_reject": false,
+      "sources": [
+        "code__api_routes_login.md"
+      ],
+      "source_file": "code__api_routes_login.md",
+      "chunk_id": 4282,
+      "answer_points": [
+        "# 后端模块：api/routes/login.py本模块位于 FastAPI 后端项目的 backend/app/api/routes/login.py，职责是登录接口，返回 JWT 访问令牌。",
+        "from datetime import timedeltafrom typing import Annotated, Anyfrom fastapi import APIRouter, Depends, HTTPExceptionfrom fastapi.responses import HTMLResponse…"
+      ]
+    },
+    "E75": {
+      "id": "E75",
+      "question": "Python 的类成员是不是都像 C++ 那样默认 public？",
+      "is_reject": false,
+      "sources": [
+        "09_classes_01.md"
+      ],
+      "source_file": "09_classes_01.md",
+      "chunk_id": 3551,
+      "answer_points": [
+        "如果用 C++ 术语来描述的话，类成员（包括数据成员）通常为 public (例外的情况见下文 私有变量 )，所有成员函数都为 virtual 。",
+        "Python 的类有点类似于 C++ 和 Modula-3 中类的结合体，而且支持面向对象编程（OOP）的所有标准特性：类的继承机制支持多个基类、派生的类能覆盖基类的方法、类的方法能调用基类中的同名方法。",
+        "和其他编程语言相比，Python 的类只使用了很少的新语法和语义。"
+      ]
+    },
+    "E76": {
+      "id": "E76",
+      "question": "堆的 push() 操作时间复杂度为什么是 O(log n)？",
+      "is_reject": false,
+      "sources": [
+        "heap__heap.md"
+      ],
+      "source_file": "heap__heap.md",
+      "chunk_id": 3087,
+      "answer_points": [
+        "堆的操作效率 </p>| 方法名 | 描述 | 时间复杂度 || ----------- | ------------------------------------------------ | ----------- || `push()` | 元素入堆 | O(\\log n) |",
+        "堆的常用操作见下表，方法名需要根据编程语言来确定。",
+        "堆相当于元素按从大到小的顺序出队的优先队列**。"
+      ]
+    },
+    "E77": {
+      "id": "E77",
+      "question": "分数背包里，为什么按单位重量价值排序的贪心算法能保证最大总价值？",
+      "is_reject": false,
+      "sources": [
+        "greedy__exercises.md"
+      ],
+      "source_file": "greedy__exercises.md",
+      "chunk_id": 3010,
+      "answer_points": [
+        "请使用贪心算法，并以实数返回背包能够获得的最大总价值。",
+        "## 编程练习### 分数背包给定等长数组 `wgt` 和 `val`，其中 `wgt[i] > 0`、`val[i] >= 0`，背包容量 `cap >= 0`。",
+        "每种物品只有一件，但允许只装入其中一部分，获得的价值按所装重量占该物品总重量的比例计算。"
+      ]
+    },
+    "E78": {
+      "id": "E78",
+      "question": "选择排序每轮都要在未排序区间找最小元素，那它的复杂度是多少啊？",
+      "is_reject": false,
+      "sources": [
+        "sorting__selection_sort.md"
+      ],
+      "source_file": "sorting__selection_sort.md",
+      "chunk_id": 3200,
+      "answer_points": [
+        "# 选择排序选择排序（selection sort）的工作原理非常简单：开启一个循环，每轮从未排序区间选择最小的元素，将其放到已排序区间的末尾。",
+        "1. 初始状态下，所有元素未排序，即未排序（索引）区间为 [0, n-1] 。",
+        "2. 选取区间 [0, n-1] 中的最小元素，将其与索引 0 处的元素交换。"
+      ]
+    },
+    "E79": {
+      "id": "E79",
+      "question": "插入排序遇到完全有序的数组时，复杂度为啥能降到 O(n)？",
+      "is_reject": false,
+      "sources": [
+        "sorting__insertion_sort.md"
+      ],
+      "source_file": "sorting__insertion_sort.md",
+      "chunk_id": 3182,
+      "answer_points": [
+        "当输入数组完全有序时，插入排序达到最佳时间复杂度 O(n) 。",
+        "在遇到有序数据时，插入操作会提前终止。",
+        "其插入到正确位置后，**数组的前 2 个元素已排序**。"
+      ]
+    },
+    "E80": {
+      "id": "E80",
+      "question": "模块里的 __name__ 到底能拿到什么，是模块名吗？",
+      "is_reject": false,
+      "sources": [
+        "06_modules_01.md"
+      ],
+      "source_file": "06_modules_01.md",
+      "chunk_id": 3433,
+      "answer_points": [
+        "在模块内部，通过全局变量 __name__ 可以获取模块名（即字符串）。",
+        "# modules# 6. 模块退出 Python 解释器后，再次进入时，之前在 Python 解释器中定义的函数和变量就丢失了。",
+        "这个文件就是 模块 ；"
+      ]
+    },
+    "E81": {
+      "id": "E81",
+      "question": "完美二叉树也是完全二叉树，那它和完满二叉树的区别到底在哪？",
+      "is_reject": false,
+      "sources": [
+        "tree__binary_tree.md"
+      ],
+      "source_file": "tree__binary_tree.md",
+      "chunk_id": 3259,
+      "answer_points": [
+        "二叉树如下图所示，完美二叉树（perfect binary tree）所有层的节点都被完全填满。",
+        "请注意，完美二叉树也是一棵完全二叉树。",
+        "在完美二叉树中，叶节点的度为 0 ，其余所有节点的度都为 2 ；"
+      ]
+    },
+    "E82": {
+      "id": "E82",
+      "question": "Python 里用 as 捕获子模式时，为什么 **_ 不允许用？",
+      "is_reject": false,
+      "sources": [
+        "04_controlflow_08.md"
+      ],
+      "source_file": "04_controlflow_08.md",
+      "chunk_id": 3347,
+      "answer_points": [
+        "）使用 as 关键字可以捕获子模式： ```pythoncase (Point(x1, y1), Point(x2, y2) as p2): ...``` 将把输入中的第二个元素捕获为 p2 （只要输入是包含两个点的序列）大多数字面值是按相等性比较的，但是单例对象 True 、 False 和 None 则是按 i…",
+        "（但 **_ 将会是冗余的，故不允许使用。",
+        "它们必须为带点号的名称以防止它们被解读为捕获变量: ```pythonfrom enum import Enumclass Color(Enum):RED = 'red'GREEN = 'green'BLUE = 'blue'"
+      ]
+    },
+    "E83": {
+      "id": "E83",
+      "question": "为什么逻辑集中的控制平面能让路由器的配置更轻松、还能编程路由器？",
+      "is_reject": false,
+      "sources": [
+        "05-network-layer-2__092.md"
+      ],
+      "source_file": "05-network-layer-2__092.md",
+      "chunk_id": 4105,
+      "answer_points": [
+        "为什么选择逻辑集中的控制平面？",
+        "- 更轻松的网络管理：避免路由器配置错误，提高流量灵活性- 基于表的转发（回想一下 OpenFlow API）允许“编程”路由器",
+        "# Initialization: · Software defined networking (SDN)Internet network layer: historically has been implemented via distributed, per-router approach(历史上一直通过分布式…"
+      ]
+    },
+    "E84": {
+      "id": "E84",
+      "question": "DNS 里的 A 记录和 CNAME 记录到底有啥区别呀？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__040.md"
+      ],
+      "source_file": "02-application-layer__040.md",
+      "chunk_id": 3880,
+      "answer_points": [
+        "> - **CNAME 记录**：将一个域或子域转发到另一个域，不提供 IP 地址。",
+        "> - **NS 记录**：存储 DNS 条目的名称服务器。",
+        "A 记录**：保存域的 IP 地址的记录。"
+      ]
+    },
+    "E85": {
+      "id": "E85",
+      "question": "第三方在DNS或路由信息交换时搞窃听和伪装，具体是怎么做到的？",
+      "is_reject": false,
+      "sources": [
+        "07-security__122.md"
+      ],
+      "source_file": "07-security__122.md",
+      "chunk_id": 4189,
+      "answer_points": [
+        "# 网络交流的双方与行恶的第三方双方可能是：- 现实世界中的两个人- 电子交易中的 Web browser/server- 在线银行的 client/server- DNS servers- 路由信息的交换等第三方可以做：- 窃听：截获报文- 插入：在连接上插入报文- 伪装：可以在分组的源地址写上伪装的地址- 劫持…"
+      ]
+    },
+    "E86": {
+      "id": "E86",
+      "question": "TCP 四次挥手时，第二次挥手那个 ACK 的确认序号为啥是收到序号 + 1？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__048.md"
+      ],
+      "source_file": "02-application-layer__048.md",
+      "chunk_id": 3914,
+      "answer_points": [
+        "[四次挥手](./02-application-layer.assets/3cfefb9eba458bfc0868b36c2b769f52.png)>> 1. 第一次挥手：client 发送一个 FIN，用来关闭 client 到 serve 的数据传送>> 2. 第二次挥手：serve 收到 FIN 后，发送一个…",
+        "A: 是该协议负责传输的数据单元的专用名词。"
+      ]
+    },
+    "E87": {
+      "id": "E87",
+      "question": "交换机每个端口用独立以太网协议，那它到底算冲突域还是广播域？",
+      "is_reject": false,
+      "sources": [
+        "06-link-layer-and-lans__111.md"
+      ],
+      "source_file": "06-link-layer-and-lans__111.md",
+      "chunk_id": 4173,
+      "answer_points": [
+        "每个节点以及相连的交换机端口使用（独立的）以太网协议（不会和其他节点的发送产生碰撞）。",
+        "我们把：- hub 这种“无法并行，一发全收”叫做冲突域- switch 这种的叫做广播域（broadcast domain）现在一般是交换机（switch）在中心。",
+        "#### 以太帧结构发送方适配器在以太网帧中封装 IP 数据报或其他网络层协议数据单元：- 前导码（preamble）：（7 byte）10101010 + （1 byte）10101011用来同步接收方和发送方的时钟速率，使得接收方将自己的时钟调到发送端的时钟 ，从而可以按照发送端的时钟来接收所发送的帧。"
+      ]
+    },
+    "E88": {
+      "id": "E88",
+      "question": "HTTP 里的 301 Moved Permanently 是什么意思，Location 字段又指什么？",
+      "is_reject": false,
+      "sources": [
+        "02-application-layer__031.md"
+      ],
+      "source_file": "02-application-layer__031.md",
+      "chunk_id": 3819,
+      "answer_points": [
+        "|> | **301** | Moved Permanently: requested object moved, new location specified later in this msg (Location:) |"
+      ]
+    },
+    "E89": {
+      "id": "E89",
+      "question": "OpenFlow 用 TCP 交换哪三类报文？",
+      "is_reject": false,
+      "sources": [
+        "05-network-layer-2__094.md"
+      ],
+      "source_file": "05-network-layer-2__094.md",
+      "chunk_id": 4117,
+      "answer_points": [
+        "# Initialization: · OpenFlow protocolOperates between controller, switch, and TCP used to exchange messages 使用 TCP 交换消息three classes of OpenFlow messages:- co…"
+      ]
+    },
+    "E90": {
+      "id": "E90",
+      "question": "递归深度优化后，为什么向下递归的子数组长度最大是原数组的一半？",
+      "is_reject": false,
+      "sources": [
+        "sorting__summary.md"
+      ],
+      "source_file": "sorting__summary.md",
+      "chunk_id": 3209,
+      "answer_points": [
+        "在递归深度优化后，向下递归的子数组长度最大为原数组长度的一半。",
+        "**Q**：关于快速排序的递归深度优化，为什么选短的数组能保证递归深度不超过 \\log n ？",
+        "递归深度就是当前未返回的递归方法的数量。"
+      ]
+    },
+    "R01": {
+      "id": "R01",
+      "question": "MySQL 的 InnoDB 引擎是怎么实现 MVCC 的？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R02": {
+      "id": "R02",
+      "question": "LLVM 的 SSA 中间表示是什么意思？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R03": {
+      "id": "R03",
+      "question": "C++ 里的 RAII 是什么机制？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R04": {
+      "id": "R04",
+      "question": "Linux 内核的 epoll 和 select 有什么区别？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R05": {
+      "id": "R05",
+      "question": "Vue 的响应式数据绑定是怎么实现的？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R06": {
+      "id": "R06",
+      "question": "Kafka 的分区和消费者组是什么关系？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R07": {
+      "id": "R07",
+      "question": "Spark 的 RDD 血缘机制是怎么工作的？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R08": {
+      "id": "R08",
+      "question": "Memcached 和 Redis 有什么区别？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R09": {
+      "id": "R09",
+      "question": "Transformer 的多头注意力为什么要除以根号 d？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R10": {
+      "id": "R10",
+      "question": "编译原理里 NFA 转 DFA 的子集构造法怎么做？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R11": {
+      "id": "R11",
+      "question": "汇编语言里 EAX 和 RAX 寄存器有什么区别？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R12": {
+      "id": "R12",
+      "question": "分布式系统的 CAP 定理是什么？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R13": {
+      "id": "R13",
+      "question": "Git 的分支合并 rebase 和 merge 有什么区别？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R14": {
+      "id": "R14",
+      "question": "Nginx 的反向代理是怎么配置的？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R15": {
+      "id": "R15",
+      "question": "操作系统里的死锁四个必要条件是什么？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R16": {
+      "id": "R16",
+      "question": "Java 的 synchronized 和 volatile 有什么区别？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R17": {
+      "id": "R17",
+      "question": "Go 语言的 goroutine 调度模型是什么？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R18": {
+      "id": "R18",
+      "question": "React 的虚拟 DOM 是什么？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R19": {
+      "id": "R19",
+      "question": "MongoDB 的文档模型和关系型数据库有什么区别？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    },
+    "R20": {
+      "id": "R20",
+      "question": "MySQL 的 binlog 和 redo log 有什么区别？",
+      "is_reject": true,
+      "sources": [],
+      "answer_points": [
+        "知识库中没有可靠依据，应明确拒答并转导师工单，禁止凭模型记忆作答"
+      ]
+    }
+  }
+}
