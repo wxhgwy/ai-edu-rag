@@ -44,17 +44,17 @@
 ## 校验与复现
 
 ```bash
-venv\Scripts\python scripts\build_kg.py     # 结构校验：前置边、文件映射、别名
-venv\Scripts\python -m pytest tests\test_graph.py -q
-venv\Scripts\python packages\rag\graph.py "快速排序的基准数应该怎么选"
+python scripts\build_kg.py     # 结构校验：前置边、文件映射、别名
+python -m pytest tests\test_graph.py -q
+python packages\rag\graph.py "快速排序的基准数应该怎么选"
 ```
 
 `build_kg.py` 会检查：前置概念是否存在、是否跨课程、每个概念是否至少映射到一个真实语料文件。任何一条不满足都会以非零退出码失败。
 
 ## 评测口径
 
-`eval/evaluate.py` 增加了第五组：「⑤融合+重排+图谱」，与「④融合+重排」在同一份 50 条评测集上对比 Top-5 命中率，
-差值如实写进 `05-评测实验与交付\评测与现场测试记录.md`，提升或下降都照实报告。
+`eval/evaluate.py` 增加了第五组：「⑤融合+重排+图谱」，与「④融合+重排」在同一评测集上对比 Top-5 命中率，
+差值如实记录在 `eval/` 评测报告与论文实验章节中，提升或下降都照实报告。
 
 ## 已知局限
 

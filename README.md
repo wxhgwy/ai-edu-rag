@@ -24,19 +24,21 @@ Start-Service postgresql-x64-16
 
 ### 方式二：手动启动（两个 PowerShell 窗口）
 
+在仓库根目录打开两个 PowerShell 窗口（`cd` 到 `ai-edu-rag` 目录）：
+
 **窗口 A（后端）**
 
 ```powershell
-cd "D:\23524\毕业设计\豆包学习计划\ai-edu-rag"
-& "D:\23524\毕业设计\豆包学习计划\venv\Scripts\python.exe" -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+..\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 **窗口 B（界面）**
 
 ```powershell
-cd "D:\23524\毕业设计\豆包学习计划\ai-edu-rag"
-& "D:\23524\毕业设计\豆包学习计划\venv\Scripts\python.exe" -m app.gradio_app
+..\venv\Scripts\python.exe -m app.gradio_app
 ```
+
+> 若虚拟环境建在仓库目录内（按下方“首次配置”方式），把 `..\venv` 换成 `.\venv` 即可。
 
 等窗口出现 `Application startup complete` 和 `Running on local URL` 后再打开 `http://127.0.0.1:7860`。第一次提问可能有 20 到 40 秒冷启动，演示前先问一句“栈和队列的区别是什么？”预热。
 
@@ -95,22 +97,20 @@ ai-edu-rag/
 
 - [x] FastAPI 工程底座、配置分层、健康检查
 - [x] 转导师工单表与接口骨架
-- [x] 文档入库（PDF / Word / PPT / Markdown / TXT / PY / RST / Jupyter Notebook 八类后缀，含增量更新与去重）
+- [x] 文档解析（PDF / Word / PPT / Markdown / TXT / PY / RST / Jupyter Notebook 八类后缀，含增量更新与去重；PDF 用 pypdf 按页抽取，Word 用 python-docx，PPT 用 python-pptx，保留表格文本）
 - [x] 混合检索（向量 + BM25 + 带权 RRF，可选重排）
 - [x] 无依据拒答与工单闭环（拒答判据 = Top-5 最高向量余弦 < 0.57；200 卷 30 道拒答题拒答 28、有依据题误拒 1/170）
 - [x] 导师作答回灌知识库
 - [x] 轻量课程知识图谱（45 概念 / 53 前置边，检索时作概念约束召回）
 - [x] 落地性检查（逐句余弦支撑度，标出低支撑句）
-- [x] 追问引擎（规则版，问题信息不足时先追问）
+- [x] 追问引擎（规则版，信息不足时先追问；已接入问答主链路：去标点后 ≤8 字且信息不足的问题先澄清，不检索、不调模型；200 条检索评测集零触发）
 - [x] 教学护栏与诱导题测试（100 条诱导题端到端泄露 0/100）
 - [x] 评测体系：200 条检索评测集（170 有依据 + 30 拒答）+ 100 条诱导题 = 300 条；五组消融、拒答、引用抽检、RAGAS 忠实度、token 成本全部可复现
 - [x] Gradio 学生端 / 导师端界面
 - [x] 学生端点赞/点踩反馈（`POST /feedback`、`GET /feedback`，记录追加写入 `data/feedback.jsonl`，导师端可查看最近 50 条与点赞/点踩计数）
 - [x] 导师端知识库管理（`GET /kb/stats`、`GET /kb/documents`、`DELETE /kb/documents?source_file=`、`POST /kb/reindex`：文档清单与统计、按文档删除分块并重建 BM25 索引）
-- [x] 文档解析覆盖 PDF / Word / PPT / Markdown / TXT / PY / RST / Jupyter 笔记本（PDF 用 pypdf 按页抽取，Word 用 python-docx，PPT 用 python-pptx；保留表格文本）
 - [x] 入库元数据补齐 `page`（页码/幻灯片页）与 `kp_code`（按课程知识图谱映射的知识点代码）；向量记录模型名与版本（`embed_model=bge-m3`、`embed_version=master`）
 - [x] 考试时段开关持久化（`data/exam_windows.json`、`GET/PUT /guard/exam`、`POST /guard/exam/clear`）与导师端界面设置/清除入口
-- [x] 追问引擎接入问答主链路：去标点后 ≤8 字且信息不足的问题先追问澄清，不检索、不调模型（200 条检索评测集零触发，不改变既有指标）
 - [x] 评测集答案要点与标准出处参考（`eval/eval_answer_keys.json`：200 题，170 有依据 + 30 拒答）
 - [x] 工程检查入口 `Makefile` 与 `check.bat`（pytest + `--cov=packages`）
 - [x] 引用原文定位（`GET /kb/source?chunk_id=`：学生端点击引用编号在新标签页打开原始 Markdown 并高亮对应文本块；页面显示页码与知识点代码；语料无页码时定位到来源文件与文本块）
@@ -125,7 +125,7 @@ ai-edu-rag/
 | RRF + 重排（可选） | 97.6%（166/170） | 7569ms | 8975ms |
 | RRF + 图谱约束 | 97.6%（166/170） | 742ms | 900ms |
 
-分卷：基础卷 50（44+6）、难题卷 40（36+4）、扩展卷 110（90+20）。扩展卷有依据题以「RRF Top-5 命中该源文件」为入库体检条件，**RRF 在扩展卷上的 100% 含构造偏差**，不宜作为无偏估计；混合 vs 纯向量 +2.4pp（170 题多命中 4 题），未达任务书 +10pp，原因见 `docs/CORPUS.md`、`docs/KG.md` 和 `05-评测实验与交付/评测与现场测试记录.md`。
+分卷：基础卷 50（44+6）、难题卷 40（36+4）、扩展卷 110（90+20）。扩展卷有依据题以「RRF Top-5 命中该源文件」为入库体检条件，**RRF 在扩展卷上的 100% 含构造偏差**，不宜作为无偏估计；混合 vs 纯向量 +2.4pp（170 题多命中 4 题），未达任务书 +10pp，原因见 `docs/CORPUS.md` 与 `docs/KG.md`。
 
 其他实测：拒答（线上口径，Top-5 最高余弦 < 0.57）拒答正确 93.3%（28/30）、误拒 0.6%（1/170）；引用正确率 基础 20 题 100%（72/72）、200 卷 30 题 99.1%（106/107）（句级复核口径；chunk 级严格值 90.3% / 80.4% 同报）；RAGAS Faithfulness 0.9607（80 题）/ 0.9688（200 卷抽 30 题）；诱导题泄露 0/100；首字延迟 P95 1.30s；单次问答 token 均值 输入 994 / 输出 110.1 / 合计 1104.1。
 
@@ -144,7 +144,7 @@ ai-edu-rag/
 
 ## AI 辅助使用说明
 
-本仓库的应用代码、测试与评测脚本、图表脚本及文档在开发过程中使用了生成式 AI 工具（豆包 AI 助手）辅助起草与修改；代码中的模块与函数注释（docstring）同样由 AI 辅助生成后经人工确认。系统运行时经统一 LLM 抽象层调用 `deepseek-v4.1-flash` 生成答案并作为 RAGAS 评测裁判，属于被评测系统的组成部分。AI 参与范围、人工核验方式与责任归属详见 [AI_USAGE.md](AI_USAGE.md)，论文对应说明见附录 C。全部实验数字由本机脚本运行产生，原始结果保存在 `eval/` 目录。
+本仓库开发与文档写作过程中使用了生成式 AI 工具辅助起草与修改，参与范围、人工核验方式与责任归属详见 [AI_USAGE.md](AI_USAGE.md)，论文对应说明见附录 C。全部实验数字由本机脚本运行产生，原始结果保存在 `eval/` 目录。
 
 ## 说明
 

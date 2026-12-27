@@ -1,14 +1,16 @@
 """bge-reranker-base 交叉编码器重排。
 
 - 单例加载本地重排模型，避免重复加载 1GB 权重。
+- 模型路径优先读环境变量 BGE_RERANKER_PATH，默认指向 ModelScope 默认缓存目录。
 - 输入 (query, doc) 对，输出相关性分数，分数越高越相关。
 """
 import os
 from functools import lru_cache
+from pathlib import Path
 
 DEFAULT_RERANKER_PATH = os.environ.get(
     "BGE_RERANKER_PATH",
-    r"C:\Users\23524\.cache\modelscope\models\BAAI--bge-reranker-base\snapshots\master",
+    str(Path.home() / ".cache" / "modelscope" / "models" / "BAAI--bge-reranker-base" / "snapshots" / "master"),
 )
 
 

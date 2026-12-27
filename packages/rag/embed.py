@@ -1,15 +1,16 @@
 """bge-m3 向量化封装。
 
 - 单例加载本地 bge-m3，避免重复加载 2GB 权重。
-- 模型路径优先读环境变量 BGE_M3_PATH，默认指向 ModelScope 本地缓存。
+- 模型路径优先读环境变量 BGE_M3_PATH，默认指向 ModelScope 默认缓存目录。
 - 输出 1024 维稠密向量，供 pgvector 入库与检索。
 """
 import os
 from functools import lru_cache
+from pathlib import Path
 
 DEFAULT_MODEL_PATH = os.environ.get(
     "BGE_M3_PATH",
-    r"C:\Users\23524\.cache\modelscope\models\BAAI--bge-m3\snapshots\master",
+    str(Path.home() / ".cache" / "modelscope" / "models" / "BAAI--bge-m3" / "snapshots" / "master"),
 )
 
 EMBED_DIM = 1024
