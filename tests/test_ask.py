@@ -1,4 +1,6 @@
 """问答核心测试：Prompt 拼接、引用解析、拒答分支。"""
+import pytest
+
 import packages.rag.ask as ask_mod
 from packages.rag.ask import build_prompt, parse_citations
 
@@ -77,6 +79,7 @@ def test_answer_blocks_prompt_extraction(monkeypatch):
     assert called["n"] == 0
 
 
+@pytest.mark.model
 def test_answer_stream_emits_meta_delta_done(monkeypatch):
     chunks = [
         {"id": 1, "content": "快速排序平均 O(n log n)。", "meta": {"source_file": "sort.md", "course": "算法"}},

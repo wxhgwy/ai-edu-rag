@@ -1,7 +1,8 @@
 """知识库管理接口：文档清单、统计、按文档删除、重建 BM25 索引。"""
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import HTMLResponse
 
+from packages.common.auth import require_mentor_token
 from packages.rag.kb_admin import delete_document, kb_stats, list_documents, rebuild_index
 from packages.rag.source_viewer import render_source_view
 
@@ -20,7 +21,7 @@ def get_kb_documents():
     return list_documents()
 
 
-@router.delete("/documents")
+@router.delete("/documents", dependencies=[Depends(require_mentor_token)])
 def delete_kb_document(source_file: str = Query(..., description="要删除的来源文件名（source_file）")):
     """删除一份文档的全部分块并重建 BM25 索引。"""
     try:
@@ -30,7 +31,7 @@ def delete_kb_document(source_file: str = Query(..., description="要删除的�
         raise HTTPException(status_code=code, detail=str(exc)) from exc
 
 
-@router.post("/reindex")
+@router.post("/reindex", dependencies=[Depends(require_mentor_token)])
 def reindex_kb():
     """重建内存中的 BM25 索引。"""
     return rebuild_index()

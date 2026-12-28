@@ -2,18 +2,27 @@
 setlocal
 cd /d "%~dp0"
 
-set "PY=%~dp0..\venv\Scripts\python.exe"
-if not exist "%PY%" (
-    echo [ERROR] venv not found: %PY%
-    echo Please create venv in the parent folder and install requirements.txt, or start manually per README.
+rem Prefer a venv inside the repository, then fall back to the legacy parent-folder venv.
+set "PY="
+if exist "%~dp0venv\Scripts\python.exe" set "PY=%~dp0venv\Scripts\python.exe"
+if not defined PY if exist "%~dp0.venv\Scripts\python.exe" set "PY=%~dp0.venv\Scripts\python.exe"
+if not defined PY if exist "%~dp0..\venv\Scripts\python.exe" set "PY=%~dp0..\venv\Scripts\python.exe"
+if not defined PY (
+    echo [ERROR] venv not found. Create it in the repository root first:
+    echo     python -m venv venv
+    echo     .\venv\Scripts\python.exe -m pip install -r requirements.txt
+    echo     copy .env.example .env
     pause
     exit /b 1
 )
+echo Using Python: %PY%
 
-"%SystemRoot%\System32\sc.exe" query postgresql-x64-16 | "%SystemRoot%\System32\findstr.exe" /i "RUNNING" >nul
+rem Check whether PostgreSQL is listening on 5432 (Docker container or Windows service).
+%SystemRoot%\System32\netstat.exe -ano | %SystemRoot%\System32\findstr.exe /R /C:":5432 .*LISTENING" >nul
 if errorlevel 1 (
-    echo [ERROR] PostgreSQL service postgresql-x64-16 is not running.
-    echo Run in an admin PowerShell: Start-Service postgresql-x64-16
+    echo [ERROR] PostgreSQL is not listening on port 5432.
+    echo   Option A ^(Docker^): docker compose up -d db
+    echo   Option B ^(Windows service^): Start-Service postgresql-x64-16
     pause
     exit /b 1
 )

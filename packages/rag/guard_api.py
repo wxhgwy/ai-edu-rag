@@ -6,9 +6,10 @@
 """
 from datetime import datetime
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
+from packages.common.auth import require_mentor_token
 from packages.rag import exam_store
 from packages.rag.guard import is_exam_time, set_exam_windows
 
@@ -39,7 +40,7 @@ def get_exam_config():
     return _snapshot()
 
 
-@router.put("/exam")
+@router.put("/exam", dependencies=[Depends(require_mentor_token)])
 def put_exam_config(payload: ExamConfigIn):
     """整体替换考试时段；保存后立即生效（后端与界面进程都读持久化文件）。"""
     windows = [(w.start, w.end) for w in payload.windows]
@@ -51,7 +52,7 @@ def put_exam_config(payload: ExamConfigIn):
     return _snapshot()
 
 
-@router.post("/exam/clear")
+@router.post("/exam/clear", dependencies=[Depends(require_mentor_token)])
 def clear_exam_config():
     """清除全部考试时段。"""
     exam_store.save_windows([])

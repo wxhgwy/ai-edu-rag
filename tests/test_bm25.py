@@ -1,5 +1,8 @@
 """BM25 检索集成测试（依赖数据库已有 chunk 数据）。"""
+import pytest
 from packages.rag.bm25 import Bm25Retriever
+
+pytestmark = pytest.mark.db
 
 
 def test_bm25_rebuild_and_search():

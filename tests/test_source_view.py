@@ -1,4 +1,5 @@
 """引用原文定位测试：文本块定位与 /kb/source 跳转页。"""
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
@@ -6,6 +7,8 @@ from app.main import app
 from packages.common.database import SessionLocal
 from packages.rag.models import Chunk
 from packages.rag.source_viewer import locate_span
+
+pytestmark = pytest.mark.db
 
 client = TestClient(app)
 

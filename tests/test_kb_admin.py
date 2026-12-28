@@ -11,6 +11,8 @@ from app.main import app
 from packages.common.database import SessionLocal
 from packages.rag.models import Chunk
 
+pytestmark = pytest.mark.db
+
 client = TestClient(app)
 TEMP_SOURCE = "__test_kb_doc__"
 

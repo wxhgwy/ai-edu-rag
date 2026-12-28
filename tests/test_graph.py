@@ -3,6 +3,8 @@ import pytest
 
 from packages.rag.graph import get_kg, graph_search
 
+pytestmark = pytest.mark.db
+
 
 @pytest.fixture(scope="module")
 def kg():
@@ -44,6 +46,7 @@ def test_unknown_question_has_no_constraint(kg):
     assert expansion["files"] == []
 
 
+@pytest.mark.model
 def test_graph_search_returns_top_k(kg):
     """图谱路参与融合后仍返回指定条数，且带概念链信息。"""
     results = graph_search("二分查找的前提条件是什么", top_k=3, rerank=False)

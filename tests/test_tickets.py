@@ -11,6 +11,8 @@ from app.main import app
 from packages.common.database import SessionLocal
 from packages.rag.models import Ticket
 
+pytestmark = pytest.mark.db
+
 client = TestClient(app)
 
 

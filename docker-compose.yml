@@ -1,0 +1,22 @@
+# 一键启动 PostgreSQL 16 + pgvector（与 .env.example 默认值对应）
+# 用法：docker compose up -d db   然后执行  .\venv\Scripts\python.exe scripts\init_db.py
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: ai-edu-rag-db
+    environment:
+      POSTGRES_DB: edu_rag
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ai_edu_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d edu_rag"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  ai_edu_pgdata:

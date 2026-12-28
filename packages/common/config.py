@@ -19,17 +19,21 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # 云端 LLM（OpenAI 兼容接口）
-    llm_base_url: str
-    llm_model: str
-    dashscope_api_key: str
+    # 云端 LLM（OpenAI 兼容接口）。以下字段给默认值，保证没有 .env 时也能导入应用与收集测试；
+    # 真正调用模型前必须在 .env 里填自己的地址、模型名与 Key。
+    llm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    llm_model: str = "qwen-turbo"
+    dashscope_api_key: str = ""
 
-    # PostgreSQL 16
+    # PostgreSQL 16 + pgvector。默认值与 docker-compose.yml 的 db 服务一致；用本机 PostgreSQL 时在 .env 覆盖
     db_host: str = "127.0.0.1"
     db_port: int = 5432
-    db_name: str
-    db_user: str
-    db_password: str
+    db_name: str = "edu_rag"
+    db_user: str = "postgres"
+    db_password: str = "postgres"
+
+    # 导师端管理接口令牌：留空表示不校验（单机演示默认）；在 .env 设置后，写操作需带请求头 X-Mentor-Token
+    mentor_token: str = ""
 
     # 检索参数（可用 .env 覆盖，不用改代码）
     rag_rerank: bool = False              # 是否启用重排：实测精排不涨精度、单题 +6.5s（CPU），默认关闭，需要时打开

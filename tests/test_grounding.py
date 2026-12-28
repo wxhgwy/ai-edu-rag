@@ -3,6 +3,8 @@ import pytest
 
 from packages.tools.grounding import check_support, mark_low_support, split_sentences
 
+pytestmark = pytest.mark.model
+
 CONTEXT = [
     "快速排序的核心是哨兵划分：选一个基准数，把小元素换到左边、大元素换到右边，再对左右子数组递归。",
     "数组在内存中连续存放，支持随机访问，按下标访问的时间复杂度是 O(1)。",

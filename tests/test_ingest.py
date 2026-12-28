@@ -3,6 +3,7 @@
 回归背景：曾因绝对路径/相对路径混用，导致同一文档被重复入库（同名文档两条 path）。
 本测试锁死"复用同一文件不得产生重复 chunk"这一行为。
 """
+import pytest
 from pathlib import Path
 
 from sqlalchemy import delete, func, select, text
@@ -10,6 +11,8 @@ from sqlalchemy import delete, func, select, text
 from packages.common.database import SessionLocal
 from packages.rag.ingest import ingest_file
 from packages.rag.models import Chunk
+
+pytestmark = [pytest.mark.db, pytest.mark.model]
 
 COURSE = "_pytest_dummy"
 TMP_DIR = Path(__file__).resolve().parent.parent / "data" / "_pytest_dummy"

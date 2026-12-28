@@ -1,4 +1,4 @@
-PYTHON ?= ../venv/Scripts/python.exe
+PYTHON ?= venv/Scripts/python.exe
 
 .PHONY: check test
 

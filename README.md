@@ -6,51 +6,86 @@
 
 ## 快速开始（先看这里）
 
-要求：Windows、Python 3.11、PostgreSQL 16 + pgvector。作者本机的虚拟环境在 `ai-edu-rag` 上一级目录（`..\venv`），`start.bat` 已按这个路径写好。
+要求：Python 3.11、PostgreSQL 16 + pgvector（可用仓库自带 `docker-compose.yml` 一键启动）。虚拟环境建在仓库根目录 `venv/`；`start.bat`、`check.bat` 会优先使用仓库内 `venv`，其次是 `.venv`，最后才回退到仓库上一级的 `..\venv`。
 
-### 方式一：双击启动（本机推荐）
+### 第 1 步：启动数据库（PostgreSQL 16 + pgvector）
 
-先确认 PostgreSQL 服务是运行状态（PowerShell：`Get-Service postgresql-x64-16` 为 `Running`），然后双击仓库根目录的 `start.bat`。脚本会：
+- **方式 A：Docker（新机器推荐）**：装好 Docker Desktop 后在仓库根目录执行 `docker compose up -d db`。容器使用 `pgvector/pgvector:pg16` 镜像，库名 `edu_rag`、用户 `postgres`、密码 `postgres`、端口 5432，与 `.env.example` 的默认值一致。
+- **方式 B：本机已装 PostgreSQL 16 + pgvector**：确认服务在运行（PowerShell：`Get-Service postgresql-x64-16` 为 `Running`，否则管理员执行 `Start-Service postgresql-x64-16`），并在 `.env` 里填自己的数据库密码。
+- 如果本机 5432 端口已被其他服务占用，改用 Docker 时把 `docker-compose.yml` 的端口映射改成 `"5433:5432"`，同时把 `.env` 的 `DB_PORT` 改为 `5433`。
 
-1. 打开“后端 8000”窗口，启动 `uvicorn app.main:app`；
-2. 打开“界面 7860”窗口，启动 `python -m app.gradio_app`；
-3. 自动打开浏览器访问 `http://127.0.0.1:7860`。
-
-两个命令行窗口要保持打开。接口文档在 `http://127.0.0.1:8000/docs`，健康检查在 `http://127.0.0.1:8000/health`。如果 PostgreSQL 没启动，用管理员 PowerShell 执行：
-
-```powershell
-Start-Service postgresql-x64-16
-```
-
-### 方式二：手动启动（两个 PowerShell 窗口）
-
-在仓库根目录打开两个 PowerShell 窗口（`cd` 到 `ai-edu-rag` 目录）：
-
-**窗口 A（后端）**
-
-```powershell
-..\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
-
-**窗口 B（界面）**
-
-```powershell
-..\venv\Scripts\python.exe -m app.gradio_app
-```
-
-> 若虚拟环境建在仓库目录内（按下方“首次配置”方式），把 `..\venv` 换成 `.\venv` 即可。
-
-等窗口出现 `Application startup complete` 和 `Running on local URL` 后再打开 `http://127.0.0.1:7860`。第一次提问可能有 20 到 40 秒冷启动，演示前先问一句“栈和队列的区别是什么？”预热。
-
-### 首次配置（新克隆仓库时）
+### 第 2 步：创建虚拟环境并安装依赖
 
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-Copy-Item .env.example .env      # 填入自己的 API Key 与数据库密码
+Copy-Item .env.example .env      # 填入自己的 DASHSCOPE_API_KEY 或改用其他 OpenAI 兼容服务
+```
+
+### 第 3 步：下载本地模型（仅首次，约 2GB）
+
+默认从 ModelScope 缓存读取 bge-m3（`~/.cache/modelscope/models/BAAI--bge-m3/snapshots/master`），用下面的命令下到该路径：
+
+```powershell
+.\venv\Scripts\modelscope.exe download BAAI/bge-m3 --local-dir "$env:USERPROFILE\.cache\modelscope\models\BAAI--bge-m3\snapshots\master"
+```
+
+模型放在其他目录时，在 `.env` 或系统环境变量设置 `BGE_M3_PATH=<模型目录>`。重排默认关闭，需要启用时再下载 `BAAI/bge-reranker-base`（放到 `...\BAAI--bge-reranker-base\snapshots\master`，或设置 `BGE_RERANKER_PATH`）。
+
+### 第 4 步：初始化数据库并入库语料
+
+```powershell
 .\venv\Scripts\python.exe scripts\init_db.py
 ```
+
+语料原文不随仓库分发，按 [docs/CORPUS.md](docs/CORPUS.md) 拉取公开资料并入库（CPU 上约 10~20 分钟）：
+
+```powershell
+git clone --depth 1 https://github.com/krahets/hello-algo.git data/_sources/hello-algo
+git clone --depth 1 https://github.com/cworld1/cn-learning.git data/_sources/cn-learning
+git clone --depth 1 https://github.com/fastapi/full-stack-fastapi-template.git data/_sources/fastapi-template
+.\venv\Scripts\python.exe scripts\build_corpus.py
+.\venv\Scripts\python.exe scripts\fetch_python_tutorial.py
+.\venv\Scripts\python.exe scripts\ingest_corpus.py
+```
+
+完成后数据库中有 338 份文档、1779 个文本块（源仓库更新时数字可能略有出入，完整测试要求 `chunks >= 1700`）。
+
+### 第 5 步：启动系统
+
+**Windows 一键启动**：双击仓库根目录 `start.bat`（优先用仓库内 `venv`，找不到会打印创建命令并退出；启动前检查 5432 端口监听）。脚本会打开“后端 8000”和“界面 7860”两个窗口，并自动打开 `http://127.0.0.1:7860`。接口文档在 `http://127.0.0.1:8000/docs`，健康检查在 `http://127.0.0.1:8000/health`。两个命令行窗口保持打开。
+
+**手动启动（两个 PowerShell 窗口）**：
+
+```powershell
+# 窗口 A（后端）
+.\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+# 窗口 B（界面）
+.\venv\Scripts\python.exe -m app.gradio_app
+```
+
+等窗口出现 `Application startup complete` 和 `Running on local URL` 后再打开 `http://127.0.0.1:7860`。第一次提问可能有 20 到 40 秒冷启动，演示前先问一句“栈和队列的区别是什么？”预热。
+
+### 第 6 步：运行测试
+
+```powershell
+.\check.bat -q                                   # 等价于 pytest --cov=packages
+.\venv\Scripts\python.exe -m pytest -q          # 或直接跑 pytest
+```
+
+测试按依赖分三类，`pytest` 会自动检测：缺少数据库或模型时**跳过**对应测试并给出原因，纯单元/接口测试照常执行；设置环境变量 `RAG_TEST_STRICT=1` 可关闭自动跳过、按真实失败处理。
+
+| 类别 | 需要的环境 | 用例数 | 涉及测试 |
+| --- | --- | --- | --- |
+| 纯单元 / 接口 | 无 | 72 | `test_smoke`、`test_artifacts`、`test_ask`（除 1 项流式用例外）、`test_asking`、`test_chunker`、`test_clarify`、`test_exam_api`、`test_feedback`、`test_guard`、`test_hybrid`、`test_parser`、`test_parser_formats`、`test_safety`、`test_usage`、`test_metadata` 的 2 项 |
+| 仅需数据库 | 已初始化并入库 338 份语料 | 22 | `test_bm25`、`test_kb_admin`、`test_source_view`、`test_tickets`、`test_graph` 的 5 项、`test_metadata` 的 1 项 |
+| 需要模型 | 本地 bge-m3 | 7 | `test_grounding` 6 项 + `test_ask` 1 项流式用例 |
+| 数据库 + 模型 | 以上两者 | 3 | `test_ingest` 2 项、`test_graph` 1 项 |
+
+- 无数据库、无模型：**72 passed, 32 skipped**（约 6 秒；本机实测）。
+- 数据库与模型就绪：**104 passed，核心包覆盖率 85%**（1265 条语句 / 190 条未覆盖，`pytest --cov=packages`）。
+- 只想跑不依赖数据库与模型的用例：`pytest -m "not db and not model"`。
 
 ### 复现评测
 
@@ -63,14 +98,16 @@ Copy-Item .env.example .env      # 填入自己的 API Key 与数据库密码
 .\venv\Scripts\python.exe scripts\cost_report.py 20                           # token 用量 / 成本
 ```
 
-### 测试与数据补充脚本
+### 数据补充脚本与管理接口鉴权
 
 ```powershell
-.\check.bat                                         # 等价于 make check：pytest + 核心包覆盖率（102 项，85%）
 .\venv\Scripts\python.exe scripts\backfill_meta.py  # 回填 chunks.meta 的 page 与 kp_code（不重算向量）
 .\venv\Scripts\python.exe scripts\ingest_corpus.py --force  # 强制全量重算向量（更换向量模型或版本后使用）
 .\venv\Scripts\python.exe scripts\build_answer_keys.py  # 生成 eval/eval_answer_keys.json（200 题答案要点）
 ```
+
+- 管理接口默认不鉴权（单机演示模式）：`POST /tickets/{id}/answer`、`POST /tickets/{id}/backfill`、`DELETE /kb/documents`、`POST /kb/reindex`、`PUT /guard/exam`、`POST /guard/exam/clear`。
+- 在 `.env` 设置 `MENTOR_TOKEN=<非空字符串>` 后，上述接口必须带请求头 `X-Mentor-Token: <同值>`，否则返回 401；Gradio 导师端直接调用本地函数，不受影响。该令牌只是轻量校验，不是完整用户认证体系。
 
 ## 目录结构
 
@@ -88,9 +125,10 @@ ai-edu-rag/
 ├── scripts/              # 建库、建语料、入库、延迟/成本打点等脚本
 ├── resources/kg/kg.json  # 轻量课程知识图谱（概念 + 前置知识点）
 ├── eval/                 # 评测集、五组消融、拒答/引用/RAGAS/诱导题脚本与报告、答案要点
-├── tests/                # 单元 / 接口 / 检索测试（22 个文件，102 项，核心包覆盖率 85%）
-├── start.bat             # 本机一键启动：后端 8000 + 界面 7860
+├── tests/                # 单元 / 接口 / 检索测试（22 个文件，104 项，核心包覆盖率 85%；无 DB/模型时自动跳过 32 项）
+├── start.bat             # 本机一键启动：后端 8000 + 界面 7860（优先仓库内 venv）
 ├── check.bat / Makefile  # make check 等价入口：pytest + 覆盖率
+├── docker-compose.yml    # PostgreSQL 16 + pgvector 一键启动
 └── data/                 # 本地课程语料、日志与考试时段配置（不入库）
 ```
 
@@ -115,6 +153,8 @@ ai-edu-rag/
 - [x] 评测集答案要点与标准出处参考（`eval/eval_answer_keys.json`：200 题，170 有依据 + 30 拒答）
 - [x] 工程检查入口 `Makefile` 与 `check.bat`（pytest + `--cov=packages`）
 - [x] 引用原文定位（`GET /kb/source?chunk_id=`：学生端点击引用编号在新标签页打开原始 Markdown 并高亮对应文本块；页面显示页码与知识点代码；语料无页码时定位到来源文件与文本块）
+- [x] 可复现交付：`docker-compose.yml`（PostgreSQL 16 + pgvector）、测试按数据库/模型依赖自动分组与跳过、`start.bat` 优先仓库内 venv
+- [x] 导师端管理接口轻量令牌校验（`.env` 的 `MENTOR_TOKEN`，留空为单机演示不校验；填写后需带 `X-Mentor-Token`）
 
 ## 实测结果（200 条检索评测集：170 条有出处 + 30 条拒答）
 
@@ -126,7 +166,7 @@ ai-edu-rag/
 | RRF + 重排（可选） | 97.6%（166/170） | 7569ms | 8975ms |
 | RRF + 图谱约束 | 97.6%（166/170） | 742ms | 900ms |
 
-分卷：基础卷 50（44+6）、难题卷 40（36+4）、扩展卷 110（90+20）。扩展卷有依据题以「RRF Top-5 命中该源文件」为入库体检条件，**RRF 在扩展卷上的 100% 含构造偏差**，不宜作为无偏估计；混合 vs 纯向量 +2.4pp（170 题多命中 4 题），未达任务书 +10pp，原因见 `docs/CORPUS.md` 与 `docs/KG.md`。
+分卷：基础卷 50（44+6）、难题卷 40（36+4）、扩展卷 110（90+20）。扩展卷有依据题以「RRF Top-5 命中该源文件」为入库体检条件，**RRF 在扩展卷上的 100% 含构造偏差**，不宜作为无偏估计；混合 vs 纯向量 +2.4pp（170 题多命中 4 题），未达任务书 +10pp，原因见 `docs/CORPUS.md` 与 `docs/KG.md`。剔除扩展卷、只用基础卷和难题卷 80 道有依据题对照：纯向量 96.3%（77/80）→ 带权 RRF 100%（80/80），提升 3.75pp，仍未达 +10pp，说明提升幅度主要受纯向量高基线与评测集构造方式限制。
 
 其他实测：拒答（线上口径，Top-5 最高余弦 < 0.57）拒答正确 93.3%（28/30）、误拒 0.6%（1/170）；引用正确率 基础 20 题 100%（72/72）、200 卷 30 题 99.1%（106/107）（句级复核口径；chunk 级严格值 90.3% / 80.4% 同报）；RAGAS Faithfulness 0.9607（80 题）/ 0.9688（200 卷抽 30 题）；诱导题泄露 0/100；首字延迟 P95 1.30s；单次问答 token 均值 输入 994 / 输出 110.1 / 合计 1104.1。
 

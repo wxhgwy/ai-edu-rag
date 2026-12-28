@@ -1,4 +1,5 @@
 """元数据补充测试：知识点代码映射、页码与 kp_code 回填结果。"""
+import pytest
 from sqlalchemy import text
 
 from packages.common.database import SessionLocal
@@ -15,6 +16,7 @@ def test_concepts_for_chunk_fallback_by_content():
     assert isinstance(codes, list) and len(codes) <= 2
 
 
+@pytest.mark.db
 def test_db_chunks_have_page_and_kp_code():
     with SessionLocal() as db:
         total = db.execute(text("select count(*) from chunks")).scalar()

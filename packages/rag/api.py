@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from packages.common.auth import require_mentor_token
 from packages.common.database import get_db
 from packages.rag.backfill import backfill_ticket
 from packages.rag.models import Ticket
@@ -38,7 +39,7 @@ def list_tickets(
     return list(db.scalars(stmt).all())
 
 
-@router.post("/{ticket_id}/answer", response_model=TicketOut)
+@router.post("/{ticket_id}/answer", response_model=TicketOut, dependencies=[Depends(require_mentor_token)])
 def answer_ticket(ticket_id: int, payload: TicketAnswer, db: Session = Depends(get_db)):
     """导师作答：写入 answer，status 置 answered。"""
     ticket = db.get(Ticket, ticket_id)
@@ -51,7 +52,7 @@ def answer_ticket(ticket_id: int, payload: TicketAnswer, db: Session = Depends(g
     return ticket
 
 
-@router.post("/{ticket_id}/backfill")
+@router.post("/{ticket_id}/backfill", dependencies=[Depends(require_mentor_token)])
 def backfill(ticket_id: int):
     """导师作答后一键回灌知识库：Q&A 写入 chunks，工单置 closed。"""
     try:
