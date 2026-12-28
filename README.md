@@ -4,6 +4,10 @@
 
 本项目为本科毕业设计，模块化组织在 `packages/` 下，便于后续并入 AI_EDU 主仓。
 
+> 交付版：标签 **`v1.0-defense`**（2027-01-15 答辩）。复现步骤与预期结果见 [REPRODUCE.md](REPRODUCE.md)；并入 AI_EDU 主系统的接口清单、数据表与接入步骤见 [docs/INTEGRATION.md](docs/INTEGRATION.md)。
+
+> 交付版：标签 **`v1.0-defense`**（2027-01-15 答辩）。复现步骤与预期结果见 [REPRODUCE.md](REPRODUCE.md)；并入 AI_EDU 主系统的接口清单、数据表与接入步骤见 [docs/INTEGRATION.md](docs/INTEGRATION.md)。
+
 ## 快速开始（先看这里）
 
 要求：Python 3.11、PostgreSQL 16 + pgvector（可用仓库自带 `docker-compose.yml` 一键启动）。虚拟环境建在仓库根目录 `venv/`；`start.bat`、`check.bat` 会优先使用仓库内 `venv`，其次是 `.venv`，最后才回退到仓库上一级的 `..\venv`。
@@ -127,7 +131,11 @@ ai-edu-rag/
 │   ├── tools/            # 落地性检查：标出低支撑句子
 │   └── agents/           # 追问引擎、教学流程
 ├── scripts/              # 建库、建语料、入库、延迟/成本打点等脚本
+├── docs/                 # CORPUS.md 语料来源与许可证、KG.md 知识图谱、INTEGRATION.md 并入主系统说明
+├── docs/                 # CORPUS.md 语料来源与许可证、KG.md 知识图谱、INTEGRATION.md 并入主系统说明
 ├── resources/kg/kg.json  # 轻量课程知识图谱（概念 + 前置知识点）
+├── REPRODUCE.md          # v1.0-defense 复现说明：环境、步骤、预期结果与已知边界
+├── REPRODUCE.md          # v1.0-defense 复现说明：环境、步骤、预期结果与已知边界
 ├── eval/                 # 评测集、五组消融、拒答/引用/RAGAS/诱导题脚本与报告、答案要点
 ├── tests/                # 单元 / 接口 / 检索测试（22 个文件，104 项，核心包覆盖率 85%；无 DB/模型时自动跳过 32 项）
 ├── start.bat             # 本机一键启动：后端 8000 + 界面 7860（优先仓库内 venv）
