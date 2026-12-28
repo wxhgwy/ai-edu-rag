@@ -1,42 +1,29 @@
 {
   "items": 20,
-  "cited_sentences": 72,
-  "supported_sentences": 72,
-  "citation_accuracy": 1.0,
-  "cosine_strict_accuracy": 1.0,
-  "cosine_strict_supported": 72,
-  "chunk_level_accuracy": 0.9028,
-  "chunk_level_supported": 65,
-  "fragment_sentences": 4,
+  "cited_sentences": 84,
+  "supported_sentences": 83,
+  "citation_accuracy": 0.9881,
+  "cosine_strict_accuracy": 0.9881,
+  "cosine_strict_supported": 83,
+  "chunk_level_accuracy": 0.7857,
+  "chunk_level_supported": 66,
+  "fragment_sentences": 0,
   "disclaimer_sentences": 0,
   "threshold": 0.65,
-  "uncited_ratio": 0.1163,
-  "generated_at": "2026-12-17 23:37:19",
+  "uncited_ratio": 0.1515,
+  "generated_at": "2026-12-28 11:12:52",
   "rows": [
     {
       "id": 1,
       "question": "数组在头部插入元素的时间复杂度是多少？",
       "rejected": false,
-      "n_citations": 1,
-      "n_sentences": 2,
+      "n_citations": 0,
+      "n_sentences": 1,
       "sentences": [
         {
-          "sentence": "资料中没有直接说明“数组在头部插入元素的时间复杂度”这一表述。",
+          "sentence": "资料中没有这部分内容。",
           "cited": false,
           "support": null
-        },
-        {
-          "sentence": "资料中提到，如果想在数组中间插入一个元素，则需要将该元素之后的所有元素都向后移动一位，之后再把元素赋值给该索引[3]。",
-          "cited": true,
-          "indexes": [
-            3
-          ],
-          "support_chunk": 0.759,
-          "support": 0.759,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
         }
       ]
     },
@@ -44,88 +31,162 @@
       "id": 2,
       "question": "链表相比数组有什么优点和缺点？",
       "rejected": false,
-      "n_citations": 3,
-      "n_sentences": 6,
+      "n_citations": 5,
+      "n_sentences": 14,
       "sentences": [
         {
-          "sentence": "链表相比数组的优点：链表采用分散内存空间存储 [2]，可灵活扩展 [2]，通过更改引用（指针）实现高效的节点插入与删除，",
-          "cited": true,
-          "indexes": [
-            2,
-            2,
-            4,
-            4
-          ],
-          "support_chunk": 0.858,
-          "support": 0.858,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
+          "sentence": "链表相比数组的优点和缺点如下：",
+          "cited": false,
+          "support": null
         },
         {
-          "sentence": "链表相比数组的缺点：链表元素比数组元素占用空间更多 [1]，元素占用内存多 [2]，节点访问效率低 [4]，访问元素为 ",
+          "sentence": "**优点：**",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "1. 链表可以灵活扩展长度 [2]。",
           "cited": true,
           "indexes": [
-            1,
-            2,
-            4,
             2
           ],
-          "support_chunk": 0.858,
-          "support": 0.858,
+          "support_chunk": 0.634,
+          "support": 0.643,
+          "cos_ok": false,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": false
+        },
+        {
+          "sentence": "2. 链表通过更改引用（指针）实现高效的节点插入与删除 [4]。",
+          "cited": true,
+          "indexes": [
+            4
+          ],
+          "support_chunk": 0.693,
+          "support": 0.693,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "链表数据分散在内存各处，缓存是“按行加载”的，因此加载到无效数据的比例更高 [1]；",
+          "sentence": "3. 链表在内存使用上更加灵活 [3]。",
           "cited": true,
           "indexes": [
-            1
+            3
           ],
-          "support_chunk": 0.804,
-          "support": 0.804,
+          "support_chunk": 0.755,
+          "support": 0.755,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "数组比链表的数据访问模式更具“可预测性”，即系统更容易猜出即将被加载的数据 [1]；",
+          "sentence": "4. 链表支持分散内存空间存储，因此容量扩展不受固定长度限制 [2]。",
           "cited": true,
           "indexes": [
-            1
+            2
           ],
-          "support_chunk": 0.789,
-          "support": 0.789,
+          "support_chunk": 0.691,
+          "support": 0.691,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "数组被存储在集中的内存空间中，因此被加载数据附近的数据更有可能即将被访问 [1]；",
+          "sentence": "**缺点：**",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "1. 链表元素占用内存更多，导致缓存中容纳的有效数据量更少 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.725,
-          "support": 0.725,
+          "support_chunk": 0.77,
+          "support": 0.77,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "总体而言，数组具有更高的缓存命中率，因此它在操作效率上通常优于链表 [1]。",
+          "sentence": "2. 链表数据分散在内存各处，加载到无效数据的比例更高，缓存命中率较低 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.858,
-          "support": 0.858,
+          "support_chunk": 0.81,
+          "support": 0.81,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "3. 链表的数据访问模式不如数组具有“可预测性”，预取机制效率较低 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.773,
+          "support": 0.773,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "4. 链表的空间局部性较差，被加载数据附近的数据更不可能即将被访问 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.684,
+          "support": 0.684,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "5. 链表访问元素的效率为 O(n)，低于数组的 O(1) [2]。",
+          "cited": true,
+          "indexes": [
+            2
+          ],
+          "support_chunk": 0.697,
+          "support": 0.697,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "6. 链表节点访问效率低 [4]。",
+          "cited": true,
+          "indexes": [
+            4
+          ],
+          "support_chunk": 0.6,
+          "support": 0.802,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "7. 由于每个元素需要额外的指针（如双向链表需要前驱和后继指针），通常比数组更占用空间 [5]。",
+          "cited": true,
+          "indexes": [
+            5
+          ],
+          "support_chunk": 0.677,
+          "support": 0.677,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -154,52 +215,51 @@
           "ok": true
         },
         {
-          "sentence": "浏览器的前进后退功能本质上是“栈”的体现，当用户访问一个新页面时，该页面会被添加到栈顶；",
+          "sentence": "它的应用场景包括：",
           "cited": false,
           "support": null
         },
         {
-          "sentence": "当用户点击后退按钮时，该页面会从栈顶弹出 [1][2]。",
+          "sentence": "1. 浏览器的前进后退功能本质上是“栈”的体现，当用户访问新页面时添加到栈顶，点击后退时从栈顶弹出 [1]。",
           "cited": true,
           "indexes": [
-            1,
-            2
+            1
           ],
-          "support_chunk": 0.691,
-          "support": 0.691,
+          "support_chunk": 0.772,
+          "support": 0.772,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "撤销（undo）和反撤销（redo）使用两个栈实现，栈 A 用于撤销，栈 B 用于反撤销 [2]。",
+          "sentence": "2. 撤销（undo）和反撤销（redo）可以使用两个栈来实现，其中一个栈用于撤销，另一个用于反撤销 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.688,
-          "support": 0.688,
+          "support_chunk": 0.685,
+          "support": 0.685,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "此外，递归与栈关系密切，“调用栈”和“栈帧空间”这类递归术语已经暗示了递归与栈之间的密切关系 [3]。",
+          "sentence": "3. 递归与栈有密切关系，函数调用时在“调用栈”上分配栈帧存储局部变量、参数等，函数返回时移除栈帧 [3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support_chunk": 0.794,
-          "support": 0.794,
+          "support_chunk": 0.839,
+          "support": 0.839,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "资料中没有其他关于栈应用场景的内容。",
+          "sentence": "资料中没有覆盖的其他具体应用场景内容。",
           "cited": false,
           "support": null
         }
@@ -209,56 +269,43 @@
       "id": 4,
       "question": "双端队列和普通队列有什么区别？",
       "rejected": false,
-      "n_citations": 3,
-      "n_sentences": 4,
+      "n_citations": 2,
+      "n_sentences": 3,
       "sentences": [
         {
-          "sentence": "普通队列仅能删除头部元素或在尾部添加元素[2]。",
+          "sentence": "普通队列仅能删除头部元素或在尾部添加元素 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.709,
-          "support": 0.709,
+          "support_chunk": 0.712,
+          "support": 0.712,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "双向队列允许在头部和尾部执行元素的添加或删除操作[2]。",
+          "sentence": "双向队列提供了更高的灵活性，允许在头部和尾部执行元素的添加或删除操作 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.845,
-          "support": 0.845,
+          "support_chunk": 0.836,
+          "support": 0.836,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "对于双向队列而言，头部和尾部都可以执行入队和出队操作[1]。",
+          "sentence": "对于双向队列而言，头部和尾部都可以执行入队和出队操作 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
           "support_chunk": 0.759,
           "support": 0.759,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "双向队列兼具栈与队列的逻辑，因此它可以实现这两者的所有应用场景，同时提供更高的自由度[4]。",
-          "cited": true,
-          "indexes": [
-            4
-          ],
-          "support_chunk": 0.7,
-          "support": 0.7,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -271,7 +318,7 @@
       "question": "快速排序的分区过程是怎么做的？",
       "rejected": false,
       "n_citations": 1,
-      "n_sentences": 4,
+      "n_sentences": 5,
       "sentences": [
         {
           "sentence": "快速排序的核心操作是“哨兵划分”，其目标是选择数组中的某个元素作为“基准数”，将所有小于基准数的元素移到其左侧，而大于基",
@@ -287,39 +334,52 @@
           "ok": true
         },
         {
-          "sentence": "具体来说，选取数组最左端元素作为基准数，初始化两个指针 `i` 和 `j` 分别指向数组的两端[1]。",
+          "sentence": "具体流程如下：首先选取数组最左端元素作为基准数，初始化两个指针 i 和 j 分别指向数组的两端 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.647,
-          "support": 0.975,
+          "support_chunk": 0.636,
+          "support": 0.924,
           "cos_ok": true,
           "chunk_ok": false,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "设置一个循环，在每轮中使用 `i`（`j`）分别寻找第一个比基准数大（小）的元素，然后交换这两个元素[1]。",
+          "sentence": "然后设置一个循环，在每轮中使用 i（j）分别寻找第一个比基准数大（小）的元素，然后交换这两个元素 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.65,
-          "support": 0.65,
+          "support_chunk": 0.672,
+          "support": 0.672,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "循环执行上述步骤，直到 `i` 和 `j` 相遇时停止，最后将基准数交换至两个子数组的分界线[1]。",
+          "sentence": "接着循环执行上述步骤，直到 i 和 j 相遇时停止 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.571,
-          "support": 0.934,
+          "support_chunk": 0.468,
+          "support": 0.758,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "最后将基准数交换至两个子数组的分界线 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.553,
+          "support": 0.814,
           "cos_ok": true,
           "chunk_ok": false,
           "disclaimer": false,
@@ -332,29 +392,16 @@
       "question": "归并排序的时间复杂度是多少？",
       "rejected": false,
       "n_citations": 1,
-      "n_sentences": 2,
+      "n_sentences": 1,
       "sentences": [
         {
-          "sentence": "归并排序的时间复杂度为 O(n log n)[4]。",
+          "sentence": "归并排序的时间复杂度为 O(n \\log n) [4]。",
           "cited": true,
           "indexes": [
             4
           ],
-          "support_chunk": 0.696,
-          "support": 0.696,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "划分产生高度为 log n 的递归树，每层合并的总操作数量为 n，因此总体时间复杂度为 O(n log n)[4]。",
-          "cited": true,
-          "indexes": [
-            4
-          ],
-          "support_chunk": 0.716,
-          "support": 0.716,
+          "support_chunk": 0.707,
+          "support": 0.707,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -367,49 +414,59 @@
       "question": "冒泡排序可以怎么优化？",
       "rejected": false,
       "n_citations": 2,
-      "n_sentences": 5,
+      "n_sentences": 4,
       "sentences": [
         {
-          "sentence": "冒泡排序通过交换相邻元素来实现排序。",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "[1] 可以增加一个标志位 `flag` 来监测某轮“冒泡”中是否执行了交换操作，如果某轮没有执行任何交换操作，说明数组",
+          "sentence": "可以通过添加一个标志位来实现提前返回，从而将冒泡排序的最佳时间复杂度优化到 O(n) [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.704,
-          "support": 0.704,
+          "support_chunk": 0.774,
+          "support": 0.774,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "[2] 经过优化，冒泡排序的最差时间复杂度和平均时间复杂度仍为 O(n^2)；",
+          "sentence": "如果发现某轮“冒泡”中没有执行任何交换操作，说明数组已经完成排序，可直接返回结果 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.76,
-          "support": 0.76,
+          "support_chunk": 0.767,
+          "support": 0.767,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "但当输入数组完全有序时，可达到最佳时间复杂度 O(n)。",
-          "cited": false,
-          "support": null
+          "sentence": "因此，可以增加一个标志位 `flag` 来监测这种情况，一旦出现就立即返回 [2]。",
+          "cited": true,
+          "indexes": [
+            2
+          ],
+          "support_chunk": 0.558,
+          "support": 1.0,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
         },
         {
-          "sentence": "[2]",
+          "sentence": "经过优化，当输入数组完全有序时，可达到最佳时间复杂度 O(n) [2]。",
           "cited": true,
-          "fragment": true,
-          "support": null
+          "indexes": [
+            2
+          ],
+          "support_chunk": 0.699,
+          "support": 0.699,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
         }
       ]
     },
@@ -417,69 +474,61 @@
       "id": 8,
       "question": "堆排序的实现步骤是怎样的？",
       "rejected": false,
-      "n_citations": 2,
+      "n_citations": 1,
       "n_sentences": 5,
       "sentences": [
         {
-          "sentence": "堆排序的算法流程如下：输入数组并建立大顶堆，完成后最大元素位于堆顶[1]。",
+          "sentence": "堆排序的实现步骤如下：",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "1. 输入数组并建立大顶堆，完成后最大元素位于堆顶 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.867,
-          "support": 0.867,
+          "support_chunk": 0.714,
+          "support": 0.714,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "将堆顶元素（第一个元素）与堆底元素（最后一个元素）交换，完成交换后堆的长度减 1，已排序元素数量加 1[1]。",
+          "sentence": "2. 将堆顶元素（第一个元素）与堆底元素（最后一个元素）交换，完成交换后堆的长度减 1，已排序元素数量加 1 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.763,
-          "support": 0.763,
+          "support_chunk": 0.766,
+          "support": 0.766,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "从堆顶元素开始，从顶到底执行堆化操作（sift down），完成堆化后堆的性质得到修复[1]。",
+          "sentence": "3. 从堆顶元素开始，从顶到底执行堆化操作（sift down），完成堆化后堆的性质得到修复 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.691,
-          "support": 0.691,
+          "support_chunk": 0.69,
+          "support": 0.69,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "循环执行交换和堆化这两步，循环 n - 1 轮后即可完成数组排序[1]。",
+          "sentence": "4. 循环执行第 2 步和第 3 步，循环 n - 1 轮后，即可完成数组排序 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.775,
-          "support": 0.775,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "在代码实现中，由于堆的长度会随着提取最大元素而减小，因此需要给 `sift_down()` 函数添加一个长度参数 n，用",
-          "cited": true,
-          "indexes": [
-            4
-          ],
-          "support_chunk": 0.747,
-          "support": 0.747,
+          "support_chunk": 0.702,
+          "support": 0.702,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -491,69 +540,58 @@
       "id": 9,
       "question": "计数排序适用于什么类型的数据？",
       "rejected": false,
-      "n_citations": 4,
-      "n_sentences": 5,
+      "n_citations": 3,
+      "n_sentences": 4,
       "sentences": [
         {
-          "sentence": "计数排序通常应用于整数数组[2]。",
+          "sentence": "计数排序通常应用于整数数组 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.813,
-          "support": 0.813,
+          "support_chunk": 0.804,
+          "support": 0.804,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "计数排序只适用于非负整数[3]。",
+          "sentence": "它只适用于非负整数 [3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support_chunk": 0.697,
-          "support": 0.697,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "若想将其用于其他类型的数据，需要确保这些数据可以转换为非负整数，并且在转换过程中不能改变各个元素之间的相对大小关系[3]",
-          "cited": true,
-          "indexes": [
-            3
-          ],
-          "support_chunk": 0.645,
-          "support": 1.0,
+          "support_chunk": 0.544,
+          "support": 0.803,
           "cos_ok": true,
           "chunk_ok": false,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "计数排序适用于数据量大但数据范围较小的情况[1]。",
+          "sentence": "若想将其用于其他类型的数据，需要确保这些数据可以转换为非负整数，并且在转换过程中不能改变各个元素之间的相对大小关系 [1",
           "cited": true,
           "indexes": [
-            1
+            1,
+            3
           ],
-          "support_chunk": 0.76,
-          "support": 0.76,
+          "support_chunk": 0.723,
+          "support": 0.723,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "计数排序适用于数据量大但数据范围有限的情况，并且要求数据能够转换为正整数[5]。",
+          "sentence": "例如，对于包含负数的整数数组，可以先给所有数字加上一个常数，将全部数字转化为正数，排序完成后再转换回去 [1][3]。",
           "cited": true,
           "indexes": [
-            5
+            1,
+            3
           ],
-          "support_chunk": 0.696,
-          "support": 0.696,
+          "support_chunk": 0.837,
+          "support": 0.837,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -566,29 +604,34 @@
       "question": "二分查找的前提条件是什么？",
       "rejected": false,
       "n_citations": 1,
-      "n_sentences": 2,
+      "n_sentences": 3,
       "sentences": [
         {
-          "sentence": "二分查找仅适用于有序数据[1]。",
+          "sentence": "二分查找的前提条件主要包括以下几点：",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "1. 数据必须是有序的，因为二分查找仅适用于有序数据 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.702,
-          "support": 0.702,
+          "support_chunk": 0.742,
+          "support": 0.742,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "二分查找仅适用于数组[1]。",
+          "sentence": "2. 数据结构必须是数组，因为二分查找需要跳跃式访问元素，而链表等结构不适合这种访问方式 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.692,
-          "support": 0.692,
+          "support_chunk": 0.758,
+          "support": 0.758,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -600,56 +643,100 @@
       "id": 11,
       "question": "哈希冲突有哪些解决方法？",
       "rejected": false,
-      "n_citations": 1,
-      "n_sentences": 4,
+      "n_citations": 3,
+      "n_sentences": 8,
       "sentences": [
         {
-          "sentence": "哈希冲突的解决方法包括：每当遇到哈希冲突时进行哈希表扩容，直至冲突消失为止[1]；",
+          "sentence": "解决哈希冲突的方法主要包括以下策略：",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "1.  **哈希表扩容**：每当遇到哈希冲突时，进行哈希表扩容，直至冲突消失为止 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.788,
-          "support": 0.788,
+          "support_chunk": 0.769,
+          "support": 0.769,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "改良哈希表数据结构，使得哈希表可以在出现哈希冲突时正常工作[1]；",
+          "sentence": "此方法简单粗暴且有效，但效率太低，因为需要进行大量的数据搬运与哈希值计算 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.765,
-          "support": 0.765,
+          "support_chunk": 0.649,
+          "support": 0.92,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "为了提升效率，可以仅在必要时（即当哈希冲突比较严重时）才执行扩容操作 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.712,
+          "support": 0.712,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "仅在必要时，即当哈希冲突比较严重时，才执行扩容操作[1]。",
+          "sentence": "2.  **改良哈希表数据结构**：使得哈希表可以在出现哈希冲突时正常工作 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.652,
-          "support": 0.652,
+          "support_chunk": 0.769,
+          "support": 0.769,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "哈希表的结构改良方法主要包括“链式地址”和“开放寻址”[1]。",
+          "sentence": "具体的结构改良方法主要包括“链式地址”和“开放寻址” [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.684,
-          "support": 0.684,
+          "support_chunk": 0.596,
+          "support": 0.893,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "3.  **优化哈希算法设计**：通过改进哈希算法 `hash()` 的设计来降低哈希冲突的发生概率 [3]。",
+          "cited": true,
+          "indexes": [
+            3
+          ],
+          "support_chunk": 0.731,
+          "support": 0.731,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "哈希算法应具备确定性、高效率以及使键值对均匀分布的特点，从而减少哈希冲突 [5]。",
+          "cited": true,
+          "indexes": [
+            5
+          ],
+          "support_chunk": 0.841,
+          "support": 0.841,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -662,29 +749,42 @@
       "question": "哈希表的负载因子和扩容是什么关系？",
       "rejected": false,
       "n_citations": 1,
-      "n_sentences": 2,
+      "n_sentences": 3,
       "sentences": [
         {
-          "sentence": "负载因子是哈希表的一个重要概念，其定义为哈希表的元素数量除以桶数量，用于衡量哈希冲突的严重程度，也常作为哈希表扩容的触发",
+          "sentence": "负载因子是哈希表的一个重要概念，其定义为哈希表的元素数量除以桶数量，用于衡量哈希冲突的严重程度 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.78,
-          "support": 0.78,
+          "support_chunk": 0.752,
+          "support": 0.752,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "例如在 Java 中，当负载因子超过 0.75 时，系统会将哈希表扩容至原先的 2 倍[1]。",
+          "sentence": "负载因子也常作为哈希表扩容的触发条件 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.816,
-          "support": 0.816,
+          "support_chunk": 0.724,
+          "support": 0.724,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "例如在 Java 中，当负载因子超过 0.75 时，系统会将哈希表扩容至原先的 2 倍 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.817,
+          "support": 0.817,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -700,54 +800,69 @@
       "n_sentences": 5,
       "sentences": [
         {
-          "sentence": "层序遍历从顶部到底部逐层遍历二叉树，并在每一层按照从左到右的顺序访问节点。",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "[1] 层序遍历本质上属于广度优先遍历，它体现了一种“一圈一圈向外扩展”的逐层遍历方式。",
+          "sentence": "二叉树的层序遍历本质上属于广度优先遍历（breadth-first traversal），也称广度优先搜索（breadt",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.766,
-          "support": 0.766,
+          "support_chunk": 0.854,
+          "support": 0.854,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "[1] 广度优先遍历通常借助“队列”来实现，队列遵循“先进先出”的规则，而广度优先遍历则遵循“逐层推进”的规则，两者背后",
+          "sentence": "它从顶部到底部逐层遍历二叉树，并在每一层按照从左到右的顺序访问节点[1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.759,
-          "support": 0.759,
+          "support_chunk": 0.787,
+          "support": 0.787,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "[1] 二叉树的层序遍历通常通过队列来实现。",
+          "sentence": "这种遍历方式体现了“一圈一圈向外扩展”的逐层遍历方式[2]。",
           "cited": true,
           "indexes": [
-            1
+            2
           ],
-          "support_chunk": 0.841,
-          "support": 0.841,
+          "support_chunk": 0.582,
+          "support": 0.692,
           "cos_ok": true,
-          "chunk_ok": true,
+          "chunk_ok": false,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "[2][3]",
+          "sentence": "实现层序遍历通常借助“队列”来实现[3]。",
           "cited": true,
-          "fragment": true,
-          "support": null
+          "indexes": [
+            3
+          ],
+          "support_chunk": 0.604,
+          "support": 0.756,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "队列遵循“先进先出”的规则，而广度优先遍历则遵循“逐层推进”的规则，两者背后的思想是一致的[1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.687,
+          "support": 0.687,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
         }
       ]
     },
@@ -755,30 +870,17 @@
       "id": 14,
       "question": "AVL 树失衡后有哪几种旋转操作？",
       "rejected": false,
-      "n_citations": 2,
-      "n_sentences": 2,
+      "n_citations": 1,
+      "n_sentences": 1,
       "sentences": [
         {
-          "sentence": "根据节点失衡情况的不同，旋转操作分为四种：右旋、左旋、先右旋后左旋、先左旋后右旋 [3]。",
+          "sentence": "AVL 树失衡后的旋转操作分为四种：右旋、左旋、先右旋后左旋、先左旋后右旋 [3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support_chunk": 0.686,
-          "support": 0.686,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "四种失衡情况分别需要采用右旋、先左旋后右旋、先右旋后左旋、左旋的操作 [4]。",
-          "cited": true,
-          "indexes": [
-            4
-          ],
-          "support_chunk": 0.803,
-          "support": 0.803,
+          "support_chunk": 0.713,
+          "support": 0.713,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -790,72 +892,156 @@
       "id": 15,
       "question": "图的广度优先遍历和深度优先遍历有什么区别？",
       "rejected": false,
-      "n_citations": 4,
-      "n_sentences": 5,
+      "n_citations": 5,
+      "n_sentences": 14,
       "sentences": [
         {
-          "sentence": "广度优先遍历是一种由近及远的遍历方式，从某个节点出发，始终优先访问距离最近的顶点，并一层层向外扩张[2]。",
+          "sentence": "图的广度优先遍历和深度优先遍历在访问策略、实现方式和思想原则上存在以下区别：",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "**1. 访问策略与规则不同**",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "广度优先遍历是一种由近及远的遍历方式，从某个节点出发，始终优先访问距离最近的顶点，并一层层向外扩张 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.772,
-          "support": 0.772,
+          "support_chunk": 0.776,
+          "support": 0.776,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "广度优先遍历通常借助“队列”来实现，队列遵循“先进先出”的规则，而广度优先遍历则遵循“逐层推进”的规则，两者背后的思想是",
+          "sentence": "它遵循“逐层推进”的规则 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.865,
-          "support": 0.865,
+          "support_chunk": 0.606,
+          "support": 0.734,
           "cos_ok": true,
-          "chunk_ok": true,
+          "chunk_ok": false,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "深度优先遍历体现了一种“先走到尽头，再回溯继续”的遍历方式[1][3]。",
-          "cited": true,
-          "indexes": [
-            1,
-            3
-          ],
-          "support_chunk": 0.798,
-          "support": 0.798,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "深度优先搜索通常基于递归实现[3]。",
+          "sentence": "深度优先遍历体现了一种“先走到尽头，再回溯继续”的遍历方式 [3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support_chunk": 0.79,
-          "support": 0.79,
+          "support_chunk": 0.797,
+          "support": 0.797,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "在深度优先遍历中，需要借助一个哈希集合 `visited` 来记录已被访问的顶点，以避免重复访问顶点[5]。",
+          "sentence": "它就像是绕着整棵二叉树的外围“走”一圈，在每个节点都会遇到三个位置，分别对应前序遍历、中序遍历和后序遍历 [3]。",
+          "cited": true,
+          "indexes": [
+            3
+          ],
+          "support_chunk": 0.66,
+          "support": 0.66,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "**2. 核心数据结构与实现方式不同**",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "广度优先遍历通常借助“队列”来实现 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.827,
+          "support": 0.827,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "队列具有“先入先出”的性质，这与 BFS 的“由近及远”的思想异曲同工 [2]。",
+          "cited": true,
+          "indexes": [
+            2
+          ],
+          "support_chunk": 0.636,
+          "support": 1.0,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "深度优先搜索通常基于递归实现 [4]。",
+          "cited": true,
+          "indexes": [
+            4
+          ],
+          "support_chunk": 0.543,
+          "support": 0.72,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "这种“走到尽头再返回”的算法范式通常基于递归来实现 [5]。",
           "cited": true,
           "indexes": [
             5
           ],
-          "support_chunk": 0.727,
-          "support": 0.727,
+          "support_chunk": 0.739,
+          "support": 0.739,
           "cos_ok": true,
           "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "**3. 思想原则的一致性对比**",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "广度优先遍历遵循“逐层推进”的规则，而队列遵循“先进先出”的规则，两者背后的思想是一致的 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.777,
+          "support": 0.777,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "深度优先遍历则通过“递”（开启新方法访问下一个节点）和“归”（函数返回，代表当前节点已访问完毕）两个逆向的部分来工作 [",
+          "cited": true,
+          "indexes": [
+            4
+          ],
+          "support_chunk": 0.638,
+          "support": 0.705,
+          "cos_ok": true,
+          "chunk_ok": false,
           "disclaimer": false,
           "ok": true
         }
@@ -866,18 +1052,20 @@
       "question": "动态规划的解题步骤是什么？",
       "rejected": false,
       "n_citations": 1,
-      "n_sentences": 2,
+      "n_sentences": 1,
       "sentences": [
         {
-          "sentence": "动态规划的解题流程会因问题的性质和难度而有所不同，但通常遵循以下步骤：描述决策，定义状态，建立 dp 表，推导状态转移方",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "[1]",
+          "sentence": "动态规划的解题流程通常遵循以下步骤：描述决策，定义状态，建立 dp 表，推导状态转移方程，确定边界条件等 [1]。",
           "cited": true,
-          "fragment": true,
-          "support": null
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.822,
+          "support": 0.822,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
         }
       ]
     },
@@ -885,82 +1073,82 @@
       "id": 17,
       "question": "0-1 背包问题的状态转移方程怎么推导？",
       "rejected": false,
-      "n_citations": 2,
+      "n_citations": 3,
       "n_sentences": 6,
       "sentences": [
         {
-          "sentence": "0-1 背包问题中，对于每个物品都有不放入和放入两种决策 [4]。",
+          "sentence": "0-1 背包问题可以看作一个由 n 轮决策组成的过程，对于每个物体都有不放入和放入两种决策 [4]。",
           "cited": true,
           "indexes": [
             4
           ],
-          "support_chunk": 0.785,
-          "support": 0.785,
+          "support_chunk": 0.821,
+          "support": 0.821,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "不放入物品 i 时，背包容量不变，状态变化为 [i-1, c] [5]。",
+          "sentence": "由此可得状态定义为当前物品编号 i 和背包容量 c ，记为 [i, c] [4]。",
           "cited": true,
           "indexes": [
-            5
+            4
           ],
-          "support_chunk": 0.747,
-          "support": 0.747,
+          "support_chunk": 0.673,
+          "support": 0.673,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "放入物品 i 时，背包容量减少 wgt[i-1]，价值增加 val[i-1]，状态变化为 [i-1, c-wgt[i-1",
+          "sentence": "最大价值 dp[i, c] 等于不放入物品 i 和放入物品 i 两种方案中价值更大的那一个 [5]。",
           "cited": true,
           "indexes": [
             5
           ],
-          "support_chunk": 0.772,
-          "support": 0.772,
+          "support_chunk": 0.73,
+          "support": 0.73,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "由此可得最大价值 dp[i, c] 等于不放入物品 i 和放入物品 i 两种方案中价值更大的那一个 [5]。",
+          "sentence": "具体而言，不放入物品 i 时，状态转移至 [i-1, c] [3]。",
+          "cited": true,
+          "indexes": [
+            3
+          ],
+          "support_chunk": 0.641,
+          "support": 0.776,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "若放入物品 i，背包容量减少 wgt[i-1]，价值增加 val[i-1]，状态变化为 [i-1, c-wgt[i-1]",
           "cited": true,
           "indexes": [
             5
           ],
-          "support_chunk": 0.738,
-          "support": 0.738,
+          "support_chunk": 0.779,
+          "support": 0.779,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "因此状态转移方程为：dp[i, c] = max(dp[i-1, c], dp[i-1, c - wgt[i-1]] +",
+          "sentence": "由此可推导出状态转移方程：dp[i, c] = \\max(dp[i-1, c], dp[i-1, c - wgt[i-1",
           "cited": true,
           "indexes": [
             5
           ],
-          "support_chunk": 0.753,
-          "support": 0.753,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "需要注意的是，若当前物品重量 wgt[i - 1] 超出剩余背包容量 c，则只能选择不放入背包 [5]。",
-          "cited": true,
-          "indexes": [
-            5
-          ],
-          "support_chunk": 0.707,
-          "support": 0.707,
+          "support_chunk": 0.741,
+          "support": 0.741,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -973,10 +1161,109 @@
       "question": "编辑距离是怎么计算出来的？",
       "rejected": false,
       "n_citations": 5,
-      "n_sentences": 10,
+      "n_sentences": 8,
       "sentences": [
         {
-          "sentence": "编辑距离（Levenshtein 距离）指两个字符串之间互相转换的最少修改次数，通常用于在信息检索和自然语言处理中度量两",
+          "sentence": "编辑距离，也称 Levenshtein 距离，指两个字符串之间互相转换的最少修改次数 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.828,
+          "support": 0.828,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "其计算基于动态规划思路，状态定义为将 s 的前 i 个字符更改为 t 的前 j 个字符所需的最少编辑步数 [2][3]。",
+          "cited": true,
+          "indexes": [
+            2,
+            3
+          ],
+          "support_chunk": 0.737,
+          "support": 0.737,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "在计算过程中，若 s[i-1] 不等于 t[j-1]，具有添加、删除、替换三种决策，对应的状态转移方程为：dp[i, j",
+          "cited": true,
+          "indexes": [
+            5
+          ],
+          "support_chunk": 0.841,
+          "support": 0.841,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "若 s[i-1] 等于 t[j-1]，无须编辑当前字符，状态转移方程为：dp[i, j] = dp[i-1, j-1] ",
+          "cited": true,
+          "indexes": [
+            5
+          ],
+          "support_chunk": 0.88,
+          "support": 0.88,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "边界条件如下：当两字符串都为空时，编辑步数为 0，即 dp[0, 0] = 0；",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "当 s 为空但 t 不为空时，最少编辑步数等于 t 的长度，即首行 dp[0, j] = j；",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "当 s 不为空但 t 为空时，最少编辑步数等于 s 的长度，即首列 dp[i, 0] = i [5]。",
+          "cited": true,
+          "indexes": [
+            5
+          ],
+          "support_chunk": 0.761,
+          "support": 0.761,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "由于解 dp[i, j] 依赖左方、上方、左上方的解，因此通过两层循环正序遍历整个 dp 表即可 [4][5]。",
+          "cited": true,
+          "indexes": [
+            4,
+            5
+          ],
+          "support_chunk": 0.721,
+          "support": 0.721,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "question": "贪心算法需要满足什么条件才能保证最优解？",
+      "rejected": false,
+      "n_citations": 1,
+      "n_sentences": 3,
+      "sentences": [
+        {
+          "sentence": "贪心算法要保证找到最优解，主要关注问题的两个性质：贪心选择性质和最优子结构 [1]。",
           "cited": true,
           "indexes": [
             1
@@ -989,180 +1276,30 @@
           "ok": true
         },
         {
-          "sentence": "其定义为从一个字符串到另一个字符串的最少编辑步数，编辑操作包括添加、删除、替换[2][3]。",
-          "cited": true,
-          "indexes": [
-            2,
-            3
-          ],
-          "support_chunk": 0.733,
-          "support": 0.733,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "编辑距离问题的状态定义为将 s 的前 i 个字符更改为 t 的前 j 个字符所需的最少编辑步数[2][3]。",
-          "cited": true,
-          "indexes": [
-            2,
-            3
-          ],
-          "support_chunk": 0.865,
-          "support": 0.865,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "当 s[i-1] ≠ t[j-1] 时，具有三种决策：添加、删除、替换，它们都有相应的剩余子问题，据此可以找出最优子结构",
-          "cited": true,
-          "indexes": [
-            2
-          ],
-          "support_chunk": 0.677,
-          "support": 0.677,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "当 s[i-1] 和 t[j-1] 相同时，无须编辑当前字符，这种情况下的状态转移方程为 dp[i, j] = dp[i",
-          "cited": true,
-          "indexes": [
-            5
-          ],
-          "support_chunk": 0.85,
-          "support": 0.85,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "当 s[i-1] ≠ t[j-1] 时，对应的状态转移方程为 dp[i, j] = min(dp[i, j-1], dp",
-          "cited": true,
-          "indexes": [
-            5
-          ],
-          "support_chunk": 0.821,
-          "support": 0.821,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "边界条件方面，当两字符串都为空时，编辑步数为 0，即 dp[0, 0] = 0；",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "当 s 为空但 t 不为空时，首行 dp[0, j] = j；",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "当 s 不为空但 t 为空时，首列 dp[i, 0] = i[5]。",
-          "cited": true,
-          "indexes": [
-            5
-          ],
-          "support_chunk": 0.622,
-          "support": 0.874,
-          "cos_ok": true,
-          "chunk_ok": false,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "解 dp[i, j] 依赖左方、上方、左上方的解，因此通过两层循环正序遍历整个 dp 表即可[4][5]。",
-          "cited": true,
-          "indexes": [
-            4,
-            5
-          ],
-          "support_chunk": 0.725,
-          "support": 0.725,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        }
-      ]
-    },
-    {
-      "id": 19,
-      "question": "贪心算法需要满足什么条件才能保证最优解？",
-      "rejected": false,
-      "n_citations": 2,
-      "n_sentences": 6,
-      "sentences": [
-        {
-          "sentence": "贪心算法要保证找到最优解，主要关注问题的两个性质。",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "[1] 其一是贪心选择性质：只有当局部最优选择始终可以导致全局最优解时，贪心算法才能保证得到最优解。",
+          "sentence": "其中，贪心选择性质是指只有当局部最优选择始终可以导致全局最优解时，贪心算法才能保证得到最优解 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.792,
-          "support": 0.792,
+          "support_chunk": 0.764,
+          "support": 0.764,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "[1] 其二是最优子结构：原问题的最优解包含子问题的最优解。",
+          "sentence": "此外，原问题的最优解还需要包含子问题的最优解，即具备最优子结构 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.6,
-          "support": 0.917,
+          "support_chunk": 0.621,
+          "support": 0.882,
           "cos_ok": true,
           "chunk_ok": false,
           "disclaimer": false,
           "ok": true
-        },
-        {
-          "sentence": "[1] 适合用贪心算法求解的问题具有这两大性质，其中贪心选择性质代表贪心策略的有效性。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support_chunk": 0.802,
-          "support": 0.802,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "[2] 对于某些复杂问题，贪心选择性质的证明并不简单，相对来说证伪更加容易。",
-          "cited": true,
-          "indexes": [
-            2
-          ],
-          "support_chunk": 0.639,
-          "support": 0.928,
-          "cos_ok": true,
-          "chunk_ok": false,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "[2]",
-          "cited": true,
-          "fragment": true,
-          "support": null
         }
       ]
     },
@@ -1171,44 +1308,57 @@
       "question": "N 皇后问题有哪些约束条件？",
       "rejected": false,
       "n_citations": 2,
-      "n_sentences": 3,
+      "n_sentences": 4,
       "sentences": [
         {
-          "sentence": "N 皇后问题的约束条件有行约束、列约束、主对角线和次对角线约束 [2]。",
+          "sentence": "n 皇后问题的约束条件包括多个皇后不能在同一行、同一列、同一条对角线上 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.777,
+          "support": 0.777,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "其中，对角线分为主对角线和次对角线两种 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.445,
+          "support": 0.907,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "为了满足行约束，通常采用逐行放置的策略，保证每一行放置一个皇后 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.676,
-          "support": 0.676,
+          "support_chunk": 0.662,
+          "support": 0.662,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "多个皇后不能在同一行、同一列、同一条对角线上 [1]。",
+          "sentence": "对于列约束和对角线约束，需要确保所有皇后两两之间无法攻击对方 [2]。",
           "cited": true,
           "indexes": [
-            1
+            2
           ],
-          "support_chunk": 0.673,
-          "support": 0.673,
+          "support_chunk": 0.65,
+          "support": 0.65,
           "cos_ok": true,
           "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "对角线分为主对角线 `\\` 和次对角线 `/` 两种 [1]。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support_chunk": 0.439,
-          "support": 0.97,
-          "cos_ok": true,
-          "chunk_ok": false,
           "disclaimer": false,
           "ok": true
         }

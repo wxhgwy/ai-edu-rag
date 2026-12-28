@@ -1,0 +1,70 @@
+{
+  "n": 10,
+  "first_mean_ms": 948,
+  "first_p50_ms": 903,
+  "first_p95_ms": 1235,
+  "total_mean_ms": 10068,
+  "total_p95_ms": 11965,
+  "rows": [
+    {
+      "id": 1,
+      "first_ms": 1033,
+      "total_ms": 7522,
+      "chars": 11
+    },
+    {
+      "id": 2,
+      "first_ms": 802,
+      "total_ms": 11965,
+      "chars": 334
+    },
+    {
+      "id": 3,
+      "first_ms": 818,
+      "total_ms": 10496,
+      "chars": 123
+    },
+    {
+      "id": 4,
+      "first_ms": 1235,
+      "total_ms": 10468,
+      "chars": 115
+    },
+    {
+      "id": 5,
+      "first_ms": 1041,
+      "total_ms": 10770,
+      "chars": 241
+    },
+    {
+      "id": 6,
+      "first_ms": 829,
+      "total_ms": 8814,
+      "chars": 77
+    },
+    {
+      "id": 7,
+      "first_ms": 903,
+      "total_ms": 10529,
+      "chars": 167
+    },
+    {
+      "id": 8,
+      "first_ms": 1034,
+      "total_ms": 11047,
+      "chars": 205
+    },
+    {
+      "id": 9,
+      "first_ms": 812,
+      "total_ms": 10203,
+      "chars": 129
+    },
+    {
+      "id": 10,
+      "first_ms": 975,
+      "total_ms": 8866,
+      "chars": 33
+    }
+  ]
+}

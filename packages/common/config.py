@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     # 云端 LLM（OpenAI 兼容接口）。以下字段给默认值，保证没有 .env 时也能导入应用与收集测试；
     # 真正调用模型前必须在 .env 里填自己的地址、模型名与 Key。
     llm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-    llm_model: str = "qwen-turbo"
+    llm_model: str = "qwen3.7-flash"
     dashscope_api_key: str = ""
 
     # PostgreSQL 16 + pgvector。默认值与 docker-compose.yml 的 db 服务一致；用本机 PostgreSQL 时在 .env 覆盖
@@ -46,7 +46,7 @@ class Settings(BaseSettings):
     rag_support_threshold: float = 0.65
     rag_course_filter: bool = True       # 识别出课程时只在本课程内检索，防跨课程同名词误召回
     rag_clarify_enabled: bool = True     # 明显信息不足的短问题先追问澄清（不检索、不调模型）
-    # 思考型模型（如 deepseek-v4.1-flash）会先吐一段 reasoning_content，实测把首字延迟从 ~3s 拉到 4~38s。
+    # 思考型模型会先吐一段 reasoning_content，实测把首字延迟从 ~1s 拉到数十秒。
     # 打开此开关时传 enable_thinking=False 关闭思考；换成不支持该参数的服务（如本地 Ollama）时置为 false。
     llm_disable_thinking: bool = True
     # 成本折算单价（元 / 百万 token），按所用服务的账单口径填；留 0 表示只统计 token 不折算金额

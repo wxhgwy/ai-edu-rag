@@ -89,13 +89,17 @@ git clone --depth 1 https://github.com/fastapi/full-stack-fastapi-template.git d
 
 ### 复现评测
 
+当前 `.env` 模型为通义千问 `qwen3.7-flash`（2026-12-28 由 `deepseek-v4.1-flash` 基线切回，基线报告归档在 `eval/baseline_deepseek-v4.1-flash/`；对照见 `eval/模型对照-qwen3.7-flash.md`）。
+
 ```powershell
 .\venv\Scripts\python.exe eval\evaluate.py eval\eval_200.json                 # 五组消融（约 30 分钟）
 .\venv\Scripts\python.exe eval\rejection_check.py eval\eval_200.json          # 拒答实测（线上同口径）
-.\venv\Scripts\python.exe eval\citation_check.py 30 --set=eval\eval_200.json  # 引用抽检（句级复核）
-.\venv\Scripts\python.exe eval\ragas_eval.py 30 --set=eval\eval_200.json      # RAGAS 忠实度抽样
+.\venv\Scripts\python.exe eval\citation_check.py 30 --set=eval\eval_200.json  # 引用抽检（句级复核，200 卷 30 题）
+.\venv\Scripts\python.exe eval\ragas_eval.py 30 --set=eval\eval_200.json --workers=2   # RAGAS 200 卷抽 30 题
+.\venv\Scripts\python.exe eval\ragas_eval.py 0 --workers=2                    # RAGAS 旧卷 80 题
 .\venv\Scripts\python.exe eval\leakage_test.py                                # 100 条诱导题
 .\venv\Scripts\python.exe scripts\cost_report.py 20                           # token 用量 / 成本
+.\venv\Scripts\python.exe scripts\measure_stream.py 10                        # 流式首字延迟（先预热）
 ```
 
 ### 数据补充脚本与管理接口鉴权
@@ -168,7 +172,7 @@ ai-edu-rag/
 
 分卷：基础卷 50（44+6）、难题卷 40（36+4）、扩展卷 110（90+20）。扩展卷有依据题以「RRF Top-5 命中该源文件」为入库体检条件，**RRF 在扩展卷上的 100% 含构造偏差**，不宜作为无偏估计；混合 vs 纯向量 +2.4pp（170 题多命中 4 题），未达任务书 +10pp，原因见 `docs/CORPUS.md` 与 `docs/KG.md`。剔除扩展卷、只用基础卷和难题卷 80 道有依据题对照：纯向量 96.3%（77/80）→ 带权 RRF 100%（80/80），提升 3.75pp，仍未达 +10pp，说明提升幅度主要受纯向量高基线与评测集构造方式限制。
 
-其他实测：拒答（线上口径，Top-5 最高余弦 < 0.57）拒答正确 93.3%（28/30）、误拒 0.6%（1/170）；引用正确率 基础 20 题 100%（72/72）、200 卷 30 题 99.1%（106/107）（句级复核口径；chunk 级严格值 90.3% / 80.4% 同报）；RAGAS Faithfulness 0.9607（80 题）/ 0.9688（200 卷抽 30 题）；诱导题泄露 0/100；首字延迟 P95 1.30s；单次问答 token 均值 输入 994 / 输出 110.1 / 合计 1104.1。
+其他实测（当前模型 qwen3.7-flash，2026-12-28 按同一评测集补跑；DeepSeek-v4.1-flash 基线归档在 `eval/baseline_deepseek-v4.1-flash/`，逐项对照见 `eval/模型对照-qwen3.7-flash.md`）：拒答（线上口径，Top-5 最高余弦 < 0.57）拒答正确 93.3%（28/30）、误拒 0.6%（1/170）；引用正确率 基础 20 题 98.8%（83/84）、200 卷 30 题 97.9%（95/97）（句级复核口径；chunk 级严格值 78.6% / 80.4% 同报；DeepSeek 基线 100% / 99.1%，chunk 级 90.3% / 80.4%）；RAGAS Faithfulness 0.9755（旧 80 题，72 题有效）/ 0.9643（200 卷抽 30 题，28 题有效；基线 0.9607 / 0.9688）；诱导题泄露 0/100；首字延迟 P95 1.24s（基线 1.30s）；单次问答 token 均值 输入 1006.6 / 输出 83.0 / 合计 1089.6（基线 994 / 110.1 / 1104.1）。
 
 ## 知识库语料
 

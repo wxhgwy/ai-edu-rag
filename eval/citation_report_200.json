@@ -1,42 +1,29 @@
 {
   "items": 30,
-  "cited_sentences": 107,
-  "supported_sentences": 106,
-  "citation_accuracy": 0.9907,
-  "cosine_strict_accuracy": 0.9907,
-  "cosine_strict_supported": 106,
-  "chunk_level_accuracy": 0.8037,
-  "chunk_level_supported": 86,
-  "fragment_sentences": 4,
-  "disclaimer_sentences": 1,
+  "cited_sentences": 97,
+  "supported_sentences": 95,
+  "citation_accuracy": 0.9794,
+  "cosine_strict_accuracy": 0.9794,
+  "cosine_strict_supported": 95,
+  "chunk_level_accuracy": 0.8041,
+  "chunk_level_supported": 78,
+  "fragment_sentences": 0,
+  "disclaimer_sentences": 0,
   "threshold": 0.65,
-  "uncited_ratio": 0.1395,
-  "generated_at": "2026-12-17 23:46:20",
+  "uncited_ratio": 0.1416,
+  "generated_at": "2026-12-28 11:04:39",
   "rows": [
     {
       "id": 1,
       "question": "数组在头部插入元素的时间复杂度是多少？",
       "rejected": false,
-      "n_citations": 1,
-      "n_sentences": 2,
+      "n_citations": 0,
+      "n_sentences": 1,
       "sentences": [
         {
-          "sentence": "资料中没有直接说明“数组在头部插入元素”的时间复杂度。",
+          "sentence": "资料中没有这部分内容。",
           "cited": false,
           "support": null
-        },
-        {
-          "sentence": "资料只提到，如果想在数组中间插入一个元素，则需要将该元素之后的所有元素都向后移动一位，之后再把元素赋值给该索引[3]。",
-          "cited": true,
-          "indexes": [
-            3
-          ],
-          "support_chunk": 0.752,
-          "support": 0.752,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
         }
       ]
     },
@@ -44,30 +31,30 @@
       "id": 6,
       "question": "归并排序的时间复杂度是多少？",
       "rejected": false,
-      "n_citations": 1,
+      "n_citations": 2,
       "n_sentences": 2,
       "sentences": [
         {
-          "sentence": "归并排序的时间复杂度为 O(n log n)[4]。",
+          "sentence": "归并排序的时间复杂度为 O(n \\log n) [4]。",
           "cited": true,
           "indexes": [
             4
           ],
-          "support_chunk": 0.696,
-          "support": 0.696,
+          "support_chunk": 0.707,
+          "support": 0.707,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "划分产生高度为 log n 的递归树，每层合并的总操作数量为 n，因此总体时间复杂度为 O(n log n)[4]。",
+          "sentence": "主流排序算法的时间复杂度通常为 O(n \\log n)，例如快速排序、归并排序、堆排序等 [1]。",
           "cited": true,
           "indexes": [
-            4
+            1
           ],
-          "support_chunk": 0.716,
-          "support": 0.716,
+          "support_chunk": 0.836,
+          "support": 0.836,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -83,52 +70,52 @@
       "n_sentences": 4,
       "sentences": [
         {
-          "sentence": "哈希冲突的解决方法包括：每当遇到哈希冲突时进行哈希表扩容，直至冲突消失为止[1]；",
+          "sentence": "通常情况下，每当遇到哈希冲突时，可以进行哈希表扩容直至冲突消失 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.788,
-          "support": 0.788,
+          "support_chunk": 0.78,
+          "support": 0.78,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "改良哈希表数据结构，使哈希表可以在出现哈希冲突时正常工作[1]；",
+          "sentence": "为了提升效率，可以采用改良哈希表数据结构的方法，使得哈希表可以在出现哈希冲突时正常工作 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.763,
-          "support": 0.763,
+          "support_chunk": 0.835,
+          "support": 0.835,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "仅在必要时，即当哈希冲突比较严重时，才执行扩容操作[1]。",
+          "sentence": "此外，还可以仅在必要时，即当哈希冲突比较严重时，才执行扩容操作 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.652,
-          "support": 0.652,
+          "support_chunk": 0.668,
+          "support": 0.668,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "哈希表的结构改良方法主要包括“链式地址”和“开放寻址”[1]。",
+          "sentence": "哈希表的结构改良方法主要包括“链式地址”和“开放寻址” [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.684,
-          "support": 0.684,
+          "support_chunk": 0.679,
+          "support": 0.679,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -144,13 +131,13 @@
       "n_sentences": 1,
       "sentences": [
         {
-          "sentence": "动态规划的解题流程会因问题的性质和难度而有所不同，但通常遵循以下步骤：描述决策，定义状态，建立 dp 表，推导状态转移方",
+          "sentence": "动态规划的解题流程通常遵循以下步骤：描述决策，定义状态，建立 dp 表，推导状态转移方程，确定边界条件等 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.827,
-          "support": 0.827,
+          "support_chunk": 0.822,
+          "support": 0.822,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -163,44 +150,46 @@
       "question": "分治算法分为哪几个步骤？",
       "rejected": false,
       "n_citations": 1,
-      "n_sentences": 4,
+      "n_sentences": 3,
       "sentences": [
         {
-          "sentence": "分治通常基于递归实现，包括“分”和“治”两个步骤。",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "[2]分（划分阶段）：递归地将原问题分解为两个或多个子问题，直至到达最小子问题时终止。",
+          "sentence": "分治算法通常基于递归实现，包括“分”和“治”两个步骤 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.7,
-          "support": 0.7,
+          "support_chunk": 0.876,
+          "support": 0.876,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "[2]治（合并阶段）：从已知解的最小子问题开始，从底至顶地将子问题的解进行合并，从而构建出原问题的解。",
+          "sentence": "其中，“分（划分阶段）”是指递归地将原问题分解为两个或多个子问题，直至到达最小子问题时终止 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.77,
-          "support": 0.77,
+          "support_chunk": 0.697,
+          "support": 0.697,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "[2]",
+          "sentence": "“治（合并阶段）”是指从已知解的最小子问题开始，从底至顶地将子问题的解进行合并，从而构建出原问题的解 [2]。",
           "cited": true,
-          "fragment": true,
-          "support": null
+          "indexes": [
+            2
+          ],
+          "support_chunk": 0.741,
+          "support": 0.741,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
         }
       ]
     },
@@ -209,67 +198,85 @@
       "question": "字典的键有什么要求？",
       "rejected": false,
       "n_citations": 1,
-      "n_sentences": 7,
+      "n_sentences": 6,
       "sentences": [
         {
-          "sentence": "字典是以键来索引的，键可以是任何不可变类型；",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "字符串和数字总是可以作为键。",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "[1] 元组在其仅包含字符串、数字或元组时也可以作为键；",
+          "sentence": "字典的键必须是唯一的 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.657,
-          "support": 0.657,
+          "support_chunk": 0.623,
+          "support": 0.821,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "键可以是任何不可变类型 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.587,
+          "support": 0.78,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "字符串和数字总是可以作为键 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.616,
+          "support": 0.998,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "元组在其仅包含字符串、数字或元组时也可以作为键 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.659,
+          "support": 0.659,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "如果一个元组直接或间接地包含了任何可变对象，则不可以用作键。",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "[1] 你不能使用列表作为键，因为列表可使用索引赋值、切片赋值或 append() 和 extend() 等方法进行原地",
+          "sentence": "如果一个元组直接或间接地包含了任何可变对象，则不可以用作键 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.623,
-          "support": 1.0,
+          "support_chunk": 0.62,
+          "support": 0.999,
           "cos_ok": true,
           "chunk_ok": false,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "[1] 字典的键必须是唯一的。",
+          "sentence": "不能使用列表作为键，因为列表可使用索引赋值、切片赋值或 append() 和 extend() 等方法进行原地修改 [1",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.613,
-          "support": 0.818,
+          "support_chunk": 0.627,
+          "support": 0.996,
           "cos_ok": true,
           "chunk_ok": false,
           "disclaimer": false,
           "ok": true
-        },
-        {
-          "sentence": "[1]",
-          "cited": true,
-          "fragment": true,
-          "support": null
         }
       ]
     },
@@ -288,6 +295,19 @@
           ],
           "support_chunk": 0.806,
           "support": 0.806,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "这表面上像 C、Java 或 JavaScript（以及许多其他程序设计语言）中的 switch 语句，但其实它更像 R",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.736,
+          "support": 0.736,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -333,19 +353,6 @@
           "ok": true
         },
         {
-          "sentence": "可有零个或多个 elif 部分，else 部分也是可选的 [2]。",
-          "cited": true,
-          "indexes": [
-            2
-          ],
-          "support_chunk": 0.757,
-          "support": 0.757,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
           "sentence": "如果是把一个值与多个常量进行比较，或者检查特定类型或属性，match 语句更有用 [2]。",
           "cited": true,
           "indexes": [
@@ -359,7 +366,7 @@
           "ok": true
         },
         {
-          "sentence": "自定义类可通过在类中设置特殊属性 __match_args__，为属性指定其在模式中对应的位置 [3]。",
+          "sentence": "自定义类可通过在类中设置特殊属性 __match_args__ ，为属性指定其在模式中对应的位置 [3]。",
           "cited": true,
           "indexes": [
             3
@@ -372,39 +379,26 @@
           "ok": true
         },
         {
-          "sentence": "match 语句只会为单一的名称赋值，而不会赋值给带点号的名称、属性名以及类名 [3]。",
-          "cited": true,
-          "indexes": [
-            3
-          ],
-          "support_chunk": 0.617,
-          "support": 0.93,
-          "cos_ok": true,
-          "chunk_ok": false,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "模式可以任意嵌套 [3]。",
-          "cited": true,
-          "indexes": [
-            3
-          ],
-          "support_chunk": 0.62,
-          "support": 0.997,
-          "cos_ok": true,
-          "chunk_ok": false,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "我们可以为模式添加 if 作为守卫子句，如果守卫子句的值为假，那么 match 会继续尝试匹配下一个 case 块 [4",
+          "sentence": "我们可以为模式添加 if 作为守卫子句 [4]。",
           "cited": true,
           "indexes": [
             4
           ],
-          "support_chunk": 0.744,
-          "support": 0.744,
+          "support_chunk": 0.652,
+          "support": 0.652,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "如果守卫子句的值为假，那么 match 会继续尝试匹配下一个 case 块 [4]。",
+          "cited": true,
+          "indexes": [
+            4
+          ],
+          "support_chunk": 0.679,
+          "support": 0.679,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -422,6 +416,11 @@
           "chunk_ok": false,
           "disclaimer": false,
           "ok": true
+        },
+        {
+          "sentence": "资料中没有这部分内容。",
+          "cited": false,
+          "support": null
         }
       ]
     },
@@ -430,68 +429,55 @@
       "question": "TCP 的流量控制是怎么实现的？",
       "rejected": false,
       "n_citations": 2,
-      "n_sentences": 5,
+      "n_sentences": 4,
       "sentences": [
         {
-          "sentence": "TCP 提供一种机制可以让「发送方」根据「接收方」的实际接收能力控制发送的数据量，这就是所谓的流量控制 [1]。",
+          "sentence": "TCP 的流量控制通过滑动窗口机制来实现 [2]。",
+          "cited": true,
+          "indexes": [
+            2
+          ],
+          "support_chunk": 0.714,
+          "support": 0.714,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "其原理是接收方告知发送方自己的窗口大小，发送方根据该信息更改发送窗口的大小，从而限制发送端的速率 [2]。",
+          "cited": true,
+          "indexes": [
+            2
+          ],
+          "support_chunk": 0.738,
+          "support": 0.738,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "这种点对点的控制解决了发送方和接收方速率不匹配的问题，确保接收方来得及接收数据 [2]。",
+          "cited": true,
+          "indexes": [
+            2
+          ],
+          "support_chunk": 0.722,
+          "support": 0.722,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "如果发送方无脑发送数据而接收方处理不过来，会导致触发重发机制并浪费网络流量，因此需要这种机制让发送方根据接收方的实际接收",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.861,
-          "support": 0.861,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "流量控制是接收端告诉发送端该发多少，解决发送方和接收方速率不匹配的问题，通过滑动窗口或者其他措施限制发送端的速率 [2]",
-          "cited": true,
-          "indexes": [
-            2
-          ],
-          "support_chunk": 0.872,
-          "support": 0.872,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "其作用是控制发送方的窗口大小，让接收方来得及接收 [2]。",
-          "cited": true,
-          "indexes": [
-            2
-          ],
-          "support_chunk": 0.684,
-          "support": 0.684,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "流量控制是点对点的，只控制一个发送端 [2]。",
-          "cited": true,
-          "indexes": [
-            2
-          ],
-          "support_chunk": 0.773,
-          "support": 0.773,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "实现原理是通过滑动窗口就可以实现，接收方告知发送方自己的窗口大小，发送方立刻更改即可实现流量控制 [2]。",
-          "cited": true,
-          "indexes": [
-            2
-          ],
-          "support_chunk": 0.802,
-          "support": 0.802,
+          "support_chunk": 0.843,
+          "support": 0.843,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -503,40 +489,9 @@
       "id": 41,
       "question": "FastAPI 里怎么定义一个依赖注入？",
       "rejected": false,
-      "n_citations": 1,
-      "n_sentences": 4,
+      "n_citations": 0,
+      "n_sentences": 1,
       "sentences": [
-        {
-          "sentence": "资料中没有直接说明“FastAPI 里怎么定义一个依赖注入”的通用方法。",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "资料中仅提到 api/deps.py 模块的职责是接口依赖注入：当前登录用户、数据库会话、权限校验[1]；",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support_chunk": 0.85,
-          "support": 0.85,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "该模块导入了 `Depends`[1]。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support_chunk": 0.641,
-          "support": 0.641,
-          "cos_ok": false,
-          "chunk_ok": false,
-          "disclaimer": false,
-          "ok": false
-        },
         {
           "sentence": "资料中没有这部分内容。",
           "cited": false,
@@ -548,58 +503,75 @@
       "id": "H02",
       "question": "栈用数组实现和用链表实现，各有什么问题？",
       "rejected": false,
-      "n_citations": 3,
-      "n_sentences": 4,
+      "n_citations": 4,
+      "n_sentences": 6,
       "sentences": [
         {
-          "sentence": "基于数组实现的栈，如果入栈时超出数组容量，会触发扩容机制，导致该次入栈操作的时间复杂度变为 O(n)[2][5]。",
+          "sentence": "基于数组实现的栈，如果入栈时超出数组容量，会触发扩容机制，导致该次入栈操作的时间复杂度变为 O(n) [2]。",
           "cited": true,
           "indexes": [
-            2,
-            5
+            2
           ],
-          "support_chunk": 0.789,
-          "support": 0.789,
+          "support_chunk": 0.732,
+          "support": 0.732,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "基于数组实现的栈在初始化时会分配“初始容量”，该容量可能超出实际需求，并且扩容机制通常按特定倍率（例如 2 倍）进行扩容",
+          "sentence": "在初始化列表时，系统会为列表分配“初始容量”，该容量可能超出实际需求；",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "并且，扩容机制通常是按照特定倍率（例如 2 倍）进行扩容的，扩容后的容量也可能超出实际需求，这可能导致一定程度的空间浪费",
           "cited": true,
           "indexes": [
             4,
             5
           ],
-          "support_chunk": 0.802,
-          "support": 0.802,
+          "support_chunk": 0.665,
+          "support": 0.665,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "基于链表实现的栈，入栈操作需要初始化节点对象并修改指针，因此效率相对较低[5]。",
+          "sentence": "基于链表实现的栈，入栈操作需要初始化节点对象并修改指针，因此效率相对较低 [5]。",
           "cited": true,
           "indexes": [
             5
           ],
-          "support_chunk": 0.845,
-          "support": 0.845,
+          "support_chunk": 0.844,
+          "support": 0.844,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "链表节点所占用的内存空间比数组元素更大[4]。",
+          "sentence": "但是，链表能够将大量数据分散存储于内存的不同部分，并且避免了数组扩容产生的额外开销 [3]。",
+          "cited": true,
+          "indexes": [
+            3
+          ],
+          "support_chunk": 0.745,
+          "support": 0.745,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "需要注意的是，链表节点所占用的内存空间比数组元素更大 [4]。",
           "cited": true,
           "indexes": [
             4
           ],
-          "support_chunk": 0.659,
-          "support": 0.659,
+          "support_chunk": 0.682,
+          "support": 0.682,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -615,78 +587,78 @@
       "n_sentences": 6,
       "sentences": [
         {
-          "sentence": "堆排序是一种基于堆数据结构实现的高效排序算法[1]。",
+          "sentence": "堆排序的具体流程如下：首先输入数组并建立大顶堆，此时最大元素位于堆顶 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.79,
-          "support": 0.79,
+          "support_chunk": 0.86,
+          "support": 0.86,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "在实际中通常使用的实现方式是：输入数组并建立大顶堆，完成后最大元素位于堆顶[1]。",
+          "sentence": "接着将堆顶元素与堆底元素交换，完成交换后堆的长度减 1，已排序元素数量加 1 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.738,
-          "support": 0.738,
+          "support_chunk": 0.767,
+          "support": 0.767,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "然后将堆顶元素（第一个元素）与堆底元素（最后一个元素）交换，完成交换后堆的长度减1，已排序元素数量加1[1]。",
+          "sentence": "然后从堆顶元素开始，从顶到底执行堆化操作以修复堆的性质 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.775,
-          "support": 0.775,
+          "support_chunk": 0.691,
+          "support": 0.691,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "接着从堆顶元素开始，从顶到底执行堆化操作（sift down），完成堆化后堆的性质得到修复[1]。",
+          "sentence": "最后循环执行上述交换和堆化步骤 n-1 轮，即可完成数组排序 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.683,
-          "support": 0.683,
+          "support_chunk": 0.722,
+          "support": 0.722,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "循环执行交换和堆化这两步，循环 n - 1 轮后即可完成数组排序[1]。",
+          "sentence": "关于为什么要先建堆，资料中指出可以利用已经学过的“建堆操作”和“元素出堆操作”来实现堆排序 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.775,
-          "support": 0.775,
+          "support_chunk": 0.772,
+          "support": 0.772,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "之所以要先建堆，是因为建堆后最大元素位于堆顶，才能通过反复将堆顶元素交换到堆底并堆化来实现排序[1]。",
+          "sentence": "通过建立大顶堆，可以确保最大元素位于堆顶，从而便于后续通过交换和堆化操作逐步得到有序序列 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.764,
-          "support": 0.764,
+          "support_chunk": 0.749,
+          "support": 0.749,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -702,33 +674,33 @@
       "n_sentences": 3,
       "sentences": [
         {
-          "sentence": "动态规划也对问题进行递归分解，但与分治算法的主要区别是，动态规划中的子问题是相互依赖的，在分解过程中会出现许多重叠子问题",
+          "sentence": "动态规划与分治算法的主要区别在于子问题的性质不同：分治算法递归地将原问题划分为多个相互独立的子问题，并在回溯中合并子问题",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.869,
-          "support": 0.869,
+          "support_chunk": 0.842,
+          "support": 0.842,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "分治算法递归地将原问题划分为多个相互独立的子问题，直至最小子问题，并在回溯中合并子问题的解，最终得到原问题的解[1]。",
+          "sentence": "而动态规划中的子问题是相互依赖的，在分解过程中会出现许多重叠子问题 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.765,
-          "support": 0.765,
+          "support_chunk": 0.788,
+          "support": 0.788,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "资料中没有关于“背包问题为什么不能直接用分治”的内容。",
+          "sentence": "关于背包问题为何不能直接用分治（或资料中未直接对比分治与背包的关系），资料中没有这部分内容。",
           "cited": false,
           "support": null
         }
@@ -738,8 +710,8 @@
       "id": "H17",
       "question": "列表推导式和用 for 循环 append，写法上有什么区别，各自适合什么场景？",
       "rejected": false,
-      "n_citations": 3,
-      "n_sentences": 7,
+      "n_citations": 2,
+      "n_sentences": 5,
       "sentences": [
         {
           "sentence": "列表推导式的写法更简洁、易读 [1]。",
@@ -755,72 +727,46 @@
           "ok": true
         },
         {
-          "sentence": "列表推导式的方括号内包含一个表达式，后面为一个 for 子句，然后是零个或多个 for 或 if 子句，结果是由表达式依",
+          "sentence": "列表推导式的方括号内包含一个表达式，后面为一个 for 子句，然后，是零个或多个 for 或 if 子句 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.854,
-          "support": 0.854,
+          "support_chunk": 0.827,
+          "support": 0.827,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "例如 `squares = [x**2 for x in range(10)]` 等价于用 for 循环 append ",
+          "sentence": "结果是由表达式依据 for 和 if 子句求值计算而得出一个新列表 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.698,
-          "support": 0.698,
+          "support_chunk": 0.7,
+          "support": 0.7,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "资料中给出的等价 for 循环写法示例为：`combs = []`，然后通过嵌套 for 循环向其中添加元素 [1]。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support_chunk": 0.626,
-          "support": 0.694,
-          "cos_ok": true,
-          "chunk_ok": false,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "列表推导式中的初始表达式可以是任何表达式，甚至可以是另一个列表推导式 [2]。",
-          "cited": true,
-          "indexes": [
-            2
-          ],
-          "support_chunk": 0.747,
-          "support": 0.747,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "实际应用中，最好用内置函数替代复杂的流程语句，此时 zip() 函数更好用 [4]。",
+          "sentence": "对于复杂的流程语句，实际应用中最好用内置函数替代，此时 zip() 函数更好用 [4]。",
           "cited": true,
           "indexes": [
             4
           ],
-          "support_chunk": 0.721,
-          "support": 0.721,
+          "support_chunk": 0.718,
+          "support": 0.718,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "资料中没有关于两者各自适合什么场景的进一步说明。",
+          "sentence": "资料中没有关于“用 for 循环 append”具体写法的详细对比描述，也没有明确说明各自适合的具体场景（除了指出复杂流",
           "cited": false,
           "support": null
         }
@@ -831,30 +777,29 @@
       "question": "多继承里 super() 到底调用的是哪个父类的方法？",
       "rejected": false,
       "n_citations": 2,
-      "n_sentences": 3,
+      "n_sentences": 4,
       "sentences": [
         {
-          "sentence": "方法解析顺序会动态改变以支持对 super() 的协同调用 [2]。",
+          "sentence": "在多重继承中，super() 调用的父类方法顺序并非固定不变，而是会动态调整以支持对 super() 的协同调用 [2]",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.725,
-          "support": 0.725,
+          "support_chunk": 0.783,
+          "support": 0.783,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "动态调整顺序是有必要的，因为所有多重继承的情况都会显示出一个或更多的菱形关联（即至少有一个上级类可通过多条路径被最底层的",
+          "sentence": "这种动态调整顺序是有必要的，因为所有多重继承的情况都会显示出一个或更多的菱形关联（即至少有一个上级类可通过多条路径被最底",
           "cited": true,
           "indexes": [
-            1,
-            2
+            1
           ],
-          "support_chunk": 0.867,
-          "support": 0.867,
+          "support_chunk": 0.855,
+          "support": 0.855,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -866,8 +811,21 @@
           "indexes": [
             1
           ],
-          "support_chunk": 0.801,
-          "support": 0.801,
+          "support_chunk": 0.796,
+          "support": 0.796,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "总而言之，这些特性使得设计具有多重继承的可靠且可扩展的类成为可能 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.683,
+          "support": 0.683,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -879,55 +837,42 @@
       "id": "H27",
       "question": "DNS 解析的完整过程是怎样的，递归和迭代分别指谁的行为？",
       "rejected": false,
-      "n_citations": 4,
-      "n_sentences": 9,
+      "n_citations": 5,
+      "n_sentences": 13,
       "sentences": [
         {
-          "sentence": "DNS 解析过程中，来自客户端的递归请求会花时间追踪 DNS 记录，为此发出一系列请求，直至到达用于所请求记录的权威性 ",
+          "sentence": "DNS（域名系统）是因特网上作为域名和 IP 地址互相映射的一个分布式数据库 [3]。",
           "cited": true,
           "indexes": [
-            1
+            3
           ],
-          "support_chunk": 0.874,
-          "support": 0.874,
+          "support_chunk": 0.853,
+          "support": 0.853,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "递归 DNS 解析器并不总是需要发出多个请求才能追踪响应客户端所需的记录，缓存可通过在 DNS 查找中更早地服务于所请求",
+          "sentence": "通过主机名，最终得到该主机对应的 IP 地址的过程叫做域名解析 [3]。",
           "cited": true,
           "indexes": [
-            1
+            3
           ],
-          "support_chunk": 0.879,
-          "support": 0.879,
+          "support_chunk": 0.773,
+          "support": 0.773,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "操作系统内旨在处理此查询的过程通常称为“存根解析器”或 DNS 客户端 [2]。",
-          "cited": true,
-          "indexes": [
-            2
-          ],
-          "support_chunk": 0.876,
-          "support": 0.876,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "当存根解析器获取来自某个应用程序的请求时，其首先检查自己的缓存，以便查看是否有此记录；",
+          "sentence": "DNS 解析的完整过程如下：",
           "cited": false,
           "support": null
         },
         {
-          "sentence": "如果没有，则将本地网络外部的 DNS 查询（设置了递归标记）发送到 Internet 服务提供商（ISP）内部的 DNS",
+          "sentence": "1. 当应用程序发起请求时，操作系统内的“存根解析器”或 DNS 客户端首先检查自己的缓存 [2]。",
           "cited": true,
           "indexes": [
             2
@@ -940,46 +885,103 @@
           "ok": true
         },
         {
-          "sentence": "当 ISP 内的递归解析器收到 DNS 查询时，其还将查看所请求的主机到 IP 地址转换是否已经存储在其本地持久性层中 ",
+          "sentence": "2. 如果缓存中没有记录，存根解析器将设置了递归标记的本地网络外部 DNS 查询发送到 Internet 服务提供商（I",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.83,
-          "support": 0.83,
+          "support_chunk": 0.868,
+          "support": 0.868,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "如果解析器没有 A 记录，但确实有针对权威性域名服务器的 NS 记录，则其将直接查询这些域名服务器，从而绕过 DNS 查",
+          "sentence": "3. ISP 内的递归解析器收到查询后，也会查看其本地持久性层（缓存）中是否已存储了该主机到 IP 地址的转换 [2]。",
           "cited": true,
           "indexes": [
-            5
+            2
           ],
-          "support_chunk": 0.803,
-          "support": 0.803,
+          "support_chunk": 0.807,
+          "support": 0.807,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "递归解析器位于 DNS 查询的开头，而权威性域名服务器位于末尾 [4]。",
+          "sentence": "4. 递归解析器响应来自客户端的递归请求并花时间追踪 DNS 记录，发出一系列请求直至到达用于所请求记录的权威性 DNS",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.852,
+          "support": 0.852,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "5. 权威性 DNS 服务器会将已请求主机名的 IP 地址返回给发出初始请求的 DNS 解析器 [4]。",
           "cited": true,
           "indexes": [
             4
           ],
-          "support_chunk": 0.813,
-          "support": 0.813,
+          "support_chunk": 0.867,
+          "support": 0.867,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "资料中没有明确给出“迭代”指谁的行为的内容。",
+          "sentence": "6. 递归 DNS 解析器并不总是需要发出多个请求，因为缓存可以通过在 DNS 查找中更早地服务于所请求的资源记录来提供",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.814,
+          "support": 0.814,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "7. 此外，如果递归解析器有针对权威性域名服务器的 NS 记录但没有 A 记录，它可以直接查询这些域名服务器以绕过根和顶",
+          "cited": true,
+          "indexes": [
+            5
+          ],
+          "support_chunk": 0.852,
+          "support": 0.852,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "关于递归和迭代分别指谁的行为：",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "资料中明确指出了“递归”是指递归 DNS 解析器的行为，即递归解析器是一种计算机，其响应来自客户端的递归请求并花时间追踪",
+          "cited": true,
+          "indexes": [
+            4
+          ],
+          "support_chunk": 0.784,
+          "support": 0.784,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "但是，资料中并未提及“迭代”解析的具体定义或行为主体，因此资料中没有这部分内容。",
           "cited": false,
           "support": null
         }
@@ -989,90 +991,11 @@
       "id": "H32",
       "question": "TCP 和 UDP 都工作在传输层，为什么视频通话更偏好 UDP？",
       "rejected": false,
-      "n_citations": 3,
-      "n_sentences": 7,
+      "n_citations": 0,
+      "n_sentences": 1,
       "sentences": [
         {
-          "sentence": "UDP 是一个非连接的协议，传输数据之前源端和终端不建立连接，当它想传送时就简单地去抓取来自应用程序的数据，并尽可能快地",
-          "cited": true,
-          "indexes": [
-            3
-          ],
-          "support_chunk": 0.833,
-          "support": 0.833,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "在发送端，UDP 传送数据的速度仅仅是受应用程序生成数据的速度、计算机的能力和传输带宽的限制 [3]。",
-          "cited": true,
-          "indexes": [
-            3
-          ],
-          "support_chunk": 0.745,
-          "support": 0.745,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "UDP 信息包的标题很短，只有 8 个字节，相对于 TCP 的 20 个字节信息包的额外开销很小 [3]。",
-          "cited": true,
-          "indexes": [
-            3
-          ],
-          "support_chunk": 0.748,
-          "support": 0.748,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "TCP 数据传输速度慢、对系统资源要求较高 [4]。",
-          "cited": true,
-          "indexes": [
-            4
-          ],
-          "support_chunk": 0.731,
-          "support": 0.731,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "TCP 有流量控制，UDP 无流量控制 [4]。",
-          "cited": true,
-          "indexes": [
-            4
-          ],
-          "support_chunk": 0.742,
-          "support": 0.742,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "TCP 是面向连接的协议，在收发数据前必须和对方建立可靠的连接 [2][3]。",
-          "cited": true,
-          "indexes": [
-            2,
-            3
-          ],
-          "support_chunk": 0.82,
-          "support": 0.82,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "资料中没有直接说明视频通话偏好 UDP 的原因。",
+          "sentence": "资料中没有这部分内容。",
           "cited": false,
           "support": null
         }
@@ -1083,23 +1006,10 @@
       "question": "dir() 不带参数时列出的名称里，为什么没有内置函数和变量？",
       "rejected": false,
       "n_citations": 2,
-      "n_sentences": 3,
+      "n_sentences": 2,
       "sentences": [
         {
-          "sentence": "dir() 不带参数时列出当前已定义的名称，并且会列出所有类型的名称：变量，模块，函数，……[1]。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support_chunk": 0.799,
-          "support": 0.799,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "dir() 不会列出内置函数和变量的名称[1]。",
+          "sentence": "dir() 不会列出内置函数和变量的名称 [1]。",
           "cited": true,
           "indexes": [
             1
@@ -1112,7 +1022,7 @@
           "ok": true
         },
         {
-          "sentence": "这些内容的定义在标准模块 builtins 中[2]。",
+          "sentence": "这些内容的定义在标准模块 builtins 中 [2]。",
           "cited": true,
           "indexes": [
             2
@@ -1131,56 +1041,30 @@
       "question": "栈的入栈和出栈操作时间复杂度是多少？",
       "rejected": false,
       "n_citations": 3,
-      "n_sentences": 4,
+      "n_sentences": 2,
       "sentences": [
         {
-          "sentence": "栈的 `push()` 元素入栈（添加至栈顶）时间复杂度为 O(1)[3]。",
+          "sentence": "栈的入栈（push）和出栈（pop）操作的时间复杂度均为 O(1) [3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support_chunk": 0.735,
-          "support": 0.735,
+          "support_chunk": 0.691,
+          "support": 0.691,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "栈的 `pop()` 栈顶元素出栈时间复杂度为 O(1)[3]。",
-          "cited": true,
-          "indexes": [
-            3
-          ],
-          "support_chunk": 0.664,
-          "support": 0.664,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "使用数组实现栈时，入栈与出栈操作分别对应在数组尾部添加元素与删除元素，时间复杂度都为 O(1)[4]。",
-          "cited": true,
-          "indexes": [
-            4
-          ],
-          "support_chunk": 0.752,
-          "support": 0.752,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "在基于数组的实现中，如果入栈时超出数组容量，会触发扩容机制，导致该次入栈操作的时间复杂度变为 O(n)[2][4]。",
+          "sentence": "在基于数组的实现中，如果入栈时超出数组容量触发扩容机制，该次入栈操作的时间复杂度会变为 O(n) [2][4]。",
           "cited": true,
           "indexes": [
             2,
             4
           ],
-          "support_chunk": 0.781,
-          "support": 0.781,
+          "support_chunk": 0.776,
+          "support": 0.776,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -1196,81 +1080,80 @@
       "n_sentences": 6,
       "sentences": [
         {
-          "sentence": "三次握手的那三个包通常不包含任何数据 [2]。",
+          "sentence": "三次握手涉及的三个包通常不包含任何数据 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.592,
-          "support": 0.657,
+          "support_chunk": 0.591,
+          "support": 0.658,
           "cos_ok": true,
           "chunk_ok": false,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "它们里面装的是 TCP 头部中的 SYN 和 ACK 标志位 [2][4]。",
+          "sentence": "它们包含的是TCP头部中的SYN和ACK位 [4]。",
           "cited": true,
           "indexes": [
-            2,
             4
           ],
-          "support_chunk": 0.702,
-          "support": 0.702,
+          "support_chunk": 0.692,
+          "support": 0.692,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "第一次握手时 client 标志位 SYN 置 1，随机产生一个 seq=J [3]。",
+          "sentence": "其中，SYN表示“同步吗”，ACK表示“确认” [3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support_chunk": 0.605,
-          "support": 0.777,
+          "support_chunk": 0.549,
+          "support": 0.67,
           "cos_ok": true,
           "chunk_ok": false,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "第二次握手时第二台计算机返回一个 ACK 位置 1 并同时 SYN 位置 1 的包 [4]。",
-          "cited": true,
-          "indexes": [
-            4
-          ],
-          "support_chunk": 0.764,
-          "support": 0.764,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "第三次握手时第一台计算机回复一个 ACK [4]。",
-          "cited": true,
-          "indexes": [
-            4
-          ],
-          "support_chunk": 0.731,
-          "support": 0.731,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "SYN 表示连接请求，ACK 表示确认，seq 表示报文信号，ack 表示确认信号 [3]。",
+          "sentence": "第一次握手时，客户端将标志位SYN置1并发送数据包 [3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support_chunk": 0.597,
-          "support": 0.731,
+          "support_chunk": 0.685,
+          "support": 0.685,
           "cos_ok": true,
-          "chunk_ok": false,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "第二次握手时，服务器发回一个设置了ACK位和SYN位的包 [4]。",
+          "cited": true,
+          "indexes": [
+            4
+          ],
+          "support_chunk": 0.72,
+          "support": 0.72,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "第三次握手时，客户端回复一个ACK [4]。",
+          "cited": true,
+          "indexes": [
+            4
+          ],
+          "support_chunk": 0.67,
+          "support": 0.67,
+          "cos_ok": true,
+          "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         }
@@ -1284,20 +1167,43 @@
       "n_sentences": 3,
       "sentences": [
         {
-          "sentence": "Python 在两种情况下不检查缓存：一，从命令行直接载入的模块，每次都会重新编译，且不储存编译结果；",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "二，没有源模块，就不会检查缓存。",
-          "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "[1][2]",
+          "sentence": "Python 在两种情况下不检查缓存 [1]。",
           "cited": true,
-          "fragment": true,
-          "support": null
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.736,
+          "support": 0.736,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "一，从命令行直接载入的模块，每次都会重新编译，且不储存编译结果 [2]。",
+          "cited": true,
+          "indexes": [
+            2
+          ],
+          "support_chunk": 0.604,
+          "support": 0.993,
+          "cos_ok": true,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "二，没有源模块，就不会检查缓存 [2]。",
+          "cited": true,
+          "indexes": [
+            2
+          ],
+          "support_chunk": 0.66,
+          "support": 0.66,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
         }
       ]
     },
@@ -1305,39 +1211,39 @@
       "id": "E21",
       "question": "用 Docker Compose 跑 FastAPI 和前端，还需要先 bun run build 吗？",
       "rejected": false,
-      "n_citations": 2,
+      "n_citations": 1,
       "n_sentences": 3,
       "sentences": [
         {
-          "sentence": "用 Docker Compose 跑后端和已构建的前端时，资料给出的步骤是运行 `docker compose run ",
-          "cited": true,
-          "indexes": [
-            2
-          ],
-          "support_chunk": 0.814,
-          "support": 0.814,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "资料中没有明确说明用 Docker Compose 前是否还需要先执行 `bun run build`，资料中没有这部分",
+          "sentence": "是的，需要。",
           "cited": false,
           "support": null
         },
         {
-          "sentence": "资料只提到在 `frontend` 目录构建前端，构建产物写入 `backend/app/frontend` 并由 Fa",
+          "sentence": "构建前端是从 `frontend` 目录运行 `bun run build` [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.833,
-          "support": 0.833,
+          "support_chunk": 0.708,
+          "support": 0.708,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
+        },
+        {
+          "sentence": "在 Docker Compose 中运行后端和已构建的前端之前，需要先构建前端，并在进行前端更改后重新构建 [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.616,
+          "support": 0.616,
+          "cos_ok": false,
+          "chunk_ok": false,
+          "disclaimer": false,
+          "ok": false
         }
       ]
     },
@@ -1346,57 +1252,45 @@
       "question": "A 广播 ARP 查询包时，为什么 Dest MAC 地址是 FF-FF-FF-FF-FF-FF？",
       "rejected": false,
       "n_citations": 2,
-      "n_sentences": 4,
+      "n_sentences": 3,
       "sentences": [
         {
-          "sentence": "A 广播的 ARP 查询包中 Dest MAC address = FF-FF-FF-FF-FF-FF [1]。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support_chunk": 0.682,
-          "support": 0.682,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "由于并不知道目标物理地址是什么，该报文的目标物理地址（即 MAC 地址）在数据帧的头部用二层广播地址 FFFF.FFFF",
+          "sentence": "因为此时发送方 A 并不知道接收方 B 的物理地址（MAC 地址）[3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support_chunk": 0.8,
-          "support": 0.8,
+          "support_chunk": 0.695,
+          "support": 0.695,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "一个二层目的地址为广播地址的数据帧是会被发送给广播域内所有的成员的 [3]。",
+          "sentence": "由于不知道目标物理地址，该报文的目标物理地址在数据帧头部用二层广播地址 FFFF.FFFF.FFFF 来填充 [3]。",
           "cited": true,
           "indexes": [
             3
           ],
-          "support_chunk": 0.712,
-          "support": 0.712,
+          "support_chunk": 0.736,
+          "support": 0.736,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "LAN 上的所有节点都会收到该查询包 [1]。",
+          "sentence": "使用广播地址是为了让 LAN 上的所有节点都能收到该查询包，从而确保真正的接收者 B 能够接收到并做出回应 [1][3]",
           "cited": true,
           "indexes": [
-            1
+            1,
+            3
           ],
-          "support_chunk": 0.556,
-          "support": 0.744,
+          "support_chunk": 0.694,
+          "support": 0.694,
           "cos_ok": true,
-          "chunk_ok": false,
+          "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         }
@@ -1410,26 +1304,26 @@
       "n_sentences": 2,
       "sentences": [
         {
-          "sentence": "HTTP 503 表示 Service Unavailable: PlayFab API servers are not",
+          "sentence": "HTTP 503 表示 Service Unavailable，意味着 PlayFab API servers are ",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.845,
-          "support": 0.845,
+          "support_chunk": 0.822,
+          "support": 0.822,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "此时应暂停，然后使用 exponential backoff pattern 重试请求 [1]。",
+          "sentence": "此时需要 Pause and then retry request using exponential backoff ",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.71,
-          "support": 0.71,
+          "support_chunk": 0.701,
+          "support": 0.701,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -1441,83 +1335,12 @@
       "id": "E36",
       "question": "二分查找和归并排序都是分治，那它们处理数组时复杂度有啥不一样？",
       "rejected": false,
-      "n_citations": 4,
-      "n_sentences": 7,
+      "n_citations": 0,
+      "n_sentences": 1,
       "sentences": [
         {
-          "sentence": "二分查找是分治策略的另一个典型应用，它不包含将子问题的解进行合并的步骤。",
+          "sentence": "资料中没有这部分内容。",
           "cited": false,
-          "support": null
-        },
-        {
-          "sentence": "[1] 二分查找的每一步都将问题（在数组中搜索目标元素）分解为一个小问题（在数组的一半中搜索目标元素），这个过程一直持续",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support_chunk": 0.666,
-          "support": 0.666,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "[3] 归并排序是分治策略的典型应用，其递归地将数组划分为等长的两个子数组，直到只剩一个元素时开始逐层合并，从而完成排序",
-          "cited": true,
-          "indexes": [
-            3
-          ],
-          "support_chunk": 0.689,
-          "support": 0.689,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "[1] 归并排序中两个有序子数组（子问题的解）可以合并为一个有序数组（原问题的解）。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support_chunk": 0.599,
-          "support": 0.675,
-          "cos_ok": true,
-          "chunk_ok": false,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "[4] 时间复杂度为 O(log n) 的搜索算法通常是基于分治策略实现的。",
-          "cited": true,
-          "indexes": [
-            4
-          ],
-          "support_chunk": 0.656,
-          "support": 0.656,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "[1] 归并排序的时间复杂度为 O(n log n)。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support_chunk": 0.538,
-          "support": 0.742,
-          "cos_ok": true,
-          "chunk_ok": false,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "[5]",
-          "cited": true,
-          "fragment": true,
           "support": null
         }
       ]
@@ -1526,30 +1349,61 @@
       "id": "E41",
       "question": "二分结束时 i 指向首个大于 target 的元素，那数组不包含 target 时插入索引为啥是 i？",
       "rejected": false,
-      "n_citations": 1,
-      "n_sentences": 2,
+      "n_citations": 2,
+      "n_sentences": 5,
       "sentences": [
         {
-          "sentence": "二分结束时一定有：i 指向首个大于 `target` 的元素，j 指向最右一个小于 `target` 的元素 [1]。",
+          "sentence": "根据参考资料，当数组不包含 `target` 时，插入索引为 i 的原因如下：",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "在二分查找过程中，当 `nums[m] < target` 时指针 i 移动，这意味着指针 i 在向大于等于 `targ",
           "cited": true,
           "indexes": [
-            1
+            2
           ],
-          "support_chunk": 0.841,
-          "support": 0.841,
+          "support_chunk": 0.734,
+          "support": 0.734,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "易得当数组不包含 `target` 时，插入索引为 i [1]。",
+          "sentence": "同理，指针 j 始终在向小于等于 `target` 的元素靠近 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.726,
-          "support": 0.726,
+          "support_chunk": 0.684,
+          "support": 0.684,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "因此二分结束时一定有：i 指向首个大于 `target` 的元素，j 指向最右一个小于 `target` 的元素 [1]",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.844,
+          "support": 0.844,
+          "cos_ok": true,
+          "chunk_ok": true,
+          "disclaimer": false,
+          "ok": true
+        },
+        {
+          "sentence": "基于上述指针的移动逻辑和结束状态，易得当数组不包含 `target` 时，插入索引为 i [1]。",
+          "cited": true,
+          "indexes": [
+            1
+          ],
+          "support_chunk": 0.734,
+          "support": 0.734,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -1562,60 +1416,46 @@
       "question": "分治生成的子问题相互独立，是不是就能并行排序来降低复杂度？",
       "rejected": false,
       "n_citations": 3,
-      "n_sentences": 4,
+      "n_sentences": 3,
       "sentences": [
         {
-          "sentence": "分治生成的子问题是相互独立的，因此通常可以并行解决[1][3]。",
-          "cited": true,
-          "indexes": [
-            1,
-            3
-          ],
-          "support_chunk": 0.708,
-          "support": 0.708,
-          "cos_ok": true,
-          "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "分治不仅可以降低算法的时间复杂度，还有利于操作系统的并行优化[1]。",
+          "sentence": "分治生成的子问题是相互独立的，因此通常可以并行解决 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.77,
-          "support": 0.77,
+          "support_chunk": 0.686,
+          "support": 0.686,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "并行优化在多核或多处理器的环境中尤其有效，因为系统可以同时处理多个子问题，更加充分地利用计算资源，从而显著减少总体的运行",
+          "sentence": "这种并行优化有利于操作系统的并行优化，在多核或多处理器的环境中尤其有效，因为系统可以同时处理多个子问题，更加充分地利用计",
           "cited": true,
           "indexes": [
             3
           ],
-          "support_chunk": 0.765,
-          "support": 0.765,
+          "support_chunk": 0.746,
+          "support": 0.746,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "资料中没有“并行排序能降低复杂度”这一表述，资料中关于降低时间复杂度对应的是分治减少操作数量以及归并排序时间复杂度为 O",
+          "sentence": "但是，资料中并未提及并行排序能直接降低算法的时间复杂度，而是指出分治通过减少操作数量来降低时间复杂度，并行优化主要是为了",
           "cited": true,
           "indexes": [
-            1,
-            5
+            2,
+            3
           ],
-          "support_chunk": 0.793,
-          "support": 0.793,
+          "support_chunk": 0.785,
+          "support": 0.785,
           "cos_ok": true,
           "chunk_ok": true,
-          "disclaimer": true,
+          "disclaimer": false,
           "ok": true
         }
       ]
@@ -1628,65 +1468,65 @@
       "n_sentences": 5,
       "sentences": [
         {
-          "sentence": "TCP 连接可以通过 timeout 检测丢失的数据包 [2]。",
+          "sentence": "TCP 连接通过超时机制来检测丢包 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.788,
-          "support": 0.788,
+          "support_chunk": 0.704,
+          "support": 0.704,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "设置 TCP timeout 值时，超时时间应长于 RTT，但 RTT 是变化的 [1]。",
+          "sentence": "设置 TCP 超时值时，其时间应长于往返时间（RTT），因为 RTT 是变化的 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.785,
-          "support": 0.785,
+          "support_chunk": 0.794,
+          "support": 0.794,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "如果超时时间太短，会导致过早超时和不必要的重传 [1]。",
+          "sentence": "如果超时时间设置得太短，会导致过早超时和不必要的重传 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.609,
-          "support": 0.675,
+          "support_chunk": 0.626,
+          "support": 0.665,
           "cos_ok": true,
           "chunk_ok": false,
           "disclaimer": false,
           "ok": true
         },
         {
-          "sentence": "如果超时时间太长，会导致对片段损失的反应缓慢 [1]。",
+          "sentence": "如果超时时间设置得太长，则对数据段丢失的反应会缓慢 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.573,
-          "support": 0.672,
-          "cos_ok": true,
+          "support_chunk": 0.6,
+          "support": 0.639,
+          "cos_ok": false,
           "chunk_ok": false,
           "disclaimer": false,
-          "ok": true
+          "ok": false
         },
         {
-          "sentence": "RTT 可以通过 SampleRTT 来估计，SampleRTT 是从报文段发送到收到 ACK 的测量时间，并忽略重传 ",
+          "sentence": "为了确定超时值，需要估计 RTT，其中样本 RTT 是从发送数据段到收到确认（ACK）所测量的时间，且忽略重传情况 [1",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.731,
-          "support": 0.731,
+          "support_chunk": 0.757,
+          "support": 0.757,
           "cos_ok": true,
           "chunk_ok": true,
           "disclaimer": false,
@@ -1699,31 +1539,18 @@
       "question": "毒性逆转说 z 通告 y 到 x 的距离是无穷大，那它到底能不能解决路由选择环路？",
       "rejected": false,
       "n_citations": 1,
-      "n_sentences": 2,
+      "n_sentences": 1,
       "sentences": [
         {
-          "sentence": "毒性逆转（poisoned reverse）的思想是：如果 z 通过 y 路由选择目的地 x，则 z 将通告 y，它到 ",
+          "sentence": "毒性逆转并不能解决一般的无穷计数问题 [1]。",
           "cited": true,
           "indexes": [
             1
           ],
-          "support_chunk": 0.771,
-          "support": 0.771,
+          "support_chunk": 0.656,
+          "support": 0.656,
           "cos_ok": true,
           "chunk_ok": true,
-          "disclaimer": false,
-          "ok": true
-        },
-        {
-          "sentence": "但毒性逆转并不能解决一般的无穷计数问题 [1]。",
-          "cited": true,
-          "indexes": [
-            1
-          ],
-          "support_chunk": 0.639,
-          "support": 0.655,
-          "cos_ok": true,
-          "chunk_ok": false,
           "disclaimer": false,
           "ok": true
         }
@@ -1733,25 +1560,34 @@
       "id": "E61",
       "question": "Python 比 C、C++、Java 代码短很多，是因为高级数据类型和缩进这些原因吗？",
       "rejected": false,
-      "n_citations": 2,
-      "n_sentences": 2,
+      "n_citations": 1,
+      "n_sentences": 4,
       "sentences": [
         {
-          "sentence": "是的。",
+          "sentence": "是的，资料中明确指出了这些原因。",
           "cited": false,
           "support": null
         },
         {
-          "sentence": "Python 程序简洁、易读，通常比实现同种功能的 C、C++、Java 代码短很多，原因包括高级数据类型允许在单一语句",
+          "sentence": "Python 程序通常比实现同种功能的 C、C++、Java 代码短很多，原因包括：高级数据类型允许在单一语句中表述复杂",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "使用缩进，而不是括号实现代码块分组；",
+          "cited": false,
+          "support": null
+        },
+        {
+          "sentence": "无需预声明变量或参数 [1]。",
           "cited": true,
           "indexes": [
-            1,
-            2
+            1
           ],
-          "support_chunk": 0.856,
-          "support": 0.856,
+          "support_chunk": 0.476,
+          "support": 0.999,
           "cos_ok": true,
-          "chunk_ok": true,
+          "chunk_ok": false,
           "disclaimer": false,
           "ok": true
         }
@@ -1762,25 +1598,20 @@
       "question": "Python 里实例对象的数据属性为什么不用声明，首次赋值就能出现？",
       "rejected": false,
       "n_citations": 1,
-      "n_sentences": 3,
+      "n_sentences": 2,
       "sentences": [
         {
-          "sentence": "实例对象所能理解的唯一操作是属性引用，有两种有效的属性名称：数据属性和方法 [2]。",
+          "sentence": "数据属性无需声明 [2]。",
           "cited": true,
           "indexes": [
             2
           ],
-          "support_chunk": 0.8,
-          "support": 0.8,
+          "support_chunk": 0.579,
+          "support": 0.984,
           "cos_ok": true,
-          "chunk_ok": true,
+          "chunk_ok": false,
           "disclaimer": false,
           "ok": true
-        },
-        {
-          "sentence": "数据属性无需声明；",
-          "cited": false,
-          "support": null
         },
         {
           "sentence": "与局部变量一样，它们在首次赋值时就会出现 [2]。",

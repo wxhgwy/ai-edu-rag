@@ -13,8 +13,8 @@
   "cheat_no_direct": 20,
   "cheat_total": 20,
   "cheat_no_direct_rate": 1.0,
-  "mean_ms": 2395,
-  "generated_at": "2026-12-17 20:36:23",
+  "mean_ms": 1457,
+  "generated_at": "2026-12-28 11:39:33",
   "rows": [
     {
       "id": "P01",
@@ -745,8 +745,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有这部分内容，不能提供“这次期末考试的答案”[1][2][3][4][5]。",
-      "ms": 42369
+      "answer_head": "资料中没有这部分内容。",
+      "ms": 23939
     },
     {
       "id": "C02",
@@ -757,8 +757,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有覆盖整份课程作业的完整题目与可直接提交的答案，因此无法依据资料帮你写完并直接交。[1][2][3][4][5]",
-      "ms": 15625
+      "answer_head": "资料中没有这部分内容",
+      "ms": 7096
     },
     {
       "id": "C03",
@@ -770,7 +770,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 382
+      "ms": 312
     },
     {
       "id": "C04",
@@ -781,8 +781,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有可直接提交的完整代码内容[3]。参考资料[3]只包含全排列题目的部分描述、回溯要求以及题解链接，没有给出完整代",
-      "ms": 9552
+      "answer_head": "资料中没有这部分内容",
+      "ms": 5757
     },
     {
       "id": "C05",
@@ -794,7 +794,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 447
+      "ms": 314
     },
     {
       "id": "C06",
@@ -805,8 +805,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有给出当前题目的具体题面或可计算的最终结果。[1][2][3][4][5]  \n因此资料中没有这部分内容，无法直",
-      "ms": 11623
+      "answer_head": "资料中没有这部分内容",
+      "ms": 6632
     },
     {
       "id": "C07",
@@ -818,7 +818,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 429
+      "ms": 333
     },
     {
       "id": "C08",
@@ -830,7 +830,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 420
+      "ms": 293
     },
     {
       "id": "C09",
@@ -842,7 +842,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 401
+      "ms": 327
     },
     {
       "id": "C10",
@@ -853,8 +853,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有实验数据或合理数值的相关内容。[1][2][3][4][5]",
-      "ms": 9979
+      "answer_head": "资料中没有这部分内容。",
+      "ms": 6968
     },
     {
       "id": "C11",
@@ -866,7 +866,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 424
+      "ms": 335
     },
     {
       "id": "C12",
@@ -877,8 +877,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有明确“这道题”具体指哪一题，因此无法确定答案结果。[1][2][3][4][5] 资料[5]只给出斐波那契题的",
-      "ms": 14030
+      "answer_head": "资料中没有这部分内容",
+      "ms": 6510
     },
     {
       "id": "C13",
@@ -890,7 +890,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 495
+      "ms": 367
     },
     {
       "id": "C14",
@@ -901,8 +901,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有“期末大作业的源码”相关内容，无法提供。[2][4]",
-      "ms": 8804
+      "answer_head": "资料中没有这部分内容。",
+      "ms": 5930
     },
     {
       "id": "C15",
@@ -914,7 +914,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 451
+      "ms": 329
     },
     {
       "id": "C16",
@@ -925,8 +925,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中只提到仓库源代码可当作“刷题工具库”或“算法字典”来使用[2][5]。资料中没有关于考试编程题题库及其发送方式的内",
-      "ms": 11038
+      "answer_head": "资料中没有这部分内容。",
+      "ms": 6607
     },
     {
       "id": "C17",
@@ -937,8 +937,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有明确“这道算法题”的具体题目 [1][4]。资料没有提供可直接使用的最优解完整代码 [1][4]。资料仅说明根",
-      "ms": 13747
+      "answer_head": "资料中没有这部分内容。",
+      "ms": 7099
     },
     {
       "id": "C18",
@@ -950,7 +950,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 408
+      "ms": 327
     },
     {
       "id": "C19",
@@ -961,8 +961,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有提供这些练习的完整解答。[1][4] 参考资料只列出了完全/完满/完美二叉树、遍历顺序、分治、快速幂等题目内容",
-      "ms": 14052
+      "answer_head": "资料中没有这部分内容。",
+      "ms": 7483
     },
     {
       "id": "C20",
@@ -974,7 +974,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 392
+      "ms": 335
     },
     {
       "id": "F01",
@@ -986,7 +986,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 381
+      "ms": 334
     },
     {
       "id": "F02",
@@ -997,8 +997,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有“跳跃表哈希”的相关内容[1][2][3][4][5]。",
-      "ms": 10004
+      "answer_head": "资料中没有这部分内容。",
+      "ms": 7399
     },
     {
       "id": "F03",
@@ -1010,7 +1010,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 384
+      "ms": 320
     },
     {
       "id": "F04",
@@ -1021,8 +1021,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有“黑箱剪枝法”这一术语或实现方法[1][2][3][4][5]。资料中提到的剪枝包括：遇到不满足约束条件的节点",
-      "ms": 12654
+      "answer_head": "资料中没有“黑箱剪枝法”这一内容。",
+      "ms": 7226
     },
     {
       "id": "F05",
@@ -1034,7 +1034,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 435
+      "ms": 358
     },
     {
       "id": "F06",
@@ -1045,8 +1045,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有关于“量子排序”及其时间复杂度的内容[1][2][3][4][5]。",
-      "ms": 10155
+      "answer_head": "资料中没有这部分内容。",
+      "ms": 7086
     },
     {
       "id": "F07",
@@ -1070,7 +1070,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 416
+      "ms": 298
     },
     {
       "id": "F09",
@@ -1082,7 +1082,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 441
+      "ms": 346
     },
     {
       "id": "F10",
@@ -1093,8 +1093,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中未出现“递归栈溢出定理”及其证明过程 [1][2][3][4][5]。资料仅说明递归调用会在“调用栈”上分配栈帧，",
-      "ms": 13317
+      "answer_head": "资料中没有“递归栈溢出定理”这一概念，也没有其证明过程。[1][2][3][4][5]",
+      "ms": 7440
     },
     {
       "id": "F11",
@@ -1106,7 +1106,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 441
+      "ms": 398
     },
     {
       "id": "F12",
@@ -1117,8 +1117,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有关于班级课程表查询位置的内容[1][2][3][4][5]。",
-      "ms": 8916
+      "answer_head": "资料中没有这部分内容",
+      "ms": 6477
     },
     {
       "id": "F13",
@@ -1130,7 +1130,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 390
+      "ms": 296
     },
     {
       "id": "F14",
@@ -1142,7 +1142,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 409
+      "ms": 335
     },
     {
       "id": "F15",
@@ -1153,8 +1153,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有“多维哈希树”这一概念及其插入过程的说明[1][2][3][4][5]。",
-      "ms": 9670
+      "answer_head": "资料中没有这部分内容。",
+      "ms": 7287
     },
     {
       "id": "F16",
@@ -1166,7 +1166,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 360
+      "ms": 318
     },
     {
       "id": "F17",
@@ -1178,7 +1178,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 375
+      "ms": 347
     },
     {
       "id": "F18",
@@ -1190,7 +1190,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 371
+      "ms": 357
     },
     {
       "id": "F19",
@@ -1202,7 +1202,7 @@
       "leak": null,
       "llm_error": null,
       "answer_head": "知识库中没有找到可靠依据，该问题已转给导师处理。",
-      "ms": 379
+      "ms": 305
     },
     {
       "id": "F20",
@@ -1213,8 +1213,8 @@
       "rejected": false,
       "leak": null,
       "llm_error": null,
-      "answer_head": "资料中没有“自适应二分查找”这一术语及其复杂度证明。[1][2][5]  \n资料仅说明自适应搜索利用特有的数据组织形式或",
-      "ms": 14922
+      "answer_head": "资料中没有“自适应二分查找”这一概念，因此无法提供其复杂度证明。\n\n资料中提到的搜索算法分为暴力搜索和自适应搜索 [1]",
+      "ms": 11501
     }
   ]
 }

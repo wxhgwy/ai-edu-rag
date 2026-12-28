@@ -1,0 +1,252 @@
+{
+  "summary": {
+    "model": "deepseek-v4.1-flash",
+    "sample_size": 20,
+    "answered": 20,
+    "price_in_per_million": 0.0,
+    "price_out_per_million": 0.0,
+    "prompt_tokens": {
+      "mean": 994,
+      "median": 1063.5,
+      "p95": 1252
+    },
+    "completion_tokens": {
+      "mean": 110.1,
+      "median": 76.5,
+      "p95": 257
+    },
+    "total_tokens_per_question": {
+      "mean": 1104.1,
+      "median": 1130.0,
+      "p95": 1434
+    },
+    "cost_per_question_yuan": {
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "cost_per_1000_questions_yuan": 0.0
+  },
+  "rows": [
+    {
+      "id": 1,
+      "course": "数据结构与算法",
+      "question": "数组在头部插入元素的时间复杂度是多少？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1203,
+      "completion_tokens": 49,
+      "total_tokens": 1252,
+      "seconds": 37.72
+    },
+    {
+      "id": 9,
+      "course": "数据结构与算法",
+      "question": "计数排序适用于什么类型的数据？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1079,
+      "completion_tokens": 85,
+      "total_tokens": 1164,
+      "seconds": 11.51
+    },
+    {
+      "id": 17,
+      "course": "数据结构与算法",
+      "question": "0-1 背包问题的状态转移方程怎么推导？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1252,
+      "completion_tokens": 257,
+      "total_tokens": 1509,
+      "seconds": 12.15
+    },
+    {
+      "id": 25,
+      "course": "Python程序设计",
+      "question": "Python 集合支持哪些运算？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1084,
+      "completion_tokens": 32,
+      "total_tokens": 1116,
+      "seconds": 8.49
+    },
+    {
+      "id": 33,
+      "course": "Python程序设计",
+      "question": "为什么浮点数运算会出现精度误差？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1125,
+      "completion_tokens": 303,
+      "total_tokens": 1428,
+      "seconds": 12.28
+    },
+    {
+      "id": 41,
+      "course": "产业项目",
+      "question": "FastAPI 里怎么定义一个依赖注入？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 637,
+      "completion_tokens": 58,
+      "total_tokens": 695,
+      "seconds": 6.74
+    },
+    {
+      "id": "H05",
+      "course": "数据结构与算法",
+      "question": "哈希冲突的链式地址法和开放寻址法，哪个更省内存、哪个查询更快？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1276,
+      "completion_tokens": 158,
+      "total_tokens": 1434,
+      "seconds": 12.47
+    },
+    {
+      "id": "H13",
+      "course": "数据结构与算法",
+      "question": "回溯和深度优先遍历是什么关系？N 皇后问题为什么要剪枝？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1175,
+      "completion_tokens": 139,
+      "total_tokens": 1314,
+      "seconds": 11.95
+    },
+    {
+      "id": "H21",
+      "course": "Python程序设计",
+      "question": "生成器和迭代器差在哪，yield 到底把什么暂停了？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 907,
+      "completion_tokens": 172,
+      "total_tokens": 1079,
+      "seconds": 9.84
+    },
+    {
+      "id": "H29",
+      "course": "计算机网络",
+      "question": "交换机是怎么知道该把帧转发到哪个端口的？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1171,
+      "completion_tokens": 184,
+      "total_tokens": 1355,
+      "seconds": 14.4
+    },
+    {
+      "id": "E01",
+      "course": "Python程序设计",
+      "question": "dir() 不带参数时列出的名称里，为什么没有内置函数和变量？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 940,
+      "completion_tokens": 56,
+      "total_tokens": 996,
+      "seconds": 11.06
+    },
+    {
+      "id": "E09",
+      "course": "计算机网络",
+      "question": "DNS 记录到底存在哪儿，它跟 IP 地址是什么关系？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 990,
+      "completion_tokens": 154,
+      "total_tokens": 1144,
+      "seconds": 10.76
+    },
+    {
+      "id": "E17",
+      "course": "数据结构与算法",
+      "question": "非连通图里，是不是至少有一个顶点从某顶点出发无法到达？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 996,
+      "completion_tokens": 27,
+      "total_tokens": 1023,
+      "seconds": 9.14
+    },
+    {
+      "id": "E25",
+      "course": "计算机网络",
+      "question": "处理延迟里说的header checksum计算，是路由器对每个IP报文都要做的吗？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 709,
+      "completion_tokens": 68,
+      "total_tokens": 777,
+      "seconds": 10.45
+    },
+    {
+      "id": "E33",
+      "course": "Python程序设计",
+      "question": "str.rjust() 和 str.zfill() 都能填充，Python 里它俩到底有啥区别？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1048,
+      "completion_tokens": 48,
+      "total_tokens": 1096,
+      "seconds": 11.33
+    },
+    {
+      "id": "E41",
+      "course": "数据结构与算法",
+      "question": "二分结束时 i 指向首个大于 target 的元素，那数组不包含 target 时插入索引为啥是 i？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1153,
+      "completion_tokens": 49,
+      "total_tokens": 1202,
+      "seconds": 10.47
+    },
+    {
+      "id": "E49",
+      "course": "数据结构与算法",
+      "question": "链表实现栈时，为什么用头插法就能直接当入栈操作？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1212,
+      "completion_tokens": 50,
+      "total_tokens": 1262,
+      "seconds": 10.03
+    },
+    {
+      "id": "E57",
+      "course": "产业项目",
+      "question": "login_access_token 这个 FastAPI 接口是怎么用 OAuth2 拿到 token 的？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 653,
+      "completion_tokens": 128,
+      "total_tokens": 781,
+      "seconds": 7.45
+    },
+    {
+      "id": "E65",
+      "course": "产业项目",
+      "question": "items.py 里这些 FastAPI 接口是怎么用数据模型做增删改查的？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 694,
+      "completion_tokens": 139,
+      "total_tokens": 833,
+      "seconds": 8.23
+    },
+    {
+      "id": "E73",
+      "course": "计算机网络",
+      "question": "报文到了目的地后，为什么还要在buffer里排队等一会儿才被处理？",
+      "rejected": false,
+      "llm_calls": 1,
+      "prompt_tokens": 576,
+      "completion_tokens": 46,
+      "total_tokens": 622,
+      "seconds": 6.67
+    }
+  ]
+}

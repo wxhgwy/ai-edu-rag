@@ -6,7 +6,8 @@
 - retrieved_contexts：回答里实际引用到的 chunk 原文（citations[].content）；
 - 判分：ragas.metrics.Faithfulness（ragas 0.4.3，LLM 裁判 = .env 里配置的模型，经 llm_factory 走 OpenAI 兼容接口）。
 
-用法：python -u eval/ragas_eval.py [题数，0 = 全部，默认 0] [--set=eval/eval_200.json]
+用法：python -u eval/ragas_eval.py [题数，0 = 全部，默认 0] [--set=eval/eval_200.json] [--workers=2]
+（--workers 默认 2：部分 OpenAI 兼容网关并发一高就限流重试，16 并发反而极慢；网关允许时可调大）
 输出：eval/ragas_report.json（--set 指定其它评测集时写 ragas_report_<卷名>.json）
 """
 import json
@@ -28,6 +29,7 @@ from ragas import evaluate  # noqa: E402
 from ragas.dataset_schema import EvaluationDataset, SingleTurnSample  # noqa: E402
 from ragas.llms import llm_factory  # noqa: E402
 from ragas.metrics import Faithfulness  # noqa: E402
+from ragas.run_config import RunConfig  # noqa: E402
 
 REPORT_PATH = ROOT / "eval" / "ragas_report.json"
 
@@ -69,6 +71,8 @@ def main() -> int:
     args = sys.argv[1:]
     n = int(next((a for a in args if not a.startswith("--")), 0))
     set_arg = next((a.split("=", 1)[1] for a in args if a.startswith("--set=")), None)
+    # 并发默认 2：部分 OpenAI 兼容网关并发一高就限流/重试，16 并发反而更慢；网关允许时可 --workers=8
+    workers = int(next((a.split("=", 1)[1] for a in args if a.startswith("--workers=")), 2))
     report_path = REPORT_PATH if set_arg is None else REPORT_PATH.with_name(
         f"ragas_report_{Path(set_arg).stem.replace('eval_', '')}.json"
     )
@@ -98,7 +102,7 @@ def main() -> int:
 
     s = get_settings()
     client = OpenAI(api_key=s.dashscope_api_key, base_url=s.llm_base_url)
-    # 裁判模型是本项目同一个 deepseek-v4.1-flash：
+    # 裁判模型复用 .env 配置的模型（当前为 qwen3.7-flash）：
     # - 必须关思考（enable_thinking=False），否则推理内容把 JSON 输出截断（IncompleteOutputException）
     # - max_tokens 给足，避免长答案的判定 JSON 被截断
     llm = llm_factory(s.llm_model, client=client, max_tokens=4096, temperature=0.1,
@@ -106,7 +110,9 @@ def main() -> int:
 
     ds = EvaluationDataset(samples=samples)
     t0 = time.time()
-    res = evaluate(ds, metrics=[Faithfulness(llm=llm)], raise_exceptions=False)
+    print(f"ragas 判分：{len(samples)} 个样本，workers={workers}，timeout=90s，max_retries=2")
+    run_config = RunConfig(max_workers=workers, timeout=90, max_retries=2)
+    res = evaluate(ds, metrics=[Faithfulness(llm=llm)], raise_exceptions=False, run_config=run_config)
     df = res.to_pandas()
     print(f"ragas 判分完成 {round(time.time() - t0, 1)}s")
 

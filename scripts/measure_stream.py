@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from packages.common.config import get_settings
 from packages.rag.ask import answer_stream
 
 SET_PATH = ROOT / "eval" / "eval_set.json"
@@ -65,6 +66,7 @@ def main() -> int:
     OUT.write_text(
         json.dumps(
             {
+                "model": get_settings().llm_model,
                 "n": len(rows),
                 "first_mean_ms": round(statistics.mean(firsts)),
                 "first_p50_ms": round(pct(firsts, 0.5)),
