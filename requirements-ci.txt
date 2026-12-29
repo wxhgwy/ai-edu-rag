@@ -1,0 +1,23 @@
+# GitHub Actions 离线单元测试用的最小依赖集（对应 requirements.txt 的固定版本）。
+# 只覆盖不依赖本地 bge-m3 模型、不调用大模型的单元/接口测试；
+# 完整的 104 项测试与评测仍按 README / REPRODUCE.md 在本机安装 requirements.txt 运行。
+fastapi==0.162.5
+httpx==0.28.1
+jieba==0.42.1
+numpy==2.4.6
+openai==1.109.1
+pandas==3.1.1
+pgvector==0.5.1
+psycopg2-binary==2.9.13
+pydantic==2.14.3
+pydantic-settings==2.16.2
+pytest==9.2.0
+pytest-cov==7.1.0
+python-docx==1.2.0
+python-dotenv==1.2.4
+python-multipart==0.0.33
+python-pptx==1.0.2
+pypdf==7.0.1
+rank-bm25==0.2.2
+SQLAlchemy==2.1.8
+xlsxwriter==3.3.1

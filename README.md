@@ -115,7 +115,7 @@ git clone --depth 1 https://github.com/fastapi/full-stack-fastapi-template.git d
 ```
 
 - 管理接口默认不鉴权（单机演示模式）：`POST /tickets/{id}/answer`、`POST /tickets/{id}/backfill`、`DELETE /kb/documents`、`POST /kb/reindex`、`PUT /guard/exam`、`POST /guard/exam/clear`。
-- 在 `.env` 设置 `MENTOR_TOKEN=<非空字符串>` 后，上述接口必须带请求头 `X-Mentor-Token: <同值>`，否则返回 401；Gradio 导师端直接调用本地函数，不受影响。该令牌只是轻量校验，不是完整用户认证体系。
+- 在 `.env` 设置 `MENTOR_TOKEN=<非空字符串>` 后，上述接口必须带请求头 `X-Mentor-Token: <同值>`，否则返回 401；Gradio 导师端直接调用本地函数，不受影响。该令牌只是轻量校验，不是完整用户认证体系。启动日志会打印当前鉴权状态：`MENTOR_TOKEN` 为空时输出一条 warning，明确提示当前处于无鉴权单机演示模式，避免并入主系统时漏配。
 
 ## 目录结构
 
