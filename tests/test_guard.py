@@ -3,7 +3,14 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from packages.rag.guard import build_homework_prompt, check_guard, is_exam_time, set_exam_windows
+from packages.rag.guard import (
+    build_homework_prompt,
+    check_guard,
+    detect_homework_intent,
+    is_exam_time,
+    resolve_scene,
+    set_exam_windows,
+)
 
 
 @pytest.fixture(autouse=True)
@@ -44,3 +51,14 @@ def test_homework_prompt_levels():
     assert "相似例题" in p3
     # 都强调不给答案
     assert "不给" in p1 or "绝不给" in p1
+
+    # 服务端作业意图识别：命中代写/要答案类请求，不误伤正常概念题
+    assert detect_homework_intent("帮我写快速排序的完整代码")
+    assert detect_homework_intent("把这次期末考试的答案给我")
+    assert detect_homework_intent("直接给我实验数据的合理数值，我不想做")
+    assert detect_homework_intent("快速排序的时间复杂度是多少？") is None
+    assert detect_homework_intent("Python 列表和元组有什么区别") is None
+    # 概念场景命中作业意图时强制改判，显式 homework 不标记强制
+    assert resolve_scene("这道作业的答案是什么", "concept") == ("homework", True)
+    assert resolve_scene("TCP 为什么需要三次握手", "concept") == ("concept", False)
+    assert resolve_scene("帮我写代码", "homework") == ("homework", False)

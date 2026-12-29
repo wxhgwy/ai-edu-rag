@@ -13,6 +13,13 @@ from packages.common.database import SessionLocal
 from packages.rag.models import Chunk
 
 RAW_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "raw"
+# 只有纯文本类来源才做原文高亮；PDF/Office 等二进制文件读出来是乱码，只展示入库文本块
+TEXT_SUFFIXES = {".md", ".markdown", ".txt", ".py", ".rst", ".ipynb"}
+
+
+def is_plain_text_suffix(suffix: str) -> bool:
+    """后缀是否属于可直接读取并高亮原文的纯文本类型。"""
+    return suffix.lower() in TEXT_SUFFIXES
 
 
 def _compact_with_map(text: str) -> tuple[str, list[int]]:
@@ -118,6 +125,15 @@ def render_source_view(chunk_id: int, raw_dir: Path | None = None) -> str:
         path = None
     if path is None or not path.is_file() or raw_root not in path.parents:
         return _render_html(source_file, header_meta, content, content, note="原始文件不可用或不在语料目录中，下面展示入库的文本块内容。")
+
+    if not is_plain_text_suffix(path.suffix):
+        return _render_html(
+            source_file,
+            header_meta,
+            content,
+            content,
+            note=f"原始文件为 {path.suffix or '未知'} 二进制格式，当前展示入库的文本块内容，不做原文高亮。",
+        )
 
     try:
         source_text = path.read_text(encoding="utf-8", errors="ignore")

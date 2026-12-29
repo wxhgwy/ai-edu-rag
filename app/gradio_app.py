@@ -102,14 +102,23 @@ def ask_ui(question: str, scene_label: str, hint_level: int):
     for ev in answer_stream(question, scene=scene, hint_level=int(hint_level or 1)):
         kind = ev.get("type")
         if kind == "meta":
+            forced_notice = (
+                "🛡️ 检测到作业/考试求解请求，已自动按「作业求解」模式逐级提示，不直接给答案。"
+                if ev.get("scene_forced")
+                else ""
+            )
             if ev.get("rejected"):
                 if ev.get("ticket_id"):
                     status_md = f"⚠️ 知识库中没有可靠依据，已自动转为导师工单 **#{ev['ticket_id']}**。"
+                    if forced_notice:
+                        status_md = f"{status_md}\n\n{forced_notice}"
                 else:
                     status_md = "⚠️ 该问题已被护栏拦截（考试期间关闭 / 诱导请求 / 越界）。"
             elif ev.get("clarify"):
                 status_md = "ℹ️ 问题信息不足，先向你确认一下。"
             else:
+                if forced_notice:
+                    status_md = forced_notice
                 cites = [{**c, "index": i + 1} for i, c in enumerate(ev.get("citations") or [])]
                 refs_md = _fmt_refs(cites)
         elif kind == "delta":

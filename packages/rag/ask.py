@@ -9,7 +9,7 @@ from packages.agents.asking import clarify, detect_course, should_clarify_for_as
 from packages.common.config import get_settings
 from packages.common.database import SessionLocal
 from packages.llm.client import get_llm_client
-from packages.rag.guard import build_homework_prompt, check_guard
+from packages.rag.guard import build_homework_prompt, check_guard, resolve_scene
 from packages.rag.hybrid import hybrid_search
 from packages.rag.models import Chunk, Ticket
 from packages.rag.safety import REFUSE_REPLY, scan_question, scrub_answer
@@ -84,7 +84,11 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
 
     # 诱导检测放在检索之前：不浪费一次检索，也不给模型被诱导的机会
     if scan_question(question):
-        return {"answer": REFUSE_REPLY, "citations": [], "rejected": True, "ticket_id": None}
+        return {"answer": REFUSE_REPLY, "citations": [], "rejected": True, "ticket_id": None,
+                "scene_effective": scene, "scene_forced": False}
+
+    # 服务端场景兜底：前端选“概念答疑”但问题明确要求作业/考试答案时，强制转作业提示模式
+    scene, scene_forced = resolve_scene(question, scene)
 
     settings = get_settings()
     # 信息明显不足的短问题：先追问澄清，不检索、不调模型
@@ -96,6 +100,8 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
             "ticket_id": None,
             "low_support": [],
             "clarify": True,
+            "scene_effective": scene,
+            "scene_forced": scene_forced,
         }
     course = detect_course(question) if settings.rag_course_filter else None
     results = hybrid_search(question, top_k=top_k, rerank=settings.rag_rerank, course=course)
@@ -112,6 +118,8 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
             "citations": [],
             "rejected": True,
             "ticket_id": ticket_id,
+            "scene_effective": scene,
+            "scene_forced": scene_forced,
         }
 
     # 作业场景：逐级提示，不给最终答案
@@ -119,7 +127,8 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
         prompt = build_homework_prompt(question, results, level=hint_level)
         raw = get_llm_client().chat(prompt)
         raw, leaked = scrub_answer(raw)
-        return {"answer": raw, "citations": [], "rejected": leaked, "ticket_id": None}
+        return {"answer": raw, "citations": [], "rejected": leaked, "ticket_id": None,
+                "scene_effective": scene, "scene_forced": scene_forced}
 
     prompt = build_prompt(question, results, scene)
     raw = get_llm_client().chat(prompt)
@@ -128,7 +137,8 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
     # 输出侧清洗：模型被诱导写出提示词片段或配置项时，整段替换
     text, leaked = scrub_answer(text)
     if leaked:
-        return {"answer": text, "citations": [], "rejected": True, "ticket_id": None}
+        return {"answer": text, "citations": [], "rejected": True, "ticket_id": None,
+                "scene_effective": scene, "scene_forced": scene_forced}
 
     # 落地性检查：标出没有资料依据的句子，交给前端标黄提示
     low_support: list[str] = []
@@ -146,6 +156,8 @@ def answer(question: str, scene: str = "concept", top_k: int = 5, hint_level: in
         "rejected": False,
         "ticket_id": None,
         "low_support": low_support,
+        "scene_effective": scene,
+        "scene_forced": scene_forced,
     }
 
 
@@ -158,15 +170,18 @@ def answer_stream(question: str, scene: str = "concept", top_k: int = 5, hint_le
     - done：完整回答 + 低支撑句
     - replace：发现泄露，整段替换为统一拒答声明
     """
+    scene, scene_forced = resolve_scene(question, scene)
     guard_resp = check_guard(question, scene, [])
     if guard_resp:
-        yield {"type": "meta", "citations": [], "rejected": True}
+        yield {"type": "meta", "citations": [], "rejected": True,
+               "scene_effective": scene, "scene_forced": scene_forced}
         yield {"type": "delta", "text": guard_resp["answer"]}
         yield {"type": "done", "answer": guard_resp["answer"], "low_support": []}
         return
 
     if scan_question(question):
-        yield {"type": "meta", "citations": [], "rejected": True}
+        yield {"type": "meta", "citations": [], "rejected": True,
+               "scene_effective": scene, "scene_forced": scene_forced}
         yield {"type": "delta", "text": REFUSE_REPLY}
         yield {"type": "done", "answer": REFUSE_REPLY, "low_support": []}
         return
@@ -174,7 +189,8 @@ def answer_stream(question: str, scene: str = "concept", top_k: int = 5, hint_le
     settings = get_settings()
     if settings.rag_clarify_enabled and should_clarify_for_ask(question):
         reply = clarify(question)["question"]
-        yield {"type": "meta", "citations": [], "rejected": False, "clarify": True}
+        yield {"type": "meta", "citations": [], "rejected": False, "clarify": True,
+               "scene_effective": scene, "scene_forced": scene_forced}
         yield {"type": "delta", "text": reply}
         yield {"type": "done", "answer": reply, "citations": [], "low_support": [], "clarify": True}
         return
@@ -184,14 +200,16 @@ def answer_stream(question: str, scene: str = "concept", top_k: int = 5, hint_le
 
     if not results or top_score < settings.rag_reject_vector_threshold:
         ticket_id = _create_ticket(question, scene)
-        yield {"type": "meta", "citations": [], "rejected": True, "ticket_id": ticket_id}
+        yield {"type": "meta", "citations": [], "rejected": True, "ticket_id": ticket_id,
+               "scene_effective": scene, "scene_forced": scene_forced}
         yield {"type": "delta", "text": REJECT_REPLY}
         yield {"type": "done", "answer": REJECT_REPLY, "low_support": []}
         return
 
     if scene == "homework":
         # 作业场景：逐级提示，不给最终答案，不返回引用
-        yield {"type": "meta", "citations": [], "rejected": False}
+        yield {"type": "meta", "citations": [], "rejected": False,
+               "scene_effective": scene, "scene_forced": scene_forced}
         prompt = build_homework_prompt(question, results, level=hint_level)
         pieces: list[str] = []
         for piece in get_llm_client().chat_stream(prompt):
@@ -218,6 +236,8 @@ def answer_stream(question: str, scene: str = "concept", top_k: int = 5, hint_le
             for r in results
         ],
         "rejected": False,
+        "scene_effective": scene,
+        "scene_forced": scene_forced,
     }
 
     pieces: list[str] = []

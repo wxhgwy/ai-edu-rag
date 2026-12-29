@@ -56,3 +56,8 @@ class AskResponse(BaseModel):
     ticket_id: int | None = None
     low_support: list[str] = Field(default_factory=list, description="低支撑句子，界面可标黄提示")
     clarify: bool = Field(default=False, description="是否为信息不足时的澄清追问")
+    scene_effective: str = Field(default="concept", description="实际生效场景：concept 或 homework")
+    scene_forced: bool = Field(
+        default=False,
+        description="是否由服务端按作业/考试求解意图强制把概念场景改判为 homework",
+    )

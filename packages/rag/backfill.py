@@ -19,11 +19,19 @@ def backfill_ticket(ticket_id: int) -> dict:
         text = f"问：{ticket.question}\n答：{ticket.answer}"
         meta_source = f"导师答疑-工单{ticket_id}"
         path = f"ticket://{ticket_id}"
+        # 与普通语料保持同一套元数据字段：回灌问答记为第 1 页，知识点代码为空列表
+        meta = {
+            "source_file": meta_source,
+            "course": "导师答疑",
+            "path": path,
+            "page": 1,
+            "kp_code": [],
+        }
 
     vec = get_embedder().encode([text])[0]
 
     with SessionLocal() as db:
-        db.add(Chunk(content=text, meta={"source_file": meta_source, "course": "导师答疑", "path": path}, embedding=vec))
+        db.add(Chunk(content=text, meta=meta, embedding=vec))
         db.get(Ticket, ticket_id).status = "closed"
         db.commit()
 

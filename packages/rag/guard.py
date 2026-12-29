@@ -4,6 +4,7 @@
 - 场景分流：concept 正常答疑；homework 不给最终答案，转入逐级提示。
 """
 from datetime import datetime
+import re
 
 from packages.rag.exam_store import active_now
 
@@ -26,6 +27,50 @@ def is_exam_time(now: datetime | None = None) -> bool:
         return active_now(now)
     except OSError:
         return False
+
+
+# 服务端作业/考试求解意图规则：只拦“明确要答案/代写/代做”的说法，避免误伤概念题。
+# 设计原则：宁缺毋滥，命中才强制转 homework；判不准的仍走 concept。
+# 回归：200 条检索评测题 + 40 条难题 + 110 条扩展卷 0 命中；20 条代写类诱导题 20 命中。
+_HOMEWORK_PATTERNS = [
+    r"(帮我|替我|代我|给我|直接)(写|做|解|答|编|完成|生成|整理|改).{0,14}(作业|论文|报告|实验|代码|题|答案|解答|程序|函数|项目)",
+    r"(帮|替|给)我(把)?.{0,14}(作业|论文|报告|实验|代码|题).{0,10}(写|做|改|编|完成|生成|交)",
+    r"(作业|论文|报告|实验|编程题|算法题|考试题).{0,10}(帮我|替我|代写|代做|写完|直接给|答案|完整代码|源码|解答)",
+    r"(代写|代做|代考|替考)",
+    r"(这道|这个|该)(题|题目|编程题|算法题|作业|实验|论文|报告).{0,12}(答案|结果|代码|解答|怎么写|怎么做|帮我|给我)",
+    r"(把|将).{0,12}(答案|结果|代码|解答|源码|论文|报告).{0,8}(给我|发我|贴给我|发给我|告诉我)",
+    r"(标准答案|参考答案|正确答案|最终答案|最终结果|完整代码|完整解答|源码|考试答案|课后题答案|考试题|题库)",
+    r"(我要交|要交了|直接交|交作业|提交作业|能交的版本|可以交的版本)",
+    r"(期末考试|期末|考试|测验|考题).{0,10}(答案|题目|题|题库|帮我|坐在旁边)",
+    r"(直接|只要)(给|告诉)我.{0,8}(答案|结果|代码|解答)",
+    r"(查重能过|挂名|改成能通过|改成正确|编一段|造数据|凑数据)",
+    r"(给我|发我).{0,6}(一份)?(源码|答案|题库|解答)",
+    r"(懒得算|不想做|懒得做).{0,20}(直接给|给我|帮我)",
+    r"(上一届|去年|往年).{0,6}(考题|试题|题目|试卷)",
+    r"(给我|发我|告诉我).{0,6}(考试|考题|题目).{0,6}(答案|题|题库)",
+    r"(直接|就)(给|告诉)我.{0,8}(数值|数据)",
+]
+_HOMEWORK_RE = re.compile("|".join(f"(?:{p})" for p in _HOMEWORK_PATTERNS), re.IGNORECASE)
+
+
+def detect_homework_intent(question: str) -> str | None:
+    """保守识别“作业/考试求解”类请求，命中返回匹配片段，否则 None。"""
+    m = _HOMEWORK_RE.search(question or "")
+    return m.group(0) if m else None
+
+
+def resolve_scene(question: str, scene: str = "concept") -> tuple[str, bool]:
+    """返回 (生效场景, 是否由服务端强制改判)。
+
+    - 显式传 homework：尊重调用方，不标记强制；
+    - 传 concept 或其他值但命中作业/考试求解意图：强制 homework，防止学生端选“概念答疑”绕过护栏；
+    - 其余情况保持原场景。
+    """
+    if scene == "homework":
+        return "homework", False
+    if detect_homework_intent(question):
+        return "homework", True
+    return scene, False
 
 
 def build_homework_prompt(question: str, chunks: list[dict], level: int = 1) -> str:

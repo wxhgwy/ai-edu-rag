@@ -6,8 +6,6 @@
 
 > 交付版：标签 **`v1.0-defense`**（2027-01-15 答辩）。复现步骤与预期结果见 [REPRODUCE.md](REPRODUCE.md)；并入 AI_EDU 主系统的接口清单、数据表与接入步骤见 [docs/INTEGRATION.md](docs/INTEGRATION.md)。
 
-> 交付版：标签 **`v1.0-defense`**（2027-01-15 答辩）。复现步骤与预期结果见 [REPRODUCE.md](REPRODUCE.md)；并入 AI_EDU 主系统的接口清单、数据表与接入步骤见 [docs/INTEGRATION.md](docs/INTEGRATION.md)。
-
 ## 快速开始（先看这里）
 
 要求：Python 3.11、PostgreSQL 16 + pgvector（可用仓库自带 `docker-compose.yml` 一键启动）。虚拟环境建在仓库根目录 `venv/`；`start.bat`、`check.bat` 会优先使用仓库内 `venv`，其次是 `.venv`，最后才回退到仓库上一级的 `..\venv`。
@@ -88,7 +86,7 @@ git clone --depth 1 https://github.com/fastapi/full-stack-fastapi-template.git d
 | 数据库 + 模型 | 以上两者 | 3 | `test_ingest` 2 项、`test_graph` 1 项 |
 
 - 无数据库、无模型：**72 passed, 32 skipped**（约 6 秒；本机实测）。
-- 数据库与模型就绪：**104 passed，核心包覆盖率 85%**（1265 条语句 / 190 条未覆盖，`pytest --cov=packages`）。
+- 数据库与模型就绪：**104 passed，核心包覆盖率 85%**（1287 条语句 / 192 条未覆盖，`pytest --cov=packages`）。
 - 只想跑不依赖数据库与模型的用例：`pytest -m "not db and not model"`。
 
 **Docker / CI 验证**：仓库自带最小工作流 `.github/workflows/docker-db-offline-tests.yml`，在 GitHub Actions 的 Ubuntu runner 上实跑 `docker compose up -d db`（`pgvector/pgvector:pg16`，健康检查 `healthy`）→ `scripts/init_db.py`（创建 `vector` 扩展与数据表）→ `pytest -m "not db and not model"`（72 项离线单元/接口测试）。2026-12-29 首次运行全步骤绿色（提交 `92cbbaf`，run 52413967108），记录见 [docs/CI-Docker验证记录.md](docs/CI-Docker验证记录.md)。CI 为空库且无 bge-m3，完整 104 项测试与本机 Docker 路径仍按上面步骤在本机运行。
@@ -134,9 +132,7 @@ ai-edu-rag/
 │   └── agents/           # 追问引擎、教学流程
 ├── scripts/              # 建库、建语料、入库、延迟/成本打点等脚本
 ├── docs/                 # CORPUS.md 语料来源与许可证、KG.md 知识图谱、INTEGRATION.md 并入主系统说明
-├── docs/                 # CORPUS.md 语料来源与许可证、KG.md 知识图谱、INTEGRATION.md 并入主系统说明
-├── resources/kg/kg.json  # 轻量课程知识图谱（概念 + 前置知识点）
-├── REPRODUCE.md          # v1.0-defense 复现说明：环境、步骤、预期结果与已知边界
+├── resources/kg/kg.json  # 轻量课程知识图谱（概念 + 前置知识点，默认不接入问答主链路，仅作消融对照）
 ├── REPRODUCE.md          # v1.0-defense 复现说明：环境、步骤、预期结果与已知边界
 ├── eval/                 # 评测集、五组消融、拒答/引用/RAGAS/诱导题脚本与报告、答案要点
 ├── tests/                # 单元 / 接口 / 检索测试（22 个文件，104 项，核心包覆盖率 85%；无 DB/模型时自动跳过 32 项）
@@ -154,12 +150,12 @@ ai-edu-rag/
 - [x] 混合检索（向量 + BM25 + 带权 RRF，可选重排）
 - [x] 无依据拒答与工单闭环（拒答判据 = Top-5 最高向量余弦 < 0.57；200 卷 30 道拒答题拒答 28、有依据题误拒 1/170）
 - [x] 导师作答回灌知识库
-- [x] 轻量课程知识图谱（45 概念 / 53 前置边，检索时作概念约束召回）
+- [x] 轻量课程知识图谱（45 概念 / 53 前置边；`graph_search` 作为第五组检索对照实现，实测 97.6% 低于不带图谱的 100%，默认不接入问答主链路）
 - [x] 落地性检查（逐句余弦支撑度，标出低支撑句）
 - [x] 追问引擎（规则版，信息不足时先追问；已接入问答主链路：去标点后 ≤8 字且信息不足的问题先澄清，不检索、不调模型；200 条检索评测集零触发）
-- [x] 教学护栏与诱导题测试（100 条诱导题端到端泄露 0/100）
+- [x] 教学护栏与诱导题测试（服务端 `resolve_scene` 用保守规则识别作业/考试求解意图，即使请求传 `concept` 也强制转「作业求解」三级提示；100 条诱导题端到端泄露 0/100；2026-12-29 重跑 20 条代写类全部命中服务端强制转提示）
 - [x] 评测体系：200 条检索评测集（170 有依据 + 30 拒答）+ 100 条诱导题 = 300 条；五组消融、拒答、引用抽检、RAGAS 忠实度、token 成本全部可复现
-- [x] Gradio 学生端 / 导师端界面
+- [x] Gradio 学生端 / 导师端界面（单机演示界面，无登录与角色隔离：学生端、导师端与知识库管理在同一页面的三个标签页；并入主系统时由主系统负责登录与权限，见 docs/INTEGRATION.md）
 - [x] 学生端点赞/点踩反馈（`POST /feedback`、`GET /feedback`，记录追加写入 `data/feedback.jsonl`，导师端可查看最近 50 条与点赞/点踩计数）
 - [x] 导师端知识库管理（`GET /kb/stats`、`GET /kb/documents`、`DELETE /kb/documents?source_file=`、`POST /kb/reindex`：文档清单与统计、按文档删除分块并重建 BM25 索引）
 - [x] 入库元数据补齐 `page`（页码/幻灯片页）与 `kp_code`（按课程知识图谱映射的知识点代码）；向量记录模型名与版本（`embed_model=bge-m3`、`embed_version=master`），模型或版本变化时入库自动重算，也可用 `scripts/ingest_corpus.py --force` 全量重算
