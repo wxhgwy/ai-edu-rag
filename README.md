@@ -91,6 +91,8 @@ git clone --depth 1 https://github.com/fastapi/full-stack-fastapi-template.git d
 - 数据库与模型就绪：**104 passed，核心包覆盖率 85%**（1265 条语句 / 190 条未覆盖，`pytest --cov=packages`）。
 - 只想跑不依赖数据库与模型的用例：`pytest -m "not db and not model"`。
 
+**Docker / CI 验证**：仓库自带最小工作流 `.github/workflows/docker-db-offline-tests.yml`，在 GitHub Actions 的 Ubuntu runner 上实跑 `docker compose up -d db`（`pgvector/pgvector:pg16`，健康检查 `healthy`）→ `scripts/init_db.py`（创建 `vector` 扩展与数据表）→ `pytest -m "not db and not model"`（72 项离线单元/接口测试）。2026-12-29 首次运行全步骤绿色（提交 `92cbbaf`，run 52413967108），记录见 [docs/CI-Docker验证记录.md](docs/CI-Docker验证记录.md)。CI 为空库且无 bge-m3，完整 104 项测试与本机 Docker 路径仍按上面步骤在本机运行。
+
 ### 复现评测
 
 当前 `.env` 模型为通义千问 `qwen3.7-flash`（2026-12-28 由 `deepseek-v4.1-flash` 基线切回，基线报告归档在 `eval/baseline_deepseek-v4.1-flash/`；对照见 `eval/模型对照-qwen3.7-flash.md`）。

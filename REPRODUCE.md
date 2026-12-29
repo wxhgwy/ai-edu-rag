@@ -77,8 +77,8 @@
 
 ## 四、已知边界与未验证项（如实说明）
 
-1. **Docker compose 未在本机实测**：本机未安装 Docker，`docker-compose.yml` 按 `pgvector/pgvector:pg16` 官方镜像写法完成，未实际执行 `docker compose up -d db`；本机使用已安装的 PostgreSQL 16 + pgvector 完成全部测试与评测。
-2. **第二台全新机器完整复现**：截至本说明提交，已在本地干净克隆（无 `.env`、无数据库、无模型）验证 72 passed / 32 skipped；**尚未在第二台机器或 Docker 环境按 README 从零走完整流程**，这是交付后补做项。
+1. **Docker compose 已在 GitHub Actions 实跑通过（本机仍未装 Docker）**：本机无法执行 `docker compose up -d db`；仓库新增最小工作流 `.github/workflows/docker-db-offline-tests.yml`，2026-12-29 在 GitHub Actions（ubuntu-latest）实跑成功：`docker compose up -d db`（`pgvector/pgvector:pg16` 健康检查 `healthy`）→ `scripts/init_db.py`（`vector` 扩展与数据表创建成功）→ `pytest -m "not db and not model"` 72 项离线用例通过。运行记录见 `docs/CI-Docker验证记录.md`（提交 `92cbbaf`，run 52413967108）。CI 为空库且无 bge-m3，`db`/`model` 标记的 32 项集成测试未在 CI 运行；本机仍以已安装的 PostgreSQL 16 + pgvector 完成全部 104 项测试与评测。
+2. **第二台全新机器完整复现**：已在本地干净克隆（无 `.env`、无数据库、无模型）验证 72 passed / 32 skipped；Docker compose + `init_db.py` + 离线测试已在 GitHub Actions 跑通（见上条）；**尚未在一台全新机器上按 README 走完整流程（下载 bge-m3、构建并入库语料、104 项测试与生成侧评测）**，这是交付后补做项。
 3. **语料来源为公开资料**：任务书设想的内部讲义、DAC-3D 项目文档与导师问答记录无法获取，以 4 类公开资料 338 份替代；结论只代表公开语料条件。
 4. **评测集为开发者自编/自标，含构造偏差与模型辅助生成**，且未划分独立验证集；扩展卷有构造偏差。
 5. **真实课堂试用与一周延迟后测未开展**：以 8 类学生场景 × 6 轮 = 48 轮真实系统演示测试替代（开发者执行、非真实学生受试），仅用于流程验证与答辩演示。
@@ -107,5 +107,6 @@
 | 模型对照 | `eval/模型对照-qwen3.7-flash.md` |
 | 评测口径与过程记录 | 工作区 `05-评测实验与交付/评测与现场测试记录.md`（含第八节 12-28 补跑记录） |
 | 主系统并入说明 | `docs/INTEGRATION.md` |
+| Docker / CI 验证记录 | `docs/CI-Docker验证记录.md`（GitHub Actions run 52413967108，2026-12-29 绿色） |
 | 语料与许可证 | `docs/CORPUS.md`；知识图谱 `docs/KG.md`、`resources/kg/kg.json` |
 | AI 辅助使用说明 | `AI_USAGE.md` |
