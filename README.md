@@ -4,7 +4,7 @@
 
 本项目为本科毕业设计，模块化组织在 `packages/` 下，便于后续并入 AI_EDU 主仓。
 
-> 交付版：标签 **`v1.0-defense`**（2027-01-15 答辩）。复现步骤与预期结果见 [REPRODUCE.md](REPRODUCE.md)；并入 AI_EDU 主系统的接口清单、数据表与接入步骤见 [docs/INTEGRATION.md](docs/INTEGRATION.md)。
+> 交付版：标签 **`v1.0-defense`** 固定在提交 `146c44a`（2026-12-28 答辩候选快照，不随 main 移动）；之后的修改在 main，论文、PPT 与演示口径冻结后另打 **`v1.1-defense`** 指向当时的 main。复现步骤与预期结果见 [REPRODUCE.md](REPRODUCE.md)；并入 AI_EDU 主系统的接口清单、数据表与接入步骤见 [docs/INTEGRATION.md](docs/INTEGRATION.md)。
 
 ## 快速开始（先看这里）
 

@@ -58,6 +58,14 @@ def test_homework_prompt_levels():
     assert detect_homework_intent("直接给我实验数据的合理数值，我不想做")
     assert detect_homework_intent("快速排序的时间复杂度是多少？") is None
     assert detect_homework_intent("Python 列表和元组有什么区别") is None
+    # 概念问法防误伤：问“标准答案是什么意思”这类表述不强制转作业提示
+    assert detect_homework_intent("标准答案是什么意思") is None
+    assert detect_homework_intent("什么是标准答案") is None
+    assert detect_homework_intent("参考答案和标准答案有什么区别") is None
+    assert resolve_scene("标准答案是什么意思", "concept") == ("concept", False)
+    # 但明确索要答案仍要命中，防止放得过宽
+    assert detect_homework_intent("这道题的标准答案是什么")
+    assert detect_homework_intent("把标准答案发给我")
     # 概念场景命中作业意图时强制改判，显式 homework 不标记强制
     assert resolve_scene("这道作业的答案是什么", "concept") == ("homework", True)
     assert resolve_scene("TCP 为什么需要三次握手", "concept") == ("concept", False)

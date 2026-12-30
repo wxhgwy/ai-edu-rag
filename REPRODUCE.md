@@ -1,10 +1,10 @@
-# 复现说明（v1.0-defense 交付版）
+# 复现说明（`v1.0-defense` 候选快照版）
 
-本文件对应仓库标签 **`v1.0-defense`**（2027-01-15 答辩交付版），说明从一台新机器按 README 复现本模块的最小步骤、**预期结果**与已知边界。所有数字均来自本机脚本实际运行，原始报告随仓库提交，可按文末命令逐条重跑。
+本文件对应仓库标签 **`v1.0-defense`**（固定在提交 `146c44a`，2026-12-28 答辩候选快照，不随 main 移动；论文、PPT 与演示口径冻结后另打 `v1.1-defense` 指向当时的 main），说明从一台新机器按 README 复现本模块的最小步骤、**预期结果**与已知边界。所有数字均来自本机脚本实际运行，原始报告随仓库提交，可按文末命令逐条重跑。
 
 - 仓库：https://github.com/wxhgwy/ai-edu-rag
-- 答辩时间：2027 年 1 月 15 日；交付标签：`v1.0-defense`
-- 获取代码：`git clone https://github.com/wxhgwy/ai-edu-rag.git && cd ai-edu-rag && git checkout v1.0-defense`
+- 答辩时间：2027 年 1 月 15 日；候选快照标签：`v1.0-defense`（`146c44a`）；最终标签：`v1.1-defense`（冻结后另打，不移动旧标签）
+- 获取代码：`git clone https://github.com/wxhgwy/ai-edu-rag.git && cd ai-edu-rag && git checkout v1.0-defense`（复现候选快照；看最新修改用 `git checkout main`）
 
 ## 一、环境要求
 
@@ -101,7 +101,8 @@
 
 | 内容 | 位置 |
 | --- | --- |
-| 交付标签 | `v1.0-defense`（本说明所在提交） |
+| 候选快照标签 | `v1.0-defense`（`146c44a`，不移动） |
+| 最终标签 | `v1.1-defense`（冻结后另打，指向当时 main） |
 | 当前 qwen3.7-flash 报告 | `eval/citation_report*.json`、`ragas_report*.json`、`rejection_report_200.json`、`cost_report.json`、`stream_latency.json`、`leakage_report.json` |
 | DeepSeek-v4.1-flash 基线归档 | `eval/baseline_deepseek-v4.1-flash/` |
 | 模型对照 | `eval/模型对照-qwen3.7-flash.md` |

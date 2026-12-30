@@ -51,7 +51,7 @@ RAGAS 报告里 `n_samples`、`skipped`、`nan_ids` 分别记录有效题数、�
 
 郑老师 12-29 回信要求核查 qwen 旧 80 题跳过 8 题、200 卷 30 题跳过 2 题的原因并写明统计口径。逐题核查两份 `ragas_report*.json` 的 `per_question` 与 `skipped`、`nan_ids` 字段，结论如下。
 
-**（1）原因不是裁判模型判分失败，而是生成侧没有可评估上下文。** 两次运行的 `nan_ids` 均为空：进入 ragas 判分的 72 / 28 个样本全部得到合法 faithfulness 分数，没有出现 JSON 解析失败、超时或风控导致 NaN 的样本。10 道被跳过的题在 `per_question` 中全部是 `rejected=false`、`n_contexts=0`、`answer_head="资料中没有这部分内容。"`、`faithfulness=null`：`answer()` 正常返回（并非被 0.57 拒答阈值拦截），但 qwen3.7-flash 在提示词“资料中没有就明确说明”的约束下直接回复“资料中没有这部分内容。”且不标引用，`citations` 为空；`eval/ragas_eval.py` 在 `resp.rejected or not ctxs` 分支跳过该样本，根本不送入 Faithfulness 判分（脚本中该分支在构造 `SingleTurnSample` 之前）。
+**（1）原因不是裁判模型判分失败，而是生成侧没有可评估上下文。** 两次运行的 `nan_ids` 均为空：进入 ragas 判分的 72 / 28 个样本全部得到合法 faithfulness 分数，没有出现 JSON 解析失败、超时或风控导致 NaN 的样本。10 道被跳过的题在 `per_question` 中全部是 `rejected=false`、`n_contexts=0`、`answer_head="资料中没有这部分内容。"`、`faithfulness=null`：`answer()` 正常返回（并非被 0.57 拒答阈值拦截），但 qwen3.7-flash 在提示词“资料中没有就明确说明”的约束下直接回复“资料中没有这部分内容。”且不标引用，`citations` 为空；`eval/ragas_eval.py` 在 `resp.rejected or not ctxs` 分支跳过该样本，根本不送入 Faithfulness 判分（脚本中该分支在构造 `SingleTurnSample` 之前）。这里的 `n_contexts=0` 统计的是引用解析出的上下文数（`ctxs = [c["content"] for c in resp["citations"]]`），并不表示检索阶段没有召回：这 10 题复跑 `hybrid_search` 每题仍返回 5 条 Top-5 片段，且 `rejected=false` 说明最高余弦不低于 0.57 的拒答阈值；只是模型按提示词回复“资料中没有这部分内容。”且没有标注任何 `[n]`，`citations` 为空。
 
 | 批次 | qwen3.7-flash 跳过题号（8 / 2 题） | DeepSeek 基线同题情况 |
 | --- | --- | --- |
