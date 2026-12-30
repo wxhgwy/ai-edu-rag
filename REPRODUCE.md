@@ -20,11 +20,11 @@
 
 ## 二、复现步骤（与 README「快速开始」一致，约 30~50 分钟）
 
-1. **起数据库**：`docker compose up -d db`（或使用本机 PostgreSQL 16 + pgvector 并在 `.env` 填密码）。
-2. **建环境**：`python -m venv venv` → `.\venv\Scripts\Activate.ps1` → `pip install -r requirements.txt` → `Copy-Item .env.example .env`，在 `.env` 填自己的 `DASHSCOPE_API_KEY` 与接口地址 / 模型名。
-3. **下模型**：`.\venv\Scripts\modelscope.exe download BAAI/bge-m3 --local-dir "$env:USERPROFILE\.cache\modelscope\models\BAAI--bge-m3\snapshots\master"`。
-4. **建表 + 入库**：`.\venv\Scripts\python.exe scripts\init_db.py` → 按 `docs/CORPUS.md` 拉取 4 个公开语料仓库 → `scripts\build_corpus.py`、`scripts\fetch_python_tutorial.py`、`scripts\ingest_corpus.py`（CPU 约 10~20 分钟）。
-5. **跑测试**：`.\check.bat -q` 或 `.\venv\Scripts\python.exe -m pytest -q`。
+1. **起数据库**：`docker compose up -d db`（或使用本机 PostgreSQL 16 + pgvector 并在 `.env` 填密码）；**复现验证建议新建独立库（如 `edu_rag_repro`）并在 `.env` 的 `DB_NAME` 指定，避免动到已有 `edu_rag`**。
+2. **建环境**：`python -m venv venv` → `.\venv\Scripts\Activate.ps1` → `pip install -r requirements.txt`（纯网络安装，2026-12-30 实测约 16 分钟）→ `Copy-Item .env.example .env`，在 `.env` 填自己的 `DASHSCOPE_API_KEY` 与接口地址 / 模型名。
+3. **下模型**：`.\venv\Scripts\modelscope.exe download BAAI/bge-m3 --local-dir "$env:USERPROFILE\.cache\modelscope\models\BAAI--bge-m3\snapshots\master"`；若想放到独立目录，在 `.env` 之外还要设环境变量 `BGE_M3_PATH`（`embed.py` 与 `tests/conftest.py` 读进程环境变量，不读 `.env`）。
+4. **建表 + 入库**：`.\venv\Scripts\python.exe scripts\init_db.py` → 按 `docs/CORPUS.md` 拉取 4 个公开语料仓库 → `scripts\build_corpus.py`、`scripts\fetch_python_tutorial.py`、`scripts\ingest_corpus.py`（纯 CPU 实测约 24 分钟，2026-12-30 干净克隆 338 份 / 1783 块）。
+5. **跑测试**：`.\check.bat -q` 或 `.\venv\Scripts\python.exe -m pytest -q`（干净克隆复现环境 2026-12-30 实测 104 passed / 56.45s / 覆盖率 85%）。
 6. **启动**：双击 `start.bat`（后端 8000 + 界面 7860），接口文档 `http://127.0.0.1:8000/docs`，健康检查 `/health`。首次提问有 20~40 秒冷启动，先问一句预热。
 
 ## 三、复现预期结果
@@ -33,8 +33,8 @@
 
 | 检查项 | 预期 |
 | --- | --- |
-| 知识库规模 | 338 份文档 / 1779 个文本块（源仓库更新时可能略有出入；测试要求 `chunks >= 1700`）；4 类公开来源：数据结构 hello-algo、Python 官方教程、计算机网络 cn-learning、FastAPI 全栈模板 |
-| 依赖齐全时测试 | **104 passed**，`pytest --cov=packages` 覆盖率 **85%**（1287 条语句 / 192 条未覆盖；实际数字可能随环境略有出入，以本机输出为准） |
+| 知识库规模 | 338 份文档 / 约 1780 个文本块（工作区 1779；2026-12-30 干净克隆重新入库为 1783，源仓库更新有 +4 块浮动；测试要求 `chunks >= 1700`）；4 类公开来源：数据结构 hello-algo、Python 官方教程、计算机网络 cn-learning、FastAPI 全栈模板 |
+| 依赖齐全时测试 | **104 passed**，`pytest --cov=packages` 覆盖率 **85%**（1287 条语句 / 192 条未覆盖；工作区与 2026-12-30 干净克隆复现环境均实测一致；实际数字可能随环境略有出入，以输出为准） |
 | 无 `.env`、无数据库、无模型时 | **72 passed, 32 skipped**（约 6 秒），跳过原因见输出；`pytest -m "not db and not model"` 只跑 72 项 |
 | 前端/接口冒烟 | `GET /health` 返回 `{"status":"ok"}`；学生端三个标签页可打开 |
 
@@ -78,7 +78,7 @@
 ## 四、已知边界与未验证项（如实说明）
 
 1. **Docker compose 已在 GitHub Actions 实跑通过（本机仍未装 Docker）**：本机无法执行 `docker compose up -d db`；仓库新增最小工作流 `.github/workflows/docker-db-offline-tests.yml`，2026-12-29 在 GitHub Actions（ubuntu-latest）实跑成功：`docker compose up -d db`（`pgvector/pgvector:pg16` 健康检查 `healthy`）→ `scripts/init_db.py`（`vector` 扩展与数据表创建成功）→ `pytest -m "not db and not model"` 72 项离线用例通过。运行记录见 `docs/CI-Docker验证记录.md`（提交 `92cbbaf`，run 52413967108）。CI 为空库且无 bge-m3，`db`/`model` 标记的 32 项集成测试未在 CI 运行；本机仍以已安装的 PostgreSQL 16 + pgvector 完成全部 104 项测试与评测。
-2. **第二台全新机器完整复现**：已在本地干净克隆（无 `.env`、无数据库、无模型）验证 72 passed / 32 skipped；Docker compose + `init_db.py` + 离线测试已在 GitHub Actions 跑通（见上条）；**尚未在一台全新机器上按 README 走完整流程（下载 bge-m3、构建并入库语料、104 项测试与生成侧评测）**，这是交付后补做项。
+2. **干净克隆完整复现已于 2026-12-30 补做（同一台物理机的隔离环境，非第二台物理机）**：从 GitHub 重新克隆 `main`（提交 `286ddfe`）到独立目录，新建 `venv` 重新 `pip install -r requirements.txt`（16 分钟），重新下载 `BAAI/bge-m3` 到独立目录（4.3 GB），重新克隆 3 个源仓库并抓取 Python 教程（338 份文档），新建独立数据库 `edu_rag_repro` + `init_db.py`，全量入库（24 分钟，失败 0，338 份 / 1783 块，较工作区 +4 块系上游更新），最后 `pytest --cov=packages` **104 passed（56.45s）、85%（1287 条语句 / 192 条未覆盖）**，`/health` 与混合检索冒烟正常。全程未复用工作区的 `.env`、`venv`、模型缓存、`data/raw` 与 `edu_rag` 库；**真正另一台物理机/其他操作系统上的完整复现与生成侧评测重跑仍未做**。记录见 `docs/CI-Docker验证记录.md` 第三节与工作区 `05-评测实验与交付/复现验证-2026-12-30.md`。
 3. **语料来源为公开资料**：任务书设想的内部讲义、DAC-3D 项目文档与导师问答记录无法获取，以 4 类公开资料 338 份替代；结论只代表公开语料条件。
 4. **评测集为开发者自编/自标，含构造偏差与模型辅助生成**，且未划分独立验证集；扩展卷有构造偏差。
 5. **真实课堂试用与一周延迟后测未开展**：以 8 类学生场景 × 6 轮 = 48 轮真实系统演示测试替代（开发者执行、非真实学生受试），仅用于流程验证与答辩演示。
@@ -108,6 +108,6 @@
 | 模型对照 | `eval/模型对照-qwen3.7-flash.md` |
 | 评测口径与过程记录 | 工作区 `05-评测实验与交付/评测与现场测试记录.md`（含第八节 12-28 补跑记录） |
 | 主系统并入说明 | `docs/INTEGRATION.md` |
-| Docker / CI 验证记录 | `docs/CI-Docker验证记录.md`（GitHub Actions run 52413967108，2026-12-29 绿色） |
+| Docker / CI 验证记录 | `docs/CI-Docker验证记录.md`（GitHub Actions run 52413967108，2026-12-29 绿色；第三节 2026-12-30 干净克隆完整复现 104 passed） |
 | 语料与许可证 | `docs/CORPUS.md`；知识图谱 `docs/KG.md`、`resources/kg/kg.json` |
 | AI 辅助使用说明 | `AI_USAGE.md` |

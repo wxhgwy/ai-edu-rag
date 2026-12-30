@@ -33,7 +33,7 @@ Copy-Item .env.example .env      # 填入自己的 DASHSCOPE_API_KEY 或改用�
 .\venv\Scripts\modelscope.exe download BAAI/bge-m3 --local-dir "$env:USERPROFILE\.cache\modelscope\models\BAAI--bge-m3\snapshots\master"
 ```
 
-模型放在其他目录时，在 `.env` 或系统环境变量设置 `BGE_M3_PATH=<模型目录>`。重排默认关闭，需要启用时再下载 `BAAI/bge-reranker-base`（放到 `...\BAAI--bge-reranker-base\snapshots\master`，或设置 `BGE_RERANKER_PATH`）。
+模型放在其他目录时，设置**系统/进程环境变量** `BGE_M3_PATH=<模型目录>` 后再启动脚本或 pytest（`packages/rag/embed.py` 与 `tests/conftest.py` 直接读环境变量，写在 `.env` 里不生效）。重排默认关闭，需要启用时再下载 `BAAI/bge-reranker-base`（放到 `...\BAAI--bge-reranker-base\snapshots\master`，或设置 `BGE_RERANKER_PATH`）。
 
 ### 第 4 步：初始化数据库并入库语料
 
@@ -86,10 +86,10 @@ git clone --depth 1 https://github.com/fastapi/full-stack-fastapi-template.git d
 | 数据库 + 模型 | 以上两者 | 3 | `test_ingest` 2 项、`test_graph` 1 项 |
 
 - 无数据库、无模型：**72 passed, 32 skipped**（约 6 秒；本机实测）。
-- 数据库与模型就绪：**104 passed，核心包覆盖率 85%**（1287 条语句 / 192 条未覆盖，`pytest --cov=packages`）。
+- 数据库与模型就绪：**104 passed，核心包覆盖率 85%**（1287 条语句 / 192 条未覆盖，`pytest --cov=packages`）；2026-12-30 在干净克隆 + 独立 venv/模型/数据库的隔离环境复现同样 **104 passed（56.45s）**。
 - 只想跑不依赖数据库与模型的用例：`pytest -m "not db and not model"`。
 
-**Docker / CI 验证**：仓库自带最小工作流 `.github/workflows/docker-db-offline-tests.yml`，在 GitHub Actions 的 Ubuntu runner 上实跑 `docker compose up -d db`（`pgvector/pgvector:pg16`，健康检查 `healthy`）→ `scripts/init_db.py`（创建 `vector` 扩展与数据表）→ `pytest -m "not db and not model"`（72 项离线单元/接口测试）。2026-12-29 首次运行全步骤绿色（提交 `92cbbaf`，run 52413967108），记录见 [docs/CI-Docker验证记录.md](docs/CI-Docker验证记录.md)。CI 为空库且无 bge-m3，完整 104 项测试与本机 Docker 路径仍按上面步骤在本机运行。
+**Docker / CI 验证**：仓库自带最小工作流 `.github/workflows/docker-db-offline-tests.yml`，在 GitHub Actions 的 Ubuntu runner 上实跑 `docker compose up -d db`（`pgvector/pgvector:pg16`，健康检查 `healthy`）→ `scripts/init_db.py`（创建 `vector` 扩展与数据表）→ `pytest -m "not db and not model"`（72 项离线单元/接口测试）。2026-12-29 首次运行全步骤绿色（提交 `92cbbaf`，run 52413967108），记录见 [docs/CI-Docker验证记录.md](docs/CI-Docker验证记录.md)。CI 为空库且无 bge-m3；下载模型 + 入库 + 104 项全量已在 2026-12-30 干净克隆环境按本页第 1~5 步补测通过（见同文档第三节），本机 Docker 仍未安装。
 
 ### 复现评测
 

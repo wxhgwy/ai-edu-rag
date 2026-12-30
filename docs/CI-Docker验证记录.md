@@ -33,6 +33,25 @@
 ## 二、CI 未覆盖的范围（如实说明）
 
 1. **未下载 bge-m3（约 2 GB）也未构建、入库 338 份语料**：CI 数据库为空库；`tests/conftest.py` 检测到 `chunks` 不足 1700 行与缺少模型时，会把带 `db` / `model` 标记的 32 项测试跳过或按 marker 排除，因此 CI 实际执行的是 72 项离线用例。
-2. **完整 104 项测试与 85% 覆盖率仍为本机实测**（本机 PostgreSQL 16 + pgvector + bge-m3 + 338 份语料）：`104 passed，1287 条语句 / 192 条未覆盖，覆盖率 85%`（2026-12-29 复跑，见日报）。
+2. **完整 104 项测试与 85% 覆盖率**：工作区本机实测 `104 passed，1287 条语句 / 192 条未覆盖，覆盖率 85%`（2026-12-29 复跑）；2026-12-30 又在干净克隆隔离环境复测一次，结果一致（见第三节）。
 3. **生成侧评测未在 CI 运行**：需要 API Key 与网络调用；相关结果与复现命令见 `REPRODUCE.md` 第三节。
 4. **本机仍未安装 Docker**：本机走 README 第 1 步方式 B（本机 PostgreSQL 16 + pgvector）；Docker 路径由本 CI 记录验证。
+
+## 三、补做：干净克隆完整复现（2026-12-30）
+
+> 对应郑老师 2026-12-29 晚回信："第二台机器按 README 做'下载 bge-m3、入库、104 项测试'仍未做。有条件就在 1 月 5 日前补一次；补不了，就在答辩材料里把 CI 的 72 项和本机全量 104 项分开写。"
+
+2026-12-30 17:44—18:27 在同一台电脑上用**完全隔离的干净环境**（非第二台物理机）完成全流程：
+
+| 步骤 | 操作 | 结果 |
+| --- | --- | --- |
+| 干净克隆 | `git clone --depth 1 https://github.com/wxhgwy/ai-edu-rag.git` 到独立目录 | 提交 `286ddfe`，无 `.env` / `data/raw` / `venv` |
+| 新建环境 | `python -m venv venv` + `pip install -r requirements.txt` | 退出码 0，耗时 16 分 03 秒；`pip freeze` 197 行 |
+| 重新下载模型 | `modelscope download BAAI/bge-m3 --local-dir <独立目录>` | 退出码 0，约 1 分 30 秒，4.3 GB |
+| 重新构建语料 | 重新 clone 3 个公开源仓库 + `build_corpus.py` + `fetch_python_tutorial.py` | **338 份文档**（99 + 126 + 26 + 87） |
+| 独立建库 | 新建数据库 `edu_rag_repro`（原 `edu_rag` 未动）+ `scripts/init_db.py` | `INIT_DB_OK`，vector 扩展与表创建成功 |
+| 全量入库 | `BGE_M3_PATH=<独立模型目录> scripts/ingest_corpus.py` | 退出码 0，失败 0，耗时 24 分 14 秒；**338 份 / 1783 个文本块**（较工作区 1779 多 4 块：Python 424→426、数据结构 614→616，系上游仓库更新） |
+| 全量测试 | `BGE_M3_PATH=<独立模型目录> pytest -q --cov=packages` | **104 passed in 56.45s**；覆盖率 **85%（1287 条语句 / 192 条未覆盖）**，与工作区一致 |
+| 冒烟 | `hybrid_search("TCP 为什么需要三次握手？")`；`GET /health` | 返回 5 条结果（Top-1 0.9789）；`/health` 200 `{"status":"ok"}`；`MENTOR_TOKEN` 为空时按预期输出无鉴权 warning |
+
+**边界**：① 同一台物理机上的隔离环境，不是另一台物理机；② 本机 Docker 仍未安装，本节走 README 方式 B（本机 PostgreSQL + 独立库），CI 的 72 项离线测试与本节 104 项继续分开表述；③ 未重跑需要外部大模型 Key 的生成侧评测；④ 复现完成后独立库与临时目录已清理，原始日志归档在工作区 `05-评测实验与交付/复现验证-2026-12-30/`。
